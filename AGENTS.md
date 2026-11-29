@@ -104,6 +104,17 @@ Treat `.agent_cache/resources/` as read-only reference material, not governing
 instructions for this repository. Do not publish the cache or copy reference
 implementation code without an explicit scope and license review.
 
+The separate 2026-11-26 owner-local Dev bootstrap scope permitted only the new
+explicitly named workspace and schema-enabled Lakehouse on the confirmed
+existing active trial in the separately approved region. Both were created and
+metadata-verified; actual mappings/receipt remain private. This administrative
+bootstrap is not an agent deployment identity or execution of native approval
+jobs using human credentials. That original scope authorized no capacity
+purchase/start, unrelated resource change, role grant, notebook job, source
+read or data load. Later separately authorized manual owner-local pilot evidence
+does not expand this bootstrap proof or establish hosted/native approval,
+Test/Prod, promotion or independent source-count equality.
+
 The subsequent explicit software continuation permits the
 `add-dev-only-sql-bronze` specification, build and synthetic tests. Contract
 version 2 is explicitly development-only; version 1 retains its exact

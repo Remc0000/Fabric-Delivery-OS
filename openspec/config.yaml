@@ -91,6 +91,15 @@ context: |
   Chat/card actions cannot grant execution or replace native human gates.
   No Teams setup, subscription, consent, new agent runtime or live build/deployment
   is authorized by this proposal; exact Channel Agent issue-write support is unknown.
+  A separately authorized owner-local Dev bootstrap created and read back one
+  new capacity-assigned workspace and one schema-enabled Lakehouse on a
+  human-selected existing active trial/region. Private mappings/receipt stay
+  out of public Git. This original metadata-only proof establishes no SQL query,
+  source/runtime/identity behavior or notebook deployment/load. The subsequent
+  approved compiler version 2 is Dev-only; version 1 retains its exact three-stage
+  requirements and exported bytes. Later separately authorized manual pilot
+  evidence is distinct from bootstrap and does not establish hosted/native
+  approval, Test/Prod, promotion or independent source-count equality.
 rules:
   proposal:
     - Clearly distinguish agreed scope, proposed design, and deferred ideas.
