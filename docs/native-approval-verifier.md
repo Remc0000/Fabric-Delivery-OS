@@ -54,6 +54,11 @@ identifiers. The evidence digest is a reproducibility binding, not a signature.
 Raw responses are not archived by this library; private audit retention remains
 the trusted service's responsibility.
 
+The separately scoped [native approval broker](native-approval-broker.md) adds
+durable private registration and native/OIDC observation correlation. Its
+trusted-only handoff accepts an already externally authorized grant; it never
+turns this observer's output into authority or removes the blockers below.
+
 ## Fail-closed supported profile
 
 Only a first-attempt `workflow_dispatch` from the exact pinned branch and

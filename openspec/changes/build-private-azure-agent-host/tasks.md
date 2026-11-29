@@ -44,7 +44,14 @@
   - [x] 3.6.1 Main confirms first-install explicit RunOne with a synthetic
     missing request exits 2, with all four fixture database bytes unchanged and
     no outputs. Broader listed negative cases are not inferred from this check.
-- [ ] 3.7 Human reviews implementation and actual evidence; no self-approval or
+  - [x] 3.6.2 Verify eight focused regression cases covering 31 real script
+    refusals: wrong hash, existing/root/UNC/reparse paths, incomplete wheelhouse
+    and retained incomplete installation, refused adoption/start, unsafe arguments,
+    missing configuration and read-only preflight failure. Tests pass without
+    skips; the old-Python case remains unproved, so 3.6 stays open.
+- [x] 3.7 Human reviews implementation and actual evidence through squash merge
+  of [PR #25](https://github.com/Remc0000/Fabric-Delivery-OS/pull/25) at
+  `bad78576dbcf09da15e467bee18341cd8fe61f5f`; no self-approval or
   claim of complete released platform.
 
 ## 4. External prerequisites and separate live gates pending
@@ -131,6 +138,6 @@ before the targeted run.
   calls. Paths and private fixture state are not copied into public artifacts.
 
 This worker records main's supplied evidence without rerunning tests, installs
-or START. Human review, every external/live gate and any broader verification
-not explicitly supplied remain unchecked; no complete platform release,
+or START. Human review is accepted through PR #25; every external/live gate
+and any broader verification not explicitly supplied remain unchecked. No complete platform release,
 native-human/input/source/ACL/MI/cancellation/invoice authenticity is asserted.

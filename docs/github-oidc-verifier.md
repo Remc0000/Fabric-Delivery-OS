@@ -10,6 +10,12 @@ The human-authorized build does not waive any missing authorization prerequisite
 See the [integrated offline operator](offline-operator.md); co-packaging does
 not implement a native-review/OIDC grant join.
 
+The separately scoped [native approval broker](native-approval-broker.md)
+persists private registration and correlates these signed workload observations
+with native review observations. It can hand off only an already externally
+authorized grant, not manufacture one from OIDC. The authentication and live
+federation prerequisites remain unchanged.
+
 ## Trust and policy
 
 The optional `oidc` extra supplies Requests, PyJWT with its cryptography backend,

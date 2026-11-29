@@ -18,6 +18,34 @@ task count, not platform readiness, execution authority or release acceptance.
 Open PR work is labeled explicitly. Private identifiers/configuration and
 detailed installation evidence remain in the private solution.
 
+## Delivery priority requested for 2026-11-30 17:00
+
+The human's target is the full Delivery OS, with Teams explicitly nice-to-have
+and optional for later selection. Prioritize runtime/governance integration,
+reusable installation and actual end-to-end acceptance over Teams work.
+This target is not a completion claim, new resource/data authority or waiver
+of the separate implementation, deployment, identity, budget and live gates.
+The human separately approved a read-only activation assessment of existing
+project configuration and Azure/GitHub/Fabric metadata, excluding secrets,
+source records and real registry/grant/spend/outbox state. The resulting exact
+private activation proposal is not permission to deploy or execute.
+
+## Authorized native approval broker continuation (2026-11-29)
+
+After human merge of PR #25, the human explicitly selected native approval
+linkage software and synthetic tests, not live activation. The
+[broker checklist](../build-native-approval-broker/tasks.md) tracks analysis-only
+private run registration, native/OIDC observation correlation and a one-attempt
+handoff of an already externally authorized grant. Observations never issue
+grants; external authentication and real private input/identity proof remain
+prerequisites. The fifth broker file is not part of the atomic four-file ledger.
+
+- [x] N.1 Freeze the separately selected analysis-only software scope and preserve all external/live authority blockers.
+- [x] N.2 Implement immutable private registration, correlated observations and conservative existing-grant handoff without issuing authority.
+- [x] N.3 Verify synthetic signatures/bindings, denial, replay, drift and handoff ambiguity while preserving legacy behavior.
+- [x] N.4 Document reusable trusted-service integration and verify the installed package, imports and strict specifications.
+- [ ] N.5 Obtain separate human implementation review; live authentication, ingestion, grants and execution remain separately gated.
+
 ## Authorized private Azure agent host continuation (2026-11-29)
 
 The human selected an own private Azure host using Foundry models, not a
@@ -32,7 +60,7 @@ independent prerequisites.
 - [x] H.2 Implement existing-ready-work claim, fixed SDK invocation, private untrusted proposal and trusted usage/terminal coordination without creating authority.
 - [x] H.3 Verify synthetic lifecycle, denial, ambiguous outcome, import and offline/operational CLI boundaries.
 - [x] H.4 Supply parameterized local-wheel install/preflight/start instructions and verify a clean second synthetic installation.
-- [ ] H.5 Obtain separate human implementation review; any cloud host/model/permission bootstrap and actual native-to-grant integration remain separately gated.
+- [x] H.5 Record human software acceptance through PR #25 at `bad78576dbcf09da15e467bee18341cd8fe61f5f`; any cloud host/model/permission bootstrap and actual native-to-grant authentication remain separately gated.
 
 ## Authorized bounded Dev Silver continuation (2026-11-29)
 
@@ -137,15 +165,17 @@ The separately authorized 2026-11-29
 [bounded direct-model runtime checklist](../build-bounded-foundry-agent-runtime/tasks.md)
 tracks code/specifications/local tests only. It does not complete these broader
 milestones or authorize paid calls, provisioning, new permissions, Bronze changes
-or hosted-agent deployment. Main reports 347 current combined source tests
-passed, zero skips, after separately scoped Silver corrections. Prior runtime-
-only 299 regression/62 focused snapshots remain separate evidence; runtime
-source is unchanged and preflight remains read-only. Final actual installed-
-wheel verification passes 110 tests outside checkout, zero skips, using tests-
-only PYTHONPATH and real pinned SDK; seven implementation files match wheel/
-checkout bytes and fresh imports load no optional SDK/Spark libraries.
-The read-only local command never reports live readiness. Human PR review and live host/identity/server
-cancellation proof remain pending; no new human acceptance is asserted here.
+or hosted-agent deployment. PR #24 passed 347 combined source tests and 110
+installed-package tests after separately scoped Silver corrections. The later
+bounded host in PR #25 passed 397 source and 397 installed-package cases, zero
+skips, with all 24 packaged Python files matching source bytes. Prior runtime-
+only 299 regression/62 focused snapshots remain separate evidence. Installed
+verification ran outside checkout with tests-only PYTHONPATH and real pinned
+SDK; fresh imports load no optional SDK/Spark libraries.
+The read-only local command never reports live readiness. Human software review
+is accepted through PR #24 and the subsequent bounded host through PR #25.
+Live host/identity/server cancellation proof remains pending; neither merge
+authorizes activation.
 
 - [ ] 3.1 Confirm the Python/Agent Framework and Foundry integration with pinned dependencies; verify configured model authentication without human session reuse or provider fallback.
   - [x] 3.1.1 Provision the separately authorized private Azure foundation with private preservation evidence; no deployed/called model or active Agent Framework runtime is implied.

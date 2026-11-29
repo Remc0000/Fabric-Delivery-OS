@@ -1,5 +1,32 @@
 # Working agreement
 
+The human's delivery target is the full OS by 2026-11-30 17:00; Teams is optional
+and must not delay the critical path. A separately approved activation assessment
+may read existing related project configuration and Azure/GitHub/Fabric metadata
+only. It may not read real registry/grant/spend/outbox state, secrets or source
+records, and may not change resources/permissions, invoke models or run Fabric.
+Keep assessment/proposal details private on D:. Exact deployments, rights,
+budgets and live execution still require separate approval.
+
+The human selected the next 2026-11-29 software continuation: build the native
+GitHub approval linkage with implementation, synthetic tests and specifications,
+without live activation. Scope is analysis-only immutable private run registration,
+correlation of existing native-review and signed workload evidence, and a
+one-attempt handoff of an ALREADY externally authorized grant to the existing
+four-file coordinator. The broker must not manufacture approval, register or
+authorize grant-store requests, infer human credential/bypass/App/federation
+proof, or convert observations into grants. Keep these blockers explicit.
+Broker metadata is a separate fifth local file; its handoff is not a five-file
+atomic transaction. Persist intent before handoff, retain ambiguity and refuse
+retry/adoption. All executions of this slice use disposable synthetic records
+and mocked GitHub/JWKS/model transports. No real grants, GitHub intake/dispatch,
+model calls, Azure changes, credentials, listeners or Fabric operations are
+authorized. Preserve legacy schemas/CLIs, SDK-free base imports and host authority.
+
+Human squash merge of private-host PR #25 at
+`bad78576dbcf09da15e467bee18341cd8fe61f5f` on 2026-11-29 accepts its bounded
+software and supplied synthetic evidence only; it activates no Azure agent.
+
 The separately selected 2026-11-29 continuation permits building a private
 Azure agent host using Foundry models, not a Fabric App or Foundry Hosted Agent.
 Implement an analysis-only, one-shot worker over already prepared authoritative
