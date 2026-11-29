@@ -85,3 +85,23 @@ Unspecified Test/Prod targets, unverified recovery, semantic models and reports
 remain separate delivery work. A manual-owner Dev operation must not be labeled
 as authenticated native agent delivery. Human PR review and release acceptance
 are still required; agents do not approve or merge their own work.
+
+### Current manual baseline evidence
+
+One separately permitted read-only Dev notebook completed. Its exact persisted
+definition and runtime binding were checked, and the parent independently
+retrieved and verified the exit against the recorded notebook/job IDs, times,
+plan and batch. All ten declared pinned Bronze table checks passed, including
+type/order, counts, required values, proposed key/relationship policies and
+unchanged source heads. The Silver namespace remained absent before and after.
+This proves only that declared point-in-time baseline; original SQL fidelity
+and source semantics remain unverified. No Silver write, native grant or
+complete OS acceptance follows from it.
+
+The generic scheduler result supplied completion status without an exit value.
+The documented notebook-specific GET for that same known job returned
+`properties.exitValue` and `jobType: execute`, whereas the generic result used
+`jobType: RunNotebook`. Both responses were bound to the same IDs and times.
+Do not normalize arbitrary envelopes, accept a completion status as validation,
+or resubmit a job merely because an output field is missing. Preserve failed
+reads and reconcile the retained evidence privately.
