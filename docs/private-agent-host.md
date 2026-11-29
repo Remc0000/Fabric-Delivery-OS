@@ -50,6 +50,24 @@ Adopters supply their own reviewed wheel/hash and ABI-compatible approved
 dependencies. This proof does not establish a patched live interpreter,
 CP314 venv installation, authentication, hosting or native execution authority.
 
+### Pending-review optional package evidence
+
+A separate wheel from unaccepted commit
+`26acddcf4ad9a96b3120aacbc1bbfc0d3911a5a9` contains all 33 Python files across
+core, external approval verification and control run linkage. Its SHA-256 is
+`b93ffaf71ffbda1513a06b1aab02d7a8132c2af78349ca2b8c9a9699e55b2294`.
+All 38 RECORD entries and frozen/installed file hashes were checked. Eight
+focused installed cryptographic, isolation and run-link cases passed without
+skips in a retained parent harness, separately from the original agent's
+conversation-only 37-case report. Local dependency-import loopback probing is
+not an external connection or security-sandbox proof.
+
+The existing framework-digest helper covers only core files; the wheel hash
+and separate all-package file map bind the optional packages. This private
+CP313 artifact preserves the accepted PR #27 package rather than replacing it.
+It is not human acceptance, an ordinary patched host installation, an issuer
+or a live deployment.
+
 ## What is reusable
 
 - [INSTALL](../scripts/install-private-agent-host.ps1): new isolated venv from
