@@ -1,5 +1,35 @@
 # Working agreement
 
+## Latest operational authorization (2026-11-29)
+
+The human now explicitly permits deploying and using Azure resources for this
+Delivery OS and performing live Fabric data processing. This supersedes the
+earlier no-deployment/no-model/no-Fabric restrictions for the newly authorized
+operational continuation, not the historical interpretation of software tests.
+Keep the agreed private aggregate ceiling through 2026-11-30 17:00 CET; verify
+prices, availability and bounded execution before incurring costs. Preserve
+existing resources and Bronze data. Start with the already mapped Dev target;
+do not infer unspecified Test/Prod mappings or expose source records to models
+or public repositories. New rights must be minimal and justified by the exact
+deployment; no blanket administrative grants or protection bypass.
+
+Operational permission is not an authenticated native execution grant, a
+software review, proven isolation, or an invoice hard cap. Do not manufacture
+grants, clear unsupported authentication with configuration flags, self-approve
+or merge PRs, or retry ambiguous live effects. Required infrastructure plan,
+security validation and risk-acknowledged deployment gates still apply.
+Record detailed plans, immutable artifacts and live receipts privately on D:.
+While the human is unavailable, continue independent authorized work and park
+only the task needing a missing material decision or permission.
+
+The human also permits a normal restart/resumption of approved Azure services
+after an overnight stop. Check applicable shutdown policy and the cost window
+first. Do not disable policy, bypass a denied start, or repeatedly restart
+against mandatory shutdown. Restarting a VM does not authorize replaying
+consumed requests or ambiguous Fabric/model effects. Preserve durable intents
+and inspect the recorded job/result before deciding whether observation can
+resume; partial writes and unknown usage still require reconciliation.
+
 The human's delivery target is the full OS by 2026-11-30 17:00; Teams is optional
 and must not delay the critical path. A separately approved activation assessment
 may read existing related project configuration and Azure/GitHub/Fabric metadata

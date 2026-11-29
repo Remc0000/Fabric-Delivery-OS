@@ -30,6 +30,23 @@ project configuration and Azure/GitHub/Fabric metadata, excluding secrets,
 source records and real registry/grant/spend/outbox state. The resulting exact
 private activation proposal is not permission to deploy or execute.
 
+### Subsequent operational authorization (2026-11-29)
+
+The human subsequently explicitly permitted Azure deployment/use and live
+Fabric data processing for this OS. The agreed aggregate budget stays private
+and expires at 2026-11-30 17:00 CET. Preserve existing resources and Bronze; use the
+known Dev mapping first. This supersedes the earlier operational prohibitions
+for this continuation, not historical evidence boundaries. It does not prove
+native grant authority, data classification, worker isolation or readiness,
+authorize self-merge, or supply unspecified Test/Prod mappings. Keep source
+records out of models/public artifacts and retain exact plan/security gates.
+
+- [x] A.1 Record the explicit Azure-use and live-Fabric operational permission separately from native grants and historical software evidence.
+- [ ] A.2 Verify an additive host/model/private-network plan, availability, pricing, minimum rights and required approval/security gates before provisioning.
+- [ ] A.3 Reconcile private Dev Silver inputs, current Bronze/target baseline, bounded create-only execution and independent validation.
+- [ ] A.4 Verify actual deployment, durable host storage, identity/model access and live outcomes without claiming unsupported native automation or full OS acceptance.
+- [x] A.5 Document permitted normal restart versus policy bypass, durable-state revalidation and no replay of ambiguous effects in [live operation guidance](../../../docs/live-operations.md); no restart daemon or live recovery proof is implied.
+
 ## Authorized native approval broker continuation (2026-11-29)
 
 After human merge of PR #25, the human explicitly selected native approval

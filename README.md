@@ -16,6 +16,12 @@ separates completed bounded components from unfinished live integration and
 labels work still in review. Its raw checkbox percentage is not an end-to-end
 readiness score; only separately recorded human acceptance completes a release.
 
+The author's pilot now has separate permission for Azure deployment/use and
+live Fabric processing. [Live operation and restart guidance](docs/live-operations.md)
+keeps that permission distinct from verified readiness, native grants and
+the deployment/security gates. No Azure host or live Silver result is claimed
+by recording permission.
+
 | Area | Actual status |
 | --- | --- |
 | Framework in this revision | One usable Python package: immutable manifests, local single-use authorization, local spend reservations, a [transactional local outbox](docs/durable-dispatch.md), read-only native approval evidence, cryptographic GitHub OIDC verification, and an [offline operator entry point](docs/offline-operator.md). Human review and installation acceptance remain separate requirements. |
