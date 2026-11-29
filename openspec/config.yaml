@@ -50,6 +50,15 @@ context: |
   immutable skill snapshot. Framework upgrades remain explicitly reviewed.
   Source-record access by AI is denied by default and governed per solution.
   Public artifacts must not contain private installation mappings or source data.
+  The separately authorized 2026-11-29 Dev Bronze-to-Silver software continuation
+  preserves all supplied original columns and requires explicit historical Delta
+  snapshot/count metadata and declared keys. It compiles private immutable
+  bootstrap, create-only worker and independent validation artifacts; compilation
+  never contacts Fabric or authorizes execution. The ten-table pilot scope retains
+  all original columns, including those the human asserted synthetic. Source
+  classification and authoritative source constraints are not independently
+  proved. No new live discovery, schema creation, notebook deployment/run, data
+  change, overwrite, retry, Gold or Test/Prod promotion is authorized by this slice.
   Reference repositories under .agent_cache are read-only and are not project scope.
   The explicitly authorized 2026-11-26 offline request/policy registry stores
   private immutable policy/issue/manifest admission records with proposed-only
@@ -100,6 +109,60 @@ context: |
   requirements and exported bytes. Later separately authorized manual pilot
   evidence is distinct from bootstrap and does not establish hosted/native
   approval, Test/Prod, promotion or independent source-count equality.
+  The explicit 2026-11-29 continuation authorizes code/specifications/local tests
+  of a real Microsoft Agent Framework/Foundry direct-model Python SDK runtime.
+  It authorizes no provisioning, paid model call, new permissions, Bronze changes
+  or private-pilot access. This is not a Foundry hosted-agent deployment flow;
+  azd is absent and no unapproved installer or azd workflow may run.
+  The trusted-host-only run_agent_once API binds exact manifest/profile/claim,
+  prompt UTF-8 digest, private config and actual harness/adapter module bytes.
+  An exclusive fsynced execution-ID intent precedes binding validation/launch;
+  failed/drifted/expired/cancelled attempts remain burned without retry/adoption.
+  One fixed SDK backend call, no tools/arbitrary code/shell/MCP/Skills loader,
+  explicit managed identity only, finite input/output/runtime bounds and owned
+  child-PID cancellation are required. A child is not a security sandbox.
+  Host ACL/reliable-local-FS prerequisites, live identity, server cancellation
+  and billing guarantees are not established by synthetic checks. Complete
+  provider-reported integer input/output/total usage is mandatory; unknown usage,
+  token/byte breach, cancellation, late or malformed responses cannot succeed.
+  Parent reports the user-confirmed protected-feed install completed only in D:
+  core 1.26.0, OpenAI provider 1.18.2, azure-identity 1.25.3, openai 3.57.0 and
+  httpx2 2.16.2. Actual SDK source/signatures and 31 passing focused tests
+  (21 core including three Windows spawn; ten real-SDK HTTP mock; no skips)
+  verify bounded local behavior, not live host/IAM/authentication. SDK max_tokens
+  maps to wire max_completion_tokens, store is false and tools are absent.
+  SDK tool choice none may be omitted on the wire; guard accepts missing/none
+  only without tools and binds origin/path/API version/deployment/prompt/
+  instructions, no API key, at most one POST and no redirect/429 retry.
+  Explicit MI token context checks are not JWT-signature/native-grant proof.
+  Human/API-key environment fallback is refused; credential/HTTP close is
+  asserted locally. Five base runtime exports are standard-library-only;
+  optional runtime SDK tests visibly skip when extras are absent, not in the
+  full SDK environment. Local package proof is not live readiness.
+  The integrated fabric-delivery preflight-runtime --config command and
+  preflight_runtime(config_path) return an OfflineReport subclass with schema 1,
+  scope offline_only, execution_enabled false, live_execution unsupported and
+  boolean offline_checks_passed. Config, exact five SDK metadata pins and actual
+  worker snapshot readability are checked read-only. Exit 3 means local checks
+  passed/live blocked; exit 2 means local failure. No MI/client/Agent/process,
+  network/model call or state/ledger write occurs. All six fixed live blockers
+  remain, including SDK origin/supply chain and unloaded expertise.
+  Main reports current combined source validation passed 347 tests, zero skips,
+  after separately scoped Silver corrections. Prior runtime-only 299 regression/
+  62 focused snapshots remain separate evidence; runtime source is unchanged.
+  The top-level preflight_runtime export is alongside the five execution APIs.
+  The custom stdin runner failed Windows spawn;
+  ordinary python -B -m unittest with a module list passed without source changes.
+  Final actual installed-wheel verification passes 110 tests, zero skips,
+  outside checkout with tests-only PYTHONPATH and real pinned SDK: 31 core/SDK,
+  19 preflight, 14 operator, 46 separately scoped Silver. Seven implementation
+  files match tested checkout/wheel zip bytes. Fresh import loads no
+  agent_framework/azure.identity/openai/httpx2/pyspark; top-level runtime,
+  preflight and separate Silver exports are available. Human review and all
+  live boundaries remain pending; packaging proof is not host/model execution.
+  No automatic settlement/outbox/grant/refund
+  or native authorization joining is supplied. Hosting/tool policy, real Foundry
+  authentication and later stages remain separately gated, not platform ready.
 rules:
   proposal:
     - Clearly distinguish agreed scope, proposed design, and deferred ideas.

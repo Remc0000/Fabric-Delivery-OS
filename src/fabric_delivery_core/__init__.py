@@ -1,5 +1,9 @@
-"""Private-state authorization primitives; no identity verification or execution."""
+"""Trusted-caller delivery primitives; no approval authority or hosted activation."""
 
+from .agent_runtime import (
+    AgentRuntimeConfig, AgentRuntimeResult, RuntimeDenied, run_agent_once,
+    runtime_worker_digest,
+)
 from .authorization import (
     ApprovalBinding,
     AuthorizationDenied,
@@ -8,6 +12,7 @@ from .authorization import (
     SQLiteAuthorizationStore,
     sha256_digest,
 )
+from .bronze_silver import compile_bronze_silver
 from .dispatch import DispatchClaim, DispatchDenied, DispatchProfile, SQLiteDispatchStore
 from .github_intake import (
     GitHubIntakeDenied, GitHubIntakeReceipt, GitHubIssueSnapshot, OfflineGitHubIntake,
@@ -17,6 +22,7 @@ from .request_registry import (
     RequestPolicy, RequestRule, SQLiteRequestRegistry,
 )
 from .registry_dispatch import SQLiteRegistryDispatchStore
+from .runtime_preflight import preflight_runtime
 from .skill_profiles import (
     OfflineSkillResolver, RoleSkillPolicy, RoleSkillProfile, SkillArtifact,
     SkillCatalog, SkillDenied, SkillQuarantine, SkillRef, SkillResolution,
@@ -24,6 +30,13 @@ from .skill_profiles import (
 )
 
 __all__ = [
+    "AgentRuntimeConfig",
+    "AgentRuntimeResult",
+    "RuntimeDenied",
+    "run_agent_once",
+    "runtime_worker_digest",
+    "preflight_runtime",
+    "compile_bronze_silver",
     "ApprovalBinding",
     "AuthorizationDenied",
     "ExecutionManifest",

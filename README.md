@@ -25,9 +25,11 @@ readiness score; only separately recorded human acceptance completes a release.
 | Offline registry-bound coordination | A [separate four-file coordinator](docs/offline-registry-dispatch.md) joins proposal revalidation with existing grant consumption/reservation and rechecks before one claim. Its version-2 outbox rejects legacy access; proposal consistency is not human-approved issue provenance or live activation. |
 | Offline role/skill selection | A [pure local resolver and runnable synthetic example](docs/offline-role-skills.md) support manually edited role policy/profile JSON, compatible supplied candidates, exact pins, visible quarantine and explicit LKG snapshots. It downloads/executes nothing; real role expertise, loaders and hosted agents remain unfinished. |
 | Complete offline rehearsal | [`demo-delivery`](docs/offline-delivery-demo.md) exercises synthetic issue/skills/proposal/test-grant/one-claim/result plus durable drift refusal in fresh temporary stores. It is not live agent implementation, authenticated human approval or Fabric deployment. |
+| Bounded model runtime continuation | [Direct-model Python SDK runtime and offline runtime preflight](docs/bounded-agent-runtime.md), authorized for code/specifications/local tests on 2026-11-29. Current combined source suite: 347 passed; actual installed package: 110 passed outside checkout, both zero skips. Seven implementation files match tested checkout/wheel bytes; fresh import loads no optional SDK/Spark libraries. Human PR review and live host/IAM/authentication/cancellation remain pending; no live functionality is authorized. |
 | Bounded Dev bootstrap | [Two owner-local Dev resources were created and read back](docs/fabric-dev-bootstrap.md) under separate human approval: an explicitly capacity-assigned workspace and schema-enabled Lakehouse. This original metadata-only proof is not agent hosting, SQL load proof, a shared installation or delivery acceptance; later manual-pilot evidence has a separate scope. |
 | Native GitHub gate proof | Separate public control smoke tests demonstrated human approval, human rejection, and refusal of a representative Actions-bot token. These are bounded gate tests, not production authorization or worker/cloud integration. |
 | Azure runtime and onboarding | Not wired by this package. No released installer, complete cloud preflight, active worker, model call, or verified live Fabric integration is supplied. |
+| Bounded Dev Silver continuation | [Offline Bronze-to-Silver compiler and fixed workers](docs/bounded-bronze-silver.md), separately authorized for design/code/local tests. Preserves all supplied columns, validates declared keys and version-pinned Delta inputs before create-only writes, and supplies separate bootstrap/validation artifacts. No live Silver discovery, schema creation, deployment or execution is authorized or proven; human implementation review remains pending. |
 | First Fabric module | [SQL-to-Bronze compiler](docs/sql-bronze-module.md): three frozen stages (version 1) or a Dev-only release (version 2), with a fixed bounded create-only Spark worker. The [manual Dev pilot](docs/manual-owner-local-dev-pilot.md) completed load and target-only validation in supplied verified evidence; hosted governance, Test/Prod and independent source-count fidelity remain unproven. |
 
 The [bot-refusal proof run](https://github.com/Remc0000/Fabric-Delivery-OS-Control/actions/runs/44172361707)
@@ -350,6 +352,7 @@ organization's approved Python package source:
 python -m pip install ".[oidc]"
 fabric-delivery validate-manifest "D:\PrivateInstallation\manifest.json"
 fabric-delivery preflight --manifest "D:\PrivateInstallation\manifest.json" --spend-plan "D:\PrivateInstallation\offline-spend.json"
+fabric-delivery preflight-runtime --config "D:\PrivateInstallation\runtime.json"
 fabric-delivery self-test-dispatch
 fabric-delivery demo-delivery
 fabric-delivery compile-sql-bronze ".\examples\sql-bronze.synthetic.json" --output "D:\PrivateInstallation\synthetic-bronze-release"
@@ -403,7 +406,22 @@ Read the [operator/schema guide](docs/offline-operator.md) and the component gui
 [durable local dispatch](docs/durable-dispatch.md),
 [native evidence](docs/native-approval-verifier.md), and
 [OIDC](docs/github-oidc-verifier.md). The base authorization/spend package has no
-runtime dependencies; optional `github` and `oidc` extras add maintained libraries.
+runtime dependencies; optional `github`, `oidc` and `runtime` extras add maintained
+libraries. Five runtime APIs are exported without importing the optional SDKs.
+SDK tests visibly skip when the runtime extra is missing; such skips are not SDK
+proof. `preflight_runtime` is exported alongside the five execution APIs.
+Main reports **347 current combined source tests passed, zero skips**, after
+the separately scoped Silver corrections. Runtime source is unchanged; its
+prior 299 regression/62 focused snapshots remain separate evidence. The initial
+stdin runner's Windows-spawn failure was resolved by ordinary
+`python -B -m unittest` module execution, without a source fix.
+Final actual installed-wheel verification now passes **110 tests, zero skips**,
+outside checkout with tests-only `PYTHONPATH` and the real pinned SDK: 31 core/SDK,
+19 preflight, 14 operator and 46 separately scoped Silver. Seven implementation
+files match tested checkout/wheel bytes. Fresh import loads none of
+`agent_framework`, `azure.identity`, `openai`, `httpx2` or `pyspark`; runtime,
+preflight and separately scoped Silver exports are available. This is packaging
+proof, not live authentication/hosting/model execution or human PR acceptance.
 No CLI command approves real work, uses an installation ledger, launches an
 agent, contacts a model or deploys anything.
 
@@ -432,7 +450,7 @@ ready work together, with one worker claim and conservative crash/unknown
 handling. This does not supply a live dispatcher: trusted adapter/worker
 integration, actual storage/recovery proof, ongoing cancellation and
 target-conflict control remain required before external effects. The isolated Microsoft
-Agent Framework/Foundry harness, mediated tools and trusted usage reporting,
+Agent Framework/Foundry integration, mediated tools and trusted usage reporting,
 independently approved stage deployment workers, and complete live ingestion,
 Lakehouse, semantic-model and report delivery still need implementation.
 The first bounded SQL-to-Bronze artifact compiler is now present; its create-only
@@ -446,11 +464,85 @@ those gaps. Only after integration is verified should an adopter request the
 separate Dev, Test, acceptance, and production decisions in the lifecycle above.
 Do not bypass a missing permission, licensing restriction, or unknown policy.
 
+### Bounded direct-model runtime: local software scope only
+
+The human explicitly authorized **code, specifications and local tests of a real
+Microsoft Agent Framework/Foundry direct-model runtime on 2026-11-29**, not
+provisioning, paid inference, new permissions or Bronze changes. This is a Python
+SDK library, **not a Foundry hosted-agent deployment workflow**. `azd` is absent;
+no azd workflow or unapproved installer may run. No live runtime CLI/installer or
+live-ready preflight success is introduced. Existing commands remain offline.
+
+Use `fabric-delivery preflight-runtime --config <private-file>` (or
+`python -m fabric_delivery_core preflight-runtime --config <private-file>`) for
+read-only local configuration, exact five SDK metadata pins and actual worker
+snapshot readability checks. JSON remains `schema_version: 1`, `scope:
+offline_only`, `execution_enabled: false`, `live_execution: unsupported`, with
+boolean `offline_checks_passed`. Exit **3** means all local checks passed but
+live execution remains blocked; exit **2** means local checks failed.
+No MI, SDK client, Agent, child process, network/model call or state/ledger write
+is performed. Metadata/readability is not authenticated supply chain, identity,
+input/claim freshness, host/ACL, expertise or ledger integration proof. All six
+fixed live blockers are listed in the runtime guide below.
+
+Read the [runtime guide](docs/bounded-agent-runtime.md) and
+[separate checklist](openspec/changes/build-bounded-foundry-agent-runtime/tasks.md).
+Manual host prerequisites and pause points are:
+
+1. Keep reviewed endpoint/deployment/API version, explicit managed-identity
+   tenant/client/object IDs, instructions and finite bounds in private adopter
+   configuration. The version-1 endpoint is a canonical public-cloud
+   `https://resource.openai.azure.com` origin; private DNS must retain that origin.
+   No human/parent Azure CLI credential fallback or new IAM grant is allowed.
+2. Use only already authorized D: local tooling. The parent completed the
+   user-confirmed protected-feed installation in a D: Python environment:
+   `agent-framework-core==1.26.0`, `agent-framework-openai==1.18.2` and
+   `azure-identity==1.25.3`, with resolved `openai==3.57.0` and `httpx2==2.16.2`,
+   through `https://packagefeedproxy.microsoft.io/pypi/simple`. The parent inspected
+   actual SDK source/signatures, not stale documentation. SDKs are the optional
+   `runtime` extra; this guide authorizes no additional installation.
+3. Prove private ACLs and reliable local filesystem semantics outside Git.
+   A child process is a deadline boundary, not a security sandbox. Review exact
+   manifest/claim/profile/input/worker-byte bindings and host input policy before
+   any separately authorized invocation; typed objects alone are not authority.
+4. Preserve the exclusive execution-ID intent and private payload/result files.
+   Cancellation/deadline termination applies only to the owned local PID. A
+   failed or ambiguous attempt cannot be retried, adopted, overwritten or refunded
+   automatically. Pause for authorized private reconciliation; never delete an
+   intent to revive an execution ID.
+5. Parent's ten real-SDK HTTP mock tests verify the caller-owned
+   `AsyncAzureOpenAI`, `OpenAIChatCompletionClient` and `Agent(client=..., tools=None)`.
+   The guard locks origin/path/API version/deployment/prompt/instructions, excludes
+   API keys and permits at most one POST, without redirect or 429 retry.
+   SDK `max_tokens` becomes wire `max_completion_tokens`; `store` is false.
+   SDK tool choice is none, but redundant wire `tool_choice` is omitted when
+   no tools are declared: the guard accepts missing/none only with no tools.
+   Explicit-MI token checks cover AAD tenant/client/object/audience/lifetime
+   context, not JWT-signature or native-grant proof. Human/API-key environment
+   fallback is refused and credential/HTTP closure is asserted locally.
+   Current combined source validation passes 347 tests; final actual installed-
+   package verification passes 110 outside checkout, both without skips.
+   Neither proves installed-host/
+   IAM, live authentication or server cancellation.
+   Keep those live boundaries, provider billing, authoritative native-
+   approval/ledger joining and human PR review pending until separately
+   evidenced/approved.
+   Complete provider input/output/total integer usage is mandatory, not estimated
+   or defaulted to zero; truncated generation is not success. Unpaired-surrogate
+   output now persists a closed failure reason. Output caps and post-response total-token denial are not
+   hard total-token or infrastructure invoice caps. No automatic ledger settlement,
+   outbox completion, grant issuance or refund follows a runtime result.
+
 ## Contract reference
 
 Draft proposals live under `openspec/changes`. They remain unapproved until a
 human explicitly reviews the applicable revision. OpenSpec validation checks
 document structure; it does not prove security or authorize implementation.
+The [bounded runtime proposal](openspec/changes/build-bounded-foundry-agent-runtime/proposal.md)
+records the separate 2026-11-29 software authorization; its
+[design](openspec/changes/build-bounded-foundry-agent-runtime/design.md) and
+[behavior contract](openspec/changes/build-bounded-foundry-agent-runtime/specs/bounded-agent-runtime/spec.md)
+do not authorize live effects or promote the broader runtime milestones.
 
 The separate [Teams experience proposal](openspec/changes/add-teams-experience-layer/proposal.md)
 adds optional conversational intake, private issue/PR feedback and navigation to

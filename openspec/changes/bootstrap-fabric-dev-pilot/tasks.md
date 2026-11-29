@@ -5,7 +5,7 @@
 - [x] 1.3 Recheck selected capacity/name absence and create only the workspace and schema-enabled Lakehouse.
 - [x] 1.4 Verify persisted assignment/schema metadata and retain private item IDs/receipt.
 - [x] 1.5 Publish sanitized specification/evidence in [framework #21](https://github.com/Remc0000/Fabric-Delivery-OS/pull/21) without claiming an installer or live data delivery.
-- [ ] 1.6 Obtain human documentation review/merge; publication is not acceptance.
+- [x] 1.6 Record human documentation acceptance through framework #21, merged on 2026-11-29 at `494cd847e0b9f4194d527b9dd7fb124b07b27723`; no later execution authority is inferred.
 
 ## 2. SQL-to-Bronze gates at original bootstrap creation
 
@@ -20,8 +20,8 @@ requirements and exported bytes. The separate [manual pilot documentation PR #23
 records supplied completion evidence for separately authorized load and
 target-only validation. Neither compiler acceptance nor that bounded pilot
 proves hosted/native approval, Test/Prod, promotion or independent source-count
-equality. This bootstrap PR does not import PR #23's files or mark their review
-accepted.
+equality. PR #23 was independently human-merged on 2026-11-29; its acceptance
+does not expand this original bootstrap scope.
 
 ## Bounded evidence on 2026-11-26
 
@@ -39,4 +39,5 @@ accepted.
   within the original bootstrap scope.
 - At original publication, all 9 then-current OpenSpec changes passed strict validation; 41 relative links in
   changed Markdown resolved and whitespace checks passed. Public source contains
-  no live item/account mapping. Human documentation review/merge remains pending.
+  no live item/account mapping. Subsequent human documentation acceptance is
+  recorded above.

@@ -18,6 +18,20 @@ task count, not platform readiness, execution authority or release acceptance.
 Open PR work is labeled explicitly. Private identifiers/configuration and
 detailed installation evidence remain in the private solution.
 
+## Authorized bounded Dev Silver continuation (2026-11-29)
+
+The separate [Silver checklist](../build-bounded-bronze-silver/tasks.md) records
+software-only scope for the existing Dev pilot. Original columns are retained;
+source mappings, historical snapshot evidence and proposed keys stay private.
+This does not authorize new live discovery, DDL, notebook jobs or data changes.
+
+- [x] S.1 Record human authorization for Silver design, code and local tests for all ten pilot tables, retaining all originally selected columns.
+- [x] S.2 Implement the strict offline metadata compiler, version-pinned create-only worker, separate schema bootstrap and independent validation artifacts.
+- [x] S.3 Verify synthetic Silver controls and preserve Bronze behavior: 46 Silver cases, 347 combined regression cases, and 110 installed-package cases outside the checkout passed without skips.
+- [x] S.4 Integrate the offline `compile-bronze-silver` operator and top-level compiler export; successful compilation is not execution authority.
+- [ ] S.5 Obtain human implementation review and exact private execution-scope approval before any live Silver operation.
+- [ ] S.6 Separately prove current source/target bindings, real Delta behavior, parent hard cancellation, execution and independent Silver validation; no Gold or Test/Prod promotion is implied.
+
 ## 0. Authorized bounded framework core (2026-11-17)
 
 - [x] 0.1 Record the human-authorized scope: implement only immutable-request and durable one-attempt authorization primitives; no platform or deployment authorization is inferred.
@@ -102,6 +116,20 @@ detailed installation evidence remain in the private solution.
     - [x] 2.6.1.1 Complete the pilot's owner-local native installation/full-selected-scope observations and confirm temporary metadata-token revocation, with safe receipts checked against the unchanged reviewed plan; live broker and authoritative authorization joining remain incomplete.
 
 ## 3. Isolated agent runtime
+
+The separately authorized 2026-11-29
+[bounded direct-model runtime checklist](../build-bounded-foundry-agent-runtime/tasks.md)
+tracks code/specifications/local tests only. It does not complete these broader
+milestones or authorize paid calls, provisioning, new permissions, Bronze changes
+or hosted-agent deployment. Main reports 347 current combined source tests
+passed, zero skips, after separately scoped Silver corrections. Prior runtime-
+only 299 regression/62 focused snapshots remain separate evidence; runtime
+source is unchanged and preflight remains read-only. Final actual installed-
+wheel verification passes 110 tests outside checkout, zero skips, using tests-
+only PYTHONPATH and real pinned SDK; seven implementation files match wheel/
+checkout bytes and fresh imports load no optional SDK/Spark libraries.
+The read-only local command never reports live readiness. Human PR review and live host/identity/server
+cancellation proof remain pending; no new human acceptance is asserted here.
 
 - [ ] 3.1 Confirm the Python/Agent Framework and Foundry integration with pinned dependencies; verify configured model authentication without human session reuse or provider fallback.
   - [x] 3.1.1 Provision the separately authorized private Azure foundation with private preservation evidence; no deployed/called model or active Agent Framework runtime is implied.
