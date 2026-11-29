@@ -5,7 +5,7 @@
 - [x] 1.3 Document operator steps, the private parent evidence interface and supplied verified completion of offline work, byte equality, manual Dev load and target-only validation.
 - [x] 1.4 Validate affected OpenSpec, relative links and whitespace without installing tools.
 - [x] 1.5 Prepare the sanitized spec/docs-only diff for commit and independent human PR review.
-- [ ] 1.6 Obtain independent human documentation review/merge.
+- [x] 1.6 Record human documentation acceptance through [framework #23](https://github.com/Remc0000/Fabric-Delivery-OS/pull/23), merged on 2026-11-29 at `8a185fbb56638f6cca526fee024864f1c2a19465`; no hosted or later-stage execution authority is inferred.
 
 ## 2. Separate private live proof, not work authorized by this change
 

@@ -29,6 +29,10 @@ def main(argv: list[str] | None = None) -> int:
     readiness = subcommands.add_parser("preflight", help="report offline inputs and live blockers")
     readiness.add_argument("--manifest", required=True, help="ordinary local manifest JSON file")
     readiness.add_argument("--spend-plan", help="optional private offline spend-plan JSON file")
+    runtime_readiness = subcommands.add_parser(
+        "preflight-runtime", help="check private runtime config and local SDK metadata; no live readiness"
+    )
+    runtime_readiness.add_argument("--config", required=True, help="ordinary local private runtime JSON file")
     subcommands.add_parser(
         "self-test-dispatch", help="exercise synthetic atomic dispatch in disposable local stores"
     )
@@ -40,6 +44,11 @@ def main(argv: list[str] | None = None) -> int:
     )
     bronze.add_argument("contract", help="private metadata-only contract JSON file")
     bronze.add_argument("--output", required=True, help="new directory under protected private storage")
+    silver = subcommands.add_parser(
+        "compile-bronze-silver", help="compile reviewed Bronze metadata into a new private Silver release"
+    )
+    silver.add_argument("contract", help="private metadata-only Dev Silver contract JSON file")
+    silver.add_argument("--output", required=True, help="new directory under protected private storage")
     try:
         arguments = parser.parse_args(argv)
         if arguments.command == "validate-manifest":
@@ -47,6 +56,11 @@ def main(argv: list[str] | None = None) -> int:
             code = 0 if report.offline_checks_passed else 2
         elif arguments.command == "preflight":
             report = preflight(arguments.manifest, arguments.spend_plan)
+            code = 3 if report.offline_checks_passed else 2
+        elif arguments.command == "preflight-runtime":
+            from .runtime_preflight import preflight_runtime
+
+            report = preflight_runtime(arguments.config)
             code = 3 if report.offline_checks_passed else 2
         elif arguments.command == "self-test-dispatch":
             from .self_test import dispatch_self_test
@@ -57,6 +71,11 @@ def main(argv: list[str] | None = None) -> int:
             from .delivery_demo import delivery_demo
 
             report = delivery_demo()
+            code = 0 if report.offline_checks_passed else 2
+        elif arguments.command == "compile-bronze-silver":
+            from .bronze_silver import compile_bronze_silver
+
+            report = compile_bronze_silver(arguments.contract, arguments.output)
             code = 0 if report.offline_checks_passed else 2
         else:
             from .preflight import _read

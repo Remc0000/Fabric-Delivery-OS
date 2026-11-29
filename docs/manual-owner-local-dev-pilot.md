@@ -13,9 +13,10 @@ defines this separately authorized private execution path.
 | Manual owner-local pilot | Privately bound owner-run metadata preflight, create-only load and target-only validation completed under the original conditional scope authorization. | A native GitHub grant, hosted Delivery-OS agents, automated approval, Test/Prod, promotion/deployment or independent source-count fidelity. |
 | Intended hosted governance | Offline registry/grant/spend/outbox components and broader proposals describe pieces of a future path. | No installed hosted path, evidence-to-grant service, Test/Prod or automated promotion/deployment has been demonstrated. |
 
-PR #21 remains a separate open bootstrap documentation PR; this change does
-not import or merge it. Private provisioning is supplied context, not a new
-provisioning operation performed by this documentation work.
+The human separately accepted bootstrap documentation through PR #21 and this
+manual-pilot documentation through PR #23 on 2026-11-29. These merges grant no
+hosted runtime or later-stage execution authority. Private provisioning is
+supplied context, not a new operation performed by this documentation work.
 
 ## Exact pilot bounds
 

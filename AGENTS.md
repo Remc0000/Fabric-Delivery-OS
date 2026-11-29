@@ -22,8 +22,9 @@ installation-ledger writes; preflight remains live-blocked. The explicit
 grant consumption, maximum spend reservation and one worker claim, with terminal
 usage coordination. Its inert self-test uses only fresh disposable synthetic
 stores. There is no live worker dispatch, cloud provisioning, evidence-to-grant
-join or production storage/recovery proof. Microsoft Agent Framework/Foundry remains the intended model
-runtime, outside this library. Keep synthetic tests offline and public.
+join or production storage/recovery proof. The later bounded Agent Framework/
+Foundry software continuation below does not clear those live boundaries.
+Keep synthetic tests offline and public.
 
 The explicit 2026-11-18 continuation also permits a reusable SQL-to-Bronze
 artifact compiler and fixed create-only Spark worker source, tracked in issue #9
@@ -89,6 +90,67 @@ execution-disabled output. No live identity, model/tool/source/Fabric access or
 deployment is authorized by that selection or the prior merge.
 
 Keep implementation and related specifications consistent after approval.
+The explicit 2026-11-29 continuation authorizes code, specifications and local
+tests of a real Microsoft Agent Framework/Foundry direct-model Python SDK
+library runtime only. It authorizes no provisioning, paid model call, new
+permissions, Bronze changes or private-pilot access. This is not a Foundry
+hosted-agent deployment flow. `azd` is absent; do not run azd workflows or install
+it without separate approval. The parent owns SDK code/dependencies. The
+user-confirmed protected-feed install completed only in D:, resolving core
+1.26.0, OpenAI provider 1.18.2, azure-identity 1.25.3, openai 3.57.0 and
+httpx2 2.16.2. Parent source/signature inspection and 31 passing focused tests
+(21 core including three Windows spawn cases, ten real-SDK HTTP mock cases;
+no skips in the runtime environment) establish bounded local evidence only.
+See `docs/bounded-agent-runtime.md` and
+`openspec/changes/build-bounded-foundry-agent-runtime`.
+
+The runtime is trusted-host-only, not an agent tool or approval service.
+Bind the exact claim/manifest/profile, prompt UTF-8 digest, private configuration
+and actual harness/adapter bytes. Persist one exclusive fsynced execution-ID
+intent before validation/launch; failed, drifted, expired or cancelled attempts
+remain burned, without retry, refresh, overwrite or adoption. Use only the fixed
+SDK backend and explicit managed identity, never parent/human Azure CLI fallback,
+arbitrary code, tools, shell, MCP or Skills loaders. The child process bounds local
+deadlines, not security isolation or provider billing. Private ACLs/reliable
+local storage are host prerequisites, not proven by Python file modes. Missing
+usage is never zero; cancellation, lateness, malformed output, unknown usage and
+token/byte breaches cannot report success. Real SDK mock-HTTP checks verify
+zero retry/redirect, at most one POST, `max_tokens` mapped to
+`max_completion_tokens`, `store: false` and SDK tool choice none with no tools.
+The SDK omits redundant wire `tool_choice`; the guard permits only missing/none
+with no tools, not a promised mandatory field. Explicit MI token context checks
+are not JWT-signature/native-grant or live authentication proof. Human/API-key
+environment fallback is refused; credential/HTTP closure is locally asserted.
+Five base runtime exports remain standard-library-only; SDKs use the optional
+`runtime` extra. Missing-extra SDK test skips are visible, never SDK proof.
+The subsequently integrated `fabric-delivery preflight-runtime --config` and
+`preflight_runtime(config_path)` perform read-only local config, exact five SDK
+metadata pins and worker-snapshot readability checks only. Its schema-1 report
+retains offline-only/execution-disabled/live-unsupported output; exit 3 means
+local checks passed but live execution is blocked, and exit 2 means local failure.
+It creates no MI/client/Agent/process and makes no network/model calls or state/
+ledger writes. All six fixed blockers remain, including SDK origin/supply chain and
+unloaded expertise. The helper reports 19 focused preflight tests passed;
+the integrated suite now passes 62 cases with zero skips (21 core, ten real-SDK
+HTTP mock, 19 preflight, 12 operator). `preflight_runtime` is also exported at
+package top level alongside the five runtime execution APIs.
+Main reports current combined source validation passed 347 tests, zero skips,
+after the separately scoped Silver corrections. Prior runtime-only 299/62
+snapshots remain separate evidence; runtime/adapter/preflight source is unchanged.
+The first custom stdin runner
+failed Windows multiprocessing spawn; ordinary `python -B -m unittest` with an
+explicit module list passed without a source fix. Final installed-wheel proof
+now passes 110 cases, zero skips, outside checkout with tests-only PYTHONPATH
+and the real pinned SDK. Seven implementation files match tested checkout/zip
+bytes. Fresh package import loads none of agent_framework, azure.identity,
+openai, httpx2 or pyspark; runtime/preflight and separate Silver exports exist.
+Human PR review and all live boundaries remain pending.
+These local checks do not prove installed host/IAM, live MI authentication or
+server cancellation. No automatic settlement,
+outbox/grant update or refund is authorized. Native authorization/ledger joining,
+installed hosting/tool policy, live authentication/cancellation and extra stages
+retain separate gates; no complete platform readiness is implied.
+
 Make setup reusable across adopter-owned projects: use private installation
 parameters rather than embedding this installation's values. Prefer reviewed
 scripts for supported setup and document every unavoidable manual step, scope,
@@ -124,3 +186,14 @@ Separately authorized source-catalog metadata and private pilot planning are
 not source-record, sensitive-column, identity/permission, notebook deployment
 or load approval. Real private mappings and observations stay out of this
 repository and its public logs; no worker is activated by this continuation.
+
+On 2026-11-29 the human separately authorized Dev Bronze-to-Silver design,
+software and local tests for all ten existing pilot tables, retaining all
+originally selected columns. Keep supplied private mappings and existing
+metadata evidence private. The proposed target is a new `silver` schema in
+the same schema-enabled Dev Lakehouse; do not move or change Bronze.
+Validate declared keys, required values and types without silently dropping
+rows or casting columns. This continuation authorizes no new live discovery,
+schema creation, notebook deployment/run, data write, overwrite, retry,
+permission change, Gold layer or hosted agent activation. Present the exact
+private execution proposal for separate human authorization before Fabric effects.

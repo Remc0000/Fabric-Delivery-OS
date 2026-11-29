@@ -12,7 +12,7 @@ from unittest.mock import patch
 from uuid import uuid4
 
 from fabric_delivery_core.operator import main
-from fabric_delivery_core.preflight import preflight
+from fabric_delivery_core.preflight import OfflineCheck, OfflineReport, preflight
 from fabric_delivery_core.spend import PriceCard, SpendBudget
 from test_authorization import NOW, manifest
 
@@ -117,6 +117,69 @@ class OperatorTests(unittest.TestCase):
         self.assertEqual(result.checks[1].status, "unknown")
         self.assertFalse(result.offline_checks_passed)
         self.assertIs(json.loads(result.to_json())["execution_enabled"], False)
+
+    def test_runtime_preflight_local_success_stays_blocked_and_failure_is_closed(self):
+        for status, expected_code in (("ready", 3), ("missing", 2)):
+            with self.subTest(status=status):
+                report = OfflineReport((OfflineCheck("config", status, "synthetic_local_check"),))
+                with patch(
+                    "fabric_delivery_core.runtime_preflight.preflight_runtime", return_value=report
+                ) as checker, patch(
+                    "socket.socket.connect", side_effect=AssertionError("network forbidden")
+                ):
+                    code, result = self.invoke(
+                        "preflight-runtime", "--config", "PRIVATE_RUNTIME_CONFIG"
+                    )
+                checker.assert_called_once_with("PRIVATE_RUNTIME_CONFIG")
+                self.assertEqual(code, expected_code)
+                self.assertIs(result["execution_enabled"], False)
+                self.assertEqual(result["live_execution"], "unsupported")
+                self.assertNotIn("PRIVATE_RUNTIME_CONFIG", json.dumps(result))
+                self.assertEqual(len(list(self.directory.iterdir())), 2)
+
+    def test_runtime_preflight_requires_config_and_real_entrypoint_sanitizes_missing_file(self):
+        code, report = self.invoke("preflight-runtime")
+        self.assertEqual(code, 2)
+        self.assertEqual(report["checks"][0]["reason"], "invalid_arguments")
+        result = subprocess.run(
+            [sys.executable, "-B", "-m", "fabric_delivery_core", "preflight-runtime",
+             "--config", str(self.directory / "PRIVATE_RUNTIME_CONFIG")],
+            capture_output=True, text=True, timeout=30, check=False,
+        )
+        self.assertEqual(result.returncode, 2)
+        self.assertEqual(result.stderr, "")
+        self.assertIs(json.loads(result.stdout)["execution_enabled"], False)
+        self.assertEqual(json.loads(result.stdout)["checks"][0]["reason"], "runtime_config_unreadable")
+        self.assertNotIn("PRIVATE_RUNTIME_CONFIG", result.stdout)
+
+    def test_silver_compilation_cli_routes_private_paths_without_echo_or_live_authority(self):
+        report = OfflineReport((OfflineCheck("silver_artifacts", "ready", "compiled_not_deployed"),))
+        with patch(
+            "fabric_delivery_core.bronze_silver.compile_bronze_silver", return_value=report
+        ) as compiler:
+            code, result = self.invoke(
+                "compile-bronze-silver", "PRIVATE_SILVER_CONTRACT", "--output", "PRIVATE_RELEASE"
+            )
+        compiler.assert_called_once_with("PRIVATE_SILVER_CONTRACT", "PRIVATE_RELEASE")
+        self.assertEqual(code, 0)
+        self.assertIs(result["execution_enabled"], False)
+        self.assertNotIn("PRIVATE", json.dumps(result))
+        self.assertEqual(len(list(self.directory.iterdir())), 2)
+
+    def test_silver_compilation_cli_requires_new_output_and_sanitizes_failures(self):
+        code, report = self.invoke("compile-bronze-silver", "PRIVATE_SILVER_CONTRACT")
+        self.assertEqual(code, 2)
+        self.assertEqual(report["checks"][0]["reason"], "invalid_arguments")
+        with patch(
+            "fabric_delivery_core.bronze_silver.compile_bronze_silver",
+            side_effect=ValueError("PRIVATE_FAILURE_DETAIL"),
+        ):
+            code, report = self.invoke(
+                "compile-bronze-silver", "PRIVATE_SILVER_CONTRACT", "--output", "PRIVATE_RELEASE"
+            )
+        self.assertEqual(code, 2)
+        self.assertEqual(report["checks"][0]["reason"], "offline_check_failed")
+        self.assertNotIn("PRIVATE", json.dumps(report))
 
     def test_invalid_expired_missing_and_duplicate_input_fail_without_private_echo(self):
         self.manifest_path.write_text(

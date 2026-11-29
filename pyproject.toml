@@ -16,6 +16,13 @@ fabric-delivery = "fabric_delivery_core.operator:main"
 [project.optional-dependencies]
 github = ["requests>=2.32.5,<3"]
 oidc = ["requests>=2.32.5,<3", "PyJWT[crypto]>=2.13,<3", "cryptography>=46,<51"]
+runtime = [
+    "agent-framework-core==1.26.0",
+    "agent-framework-openai==1.18.2",
+    "azure-identity==1.25.3",
+    "openai==3.57.0",
+    "httpx2==2.16.2",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]

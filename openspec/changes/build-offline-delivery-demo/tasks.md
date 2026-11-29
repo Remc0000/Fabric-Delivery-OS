@@ -4,7 +4,7 @@
 - [x] 1.2 Compose real supplied-data intake/skills and four-store grant/claim/accounting with no external inputs.
 - [x] 1.3 Verify pre-grant and replay denial, permanent skill/capture drift and closed failures.
 - [x] 1.4 Integrate CLI/docs, run targeted/full tests, strict OpenSpec and installed-wheel rehearsal.
-- [ ] 1.5 Obtain human implementation review/merge; publication is not acceptance.
+- [x] 1.5 Record human implementation acceptance through [framework #20](https://github.com/Remc0000/Fabric-Delivery-OS/pull/20), merged on 2026-11-26 at `bee4f8832fc43391ad8e6ad026292f0754c9ccea`; this accepts only the bounded offline rehearsal.
 
 ## 2. Separate live work
 
@@ -26,4 +26,4 @@
 - All 9 OpenSpec changes passed strict validation; 48 changed-document relative
   links resolved and whitespace checks passed.
 - No live source, skill, model, identity, worker or Fabric behavior is proven.
-  Human implementation review/merge remains pending.
+  Human implementation acceptance is recorded above; live activation remains separate.
