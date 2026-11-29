@@ -76,7 +76,7 @@ IAM/storage, live federation, provider execution or software acceptance.
 
 ## 4. Human and live gates (not authorized by this continuation)
 
-- [ ] 4.1 Obtain human review/acceptance of this broker software slice.
+- [x] 4.1 Record human review/acceptance through PR #26, squash commit `186d5c55f8e4368d3843dc4f232542b7abf7f4eb`, on 2026-11-29. Software acceptance supplies no native grant or live activation.
 - [ ] 4.2 Separately authorize and prove private authenticated ingress, source/policy authority and the external human-authentication-to-grant issuer.
 - [ ] 4.3 Prove disabled administrative bypass, human credential separation, exact runtime App provenance and private input binding.
 - [ ] 4.4 Separately approve/prove live control/OIDC delivery, Azure federation, IAM/ACLs, durable storage and reconciliation.

@@ -1,5 +1,44 @@
 # Working agreement
 
+## Latest operational authorization (2026-11-29)
+
+The human now explicitly permits deploying and using Azure resources for this
+Delivery OS and performing live Fabric data processing. This supersedes the
+earlier no-deployment/no-model/no-Fabric restrictions for the newly authorized
+operational continuation, not the historical interpretation of software tests.
+Keep the agreed private aggregate ceiling through 2026-11-30 17:00 CET; verify
+prices, availability and bounded execution before incurring costs. Preserve
+existing resources and Bronze data. Start with the already mapped Dev target;
+do not infer unspecified Test/Prod mappings or expose source records to models
+or public repositories. New rights must be minimal and justified by the exact
+deployment; no blanket administrative grants or protection bypass.
+
+Operational permission is not an authenticated native execution grant, a
+software review, proven isolation, or an invoice hard cap. Do not manufacture
+grants, clear unsupported authentication with configuration flags, self-approve
+or merge PRs, or retry ambiguous live effects. Required infrastructure plan,
+security validation and risk-acknowledged deployment gates still apply.
+Record detailed plans, immutable artifacts and live receipts privately on D:.
+While the human is unavailable, continue independent authorized work and park
+only the task needing a missing material decision or permission.
+
+The human also permits a normal restart/resumption of approved Azure services
+after an overnight stop. Check applicable shutdown policy and the cost window
+first. Do not disable policy, bypass a denied start, or repeatedly restart
+against mandatory shutdown. Restarting a VM does not authorize replaying
+consumed requests or ambiguous Fabric/model effects. Preserve durable intents
+and inspect the recorded job/result before deciding whether observation can
+resume; partial writes and unknown usage still require reconciliation.
+
+The ongoing software continuation adds an inert schema-1 installation human-role
+sub-contract and pure validator. It checks complete declared roles, explicit solo
+sharing and configured separation pairs; supplied human labels and numeric IDs
+are assertions, never authenticated credentials or grants. Keep reports
+offline-only, execution-disabled and authentication-unknown. No new installer,
+CLI effect, IAM, ledger write or native approval conversion follows from it.
+Full installation schemas and separate human implementation acceptance remain
+pending; update matching specifications and verify package import isolation.
+
 The human's delivery target is the full OS by 2026-11-30 17:00; Teams is optional
 and must not delay the critical path. A separately approved activation assessment
 may read existing related project configuration and Azure/GitHub/Fabric metadata
@@ -22,6 +61,10 @@ retry/adoption. All executions of this slice use disposable synthetic records
 and mocked GitHub/JWKS/model transports. No real grants, GitHub intake/dispatch,
 model calls, Azure changes, credentials, listeners or Fabric operations are
 authorized. Preserve legacy schemas/CLIs, SDK-free base imports and host authority.
+
+The human subsequently squash-merged broker PR #26 on 2026-11-29 at
+`186d5c55f8e4368d3843dc4f232542b7abf7f4eb`. This accepts its bounded software
+and supplied synthetic evidence only; no grant issuer or live worker is activated.
 
 Human squash merge of private-host PR #25 at
 `bad78576dbcf09da15e467bee18341cd8fe61f5f` on 2026-11-29 accepts its bounded

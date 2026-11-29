@@ -6,6 +6,11 @@ native/OIDC correlation and a handoff of an **already externally authorized**
 grant. It does **not** supply the missing actual native-human
 authentication-to-grant authority or an end-to-end production platform.
 
+The human accepted this bounded broker software through
+[PR #26](https://github.com/Remc0000/Fabric-Delivery-OS/pull/26), squash commit
+`186d5c55f8e4368d3843dc4f232542b7abf7f4eb`, on 2026-11-29.
+That software acceptance issues no grant and activates no live worker.
+
 See the [proposal](../openspec/changes/build-native-approval-broker/proposal.md),
 [design/API contract](../openspec/changes/build-native-approval-broker/design.md)
 and [evidence checklist](../openspec/changes/build-native-approval-broker/tasks.md).

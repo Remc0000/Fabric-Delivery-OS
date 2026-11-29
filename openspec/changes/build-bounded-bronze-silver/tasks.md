@@ -54,7 +54,14 @@ keys, independent synthetic-data classification and every live gate remain
 open. PK/FK declarations are proposals for human review. No software result
 authorizes discovery, relocation, bootstrap or writes.
 
-## 4. Separately approved live gates — not authorized by this change
+## 4. Live continuation — permission is separate from proof
+
+The human subsequently authorized live Fabric processing on 2026-11-29.
+Use the known private Dev mapping and preserve Bronze and all selected original
+columns. This permits preparing the bounded live continuation, but does not
+prove the exact contract, current baseline, isolation, data classification,
+original source fidelity or independent validation. It is not a native grant
+or permission for unspecified Test/Prod targets. Detailed evidence stays private.
 
 - [ ] 4.1 Independently review private classification, exact contract/mappings/versions/counts, rights, complete artifacts and target baseline.
 - [ ] 4.2 Obtain separate human scope for frozen schema bootstrap and verify the approved Livy/operator action.
@@ -63,5 +70,6 @@ authorizes discovery, relocation, bootstrap or writes.
 - [ ] 4.5 Establish original SQL-source count fidelity independently; Bronze/Silver equality is insufficient.
 - [ ] 4.6 Establish live compatibility/cancellation, installed/native governance and any later recovery authorization.
 
-Unchecked live items are boundaries, not a plan to execute them now. There is no
-Test/Prod, Gold, model use, hosted activation or Teams implementation here.
+Unchecked live items still require their stated checks and scoped decisions.
+There is no Test/Prod, Gold, model use, hosted activation or Teams implementation
+in this Silver change.

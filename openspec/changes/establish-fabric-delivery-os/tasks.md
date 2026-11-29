@@ -30,6 +30,26 @@ project configuration and Azure/GitHub/Fabric metadata, excluding secrets,
 source records and real registry/grant/spend/outbox state. The resulting exact
 private activation proposal is not permission to deploy or execute.
 
+### Subsequent operational authorization (2026-11-29)
+
+The human subsequently explicitly permitted Azure deployment/use and live
+Fabric data processing for this OS. The agreed aggregate budget stays private
+and expires at 2026-11-30 17:00 CET. Preserve existing resources and Bronze; use the
+known Dev mapping first. This supersedes the earlier operational prohibitions
+for this continuation, not historical evidence boundaries. It does not prove
+native grant authority, data classification, worker isolation or readiness,
+authorize self-merge, or supply unspecified Test/Prod mappings. Keep source
+records out of models/public artifacts and retain exact plan/security gates.
+
+- [x] A.1 Record the explicit Azure-use and live-Fabric operational permission separately from native grants and historical software evidence.
+- [ ] A.2 Verify an additive host/model/private-network plan, availability, pricing, minimum rights and required approval/security gates before provisioning.
+  - [x] A.2.1 Verify a separate patched CPython 3.14.10 offline SDK stage: 33 exact installed pins, imports/constructors and ten synthetic adapter tests passed. Retain the original inline-harness evidence limitation; no ordinary venv install, security isolation, live identity or deployment is proved.
+- [ ] A.3 Reconcile private Dev Silver inputs, current Bronze/target baseline, bounded create-only execution and independent validation.
+  - [x] A.3.1 Execute one separately permitted manual-owner read-only baseline and independently bind its notebook exit to the exact definition, job, plan and batch. All ten declared pinned Bronze checks passed; Silver remained absent. Original SQL fidelity, source semantics and native agent authority remain unproven.
+  - [ ] A.3.2 Prepare and separately verify bounded create-only schema/load execution and independent Silver validation; the read-only baseline does not complete this step.
+- [ ] A.4 Verify actual deployment, durable host storage, identity/model access and live outcomes without claiming unsupported native automation or full OS acceptance.
+- [x] A.5 Document permitted normal restart versus policy bypass, durable-state revalidation and no replay of ambiguous effects in [live operation guidance](../../../docs/live-operations.md); no restart daemon or live recovery proof is implied.
+
 ## Authorized native approval broker continuation (2026-11-29)
 
 After human merge of PR #25, the human explicitly selected native approval
@@ -44,7 +64,7 @@ prerequisites. The fifth broker file is not part of the atomic four-file ledger.
 - [x] N.2 Implement immutable private registration, correlated observations and conservative existing-grant handoff without issuing authority.
 - [x] N.3 Verify synthetic signatures/bindings, denial, replay, drift and handoff ambiguity while preserving legacy behavior.
 - [x] N.4 Document reusable trusted-service integration and verify the installed package, imports and strict specifications.
-- [ ] N.5 Obtain separate human implementation review; live authentication, ingestion, grants and execution remain separately gated.
+- [x] N.5 Record human implementation acceptance through PR #26 at `186d5c55f8e4368d3843dc4f232542b7abf7f4eb`; live authentication, ingestion, grants and execution remain separately gated.
 
 ## Authorized private Azure agent host continuation (2026-11-29)
 
@@ -131,6 +151,7 @@ This does not authorize new live discovery, DDL, notebook jobs or data changes.
 - [x] 2.0 Record the human-requested reusable setup contract and current manual App enrollment steps in the README; keep installation values private and distinguish proposed scripts from shipped functionality.
   - [ ] 2.0.1 Implement and verify the separately approved parameterized setup scripts, protected credential enrollment, resumable manual checkpoints and actual installation acceptance; documentation alone does not complete onboarding.
 - [ ] 2.1 Define installation schemas and role-separation validation; verify both the allowed solo profile and a disallowed conflicting assignment.
+  - [x] 2.1.1 Implement and synthetically verify only the [declared human-role sub-contract](../build-installation-human-roles/tasks.md), complete assignments, explicit solo sharing and configured separation conflicts. No identity authentication, grant authority or full installation acceptance is implied.
 - [ ] 2.2 Implement a read-only prerequisite report; verify unsupported GitHub, model, tool, capacity, and identity capabilities block dependent setup.
   - [x] 2.2.1 Implement only offline manifest/spend-plan/import checks with explicit unknown live capabilities; this does not complete cloud/installation preflight.
   - [ ] 2.2.2 Verify actual installation configuration, CLI/tool capabilities, identities, models, GitHub protection/federation and Fabric capacity before setup activation.

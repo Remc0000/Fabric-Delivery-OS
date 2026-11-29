@@ -26,6 +26,11 @@ from .dispatch import DispatchClaim, DispatchDenied, DispatchProfile, SQLiteDisp
 from .github_intake import (
     GitHubIntakeDenied, GitHubIntakeReceipt, GitHubIssueSnapshot, OfflineGitHubIntake,
 )
+from .installation_contract import (
+    HUMAN_ROLES, DeclaredHuman, HumanRoleAssignment, InstallationContract,
+    InstallationContractDenied, InstallationRolePolicy, InstallationRoleReport,
+    RoleSeparation, validate_installation_contract,
+)
 from .request_registry import (
     IssueRevision, RegistryDenied, RegistryRequest, RegistrySnapshot,
     RequestPolicy, RequestRule, SQLiteRequestRegistry,
@@ -71,6 +76,15 @@ __all__ = [
     "GitHubIntakeReceipt",
     "GitHubIssueSnapshot",
     "OfflineGitHubIntake",
+    "HUMAN_ROLES",
+    "DeclaredHuman",
+    "HumanRoleAssignment",
+    "InstallationContract",
+    "InstallationContractDenied",
+    "InstallationRolePolicy",
+    "InstallationRoleReport",
+    "RoleSeparation",
+    "validate_installation_contract",
     "IssueRevision",
     "RegistryDenied",
     "RegistryRequest",
