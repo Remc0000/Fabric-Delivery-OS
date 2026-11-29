@@ -65,7 +65,20 @@ policy approval.
 
 Supplied evidence records successful private offline builder checks, persisted
 notebook code/Lakehouse readback, and one failed metadata-only job on runtime 2.0.
-No Bronze load started. The user now reports Share/Read granted and authorized
-one new metadata diagnostic; its verified result has not been supplied.
-Status therefore remains PENDING. None of this proves native GitHub grants,
-automated governance, hosted agents, Test/Prod or promotion/deployment automation.
+No Bronze load started. After user Share/Read, the coordinating owner supplied verified completion of
+the one authorized TOP(0) diagnostic: persisted code/default Lakehouse checked
+before execution, source-app API Read gate passed, 10 tables/92 ordered columns
+in exit metadata, and no requested records or Bronze load.
+Private file/exit byte equality and final type/nullability validation remain
+pending. None of this proves native GitHub grants, automated governance, hosted
+agents, Test/Prod or promotion/deployment automation.
+
+### Exact evidence interface, no fabricated bridge
+
+The pilot guide specifies a closed version-1 private parent receipt with actual
+raw/OneLake SHA-256 digests, byte equality, verified notebook/Lakehouse/item Read
+checks, observed counts and pending/passed final metadata validation. The parent
+must verify real bytes and retain private release/job/file bindings. A mismatch
+or missing proof prevents a verified receipt. Receipt validity is not approval;
+it always states that this evidence interface authorizes no ingestion.
+No executable receipt consumer, authorization join or bridge is implemented.

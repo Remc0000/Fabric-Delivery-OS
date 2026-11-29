@@ -386,8 +386,11 @@ All exact-column TOP(0) metadata must pass with preserved nullability and strict
 types before separately authorized ingestion. The pilot caps reads at 10M rows
 per table, queries at 120 seconds and jobs at 30 minutes including queue time;
 create-only failures pause for private reconciliation, without overwrite,
-automatic job retry or rollback. The new metadata-only diagnostic is PENDING;
-no Bronze load started. This is not a shipped installer or native approval proof.
+automatic job retry or rollback. The new TOP(0) diagnostic Completed with
+10 tables/92 ordered columns in supplied verified evidence; private file/exit
+equality, final metadata validation and ingestion remain pending. No source
+records were requested and no Bronze load started. This is not a shipped
+installer or native approval proof.
 
 Read the [operator/schema guide](docs/offline-operator.md) and the component guides:
 [authorization](docs/authorization-core.md),

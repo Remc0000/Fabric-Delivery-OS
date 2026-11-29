@@ -11,8 +11,10 @@ sharing or synthetic checks into automated approval or successful load claims.
   dedicated reader, metadata gate, failure handling and private evidence boundary.
 - Document unavoidable owner/operator steps and distinguish them from offline
   software and the unproven hosted Delivery-OS path.
-- Record supplied sanitized evidence and leave the newly authorized diagnostic
-  metadata-only run PENDING until its verified result is supplied.
+- Record supplied verified completion of the newly authorized TOP(0) diagnostic;
+  keep private file/exit equality, final validation and ingestion pending.
+- Define the exact private parent evidence receipt interface without creating
+  an executable bridge or manufacturing approval.
 
 This change is specification/documentation-only. It authorizes no execution,
 permission change, source access, implementation, retry or deployment.

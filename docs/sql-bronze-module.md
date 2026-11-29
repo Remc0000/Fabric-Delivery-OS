@@ -171,7 +171,8 @@ There is no auto-install, tenant-setting change, permission grant or alternative
 authentication fallback. Real authentication, notebook deployment/execution,
 schema compatibility and reconciliation require separately authorized live
 testing; local format checks and synthetic worker doubles do not prove them.
-The manual pilot guide records supplied notebook readback and failed
-metadata-only evidence, with the new diagnostic **PENDING** and no Bronze load
-started. End-to-end load and hosted governance remain unverified. The existing
+The manual pilot guide records the failed first metadata job and the new
+TOP(0) diagnostic **Completed** in supplied verified evidence. Private exit/file
+equality and final metadata validation remain pending; no source records were
+requested or Bronze load started. End-to-end load and hosted governance remain unverified. The existing
 offline preflight therefore remains live-blocked.

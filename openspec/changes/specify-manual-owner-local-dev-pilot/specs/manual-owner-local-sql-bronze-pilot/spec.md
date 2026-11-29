@@ -93,9 +93,38 @@ Public files SHALL omit real IDs/names/endpoints, secret-version URLs, identity
 numbers and private exception tags, and SHALL NOT imply organizational policy
 approval. Status SHALL distinguish supplied evidence from direct verification.
 The newly authorized single metadata-only diagnostic SHALL remain PENDING
-until its verified result is supplied; no Bronze load success SHALL be inferred.
+until its verified result is supplied. A verified Completed result SHALL be
+recorded without inferring file/exit equality, final validation, ingestion
+authority or Bronze load success.
 
 #### Scenario: Only supplied first-run evidence and a new authorization exist
 - **WHEN** notebook readback is reported verified and the first metadata-only job failed with System_Cancelled_Session_Statements_Failed on runtime 2.0
 - **THEN** documentation records no Bronze load started and the new diagnostic as PENDING
 - **AND** it claims neither successful ingestion nor automated governance proof
+
+#### Scenario: The owner supplies verified diagnostic completion
+- **WHEN** the owner verifies persisted notebook code/default Lakehouse and a passed source-app API Read gate, with a Completed TOP(0) exit reporting 10 tables/92 ordered columns
+- **THEN** public metadata-preflight status becomes Completed with no source records requested or Bronze load started
+- **AND** private file/exit equality and final metadata validation remain pending until independently verified
+
+### Requirement: Private parent receipts require real reconciled evidence
+The parent evidence interface SHALL use the exact closed version-1 JSON
+contract in the pilot guide. Every field SHALL be required and additional
+fields SHALL fail. The parent SHALL derive counts from actual exit metadata,
+verify the expected private ordered selection and retain private release/job/file
+bindings. It SHALL compare the saved raw exit JSON and readback from the same
+OneLake file byte-for-byte, without normalization, and record actual equal
+lowercase SHA-256 digests. Verified booleans MUST reflect real checks.
+Final metadata validation SHALL remain pending until exact types/nullability
+and any approved integer adjustment are verified. Missing proof or mismatch
+SHALL prevent a verified receipt. Receipt validity SHALL NOT grant ingestion,
+authenticate the parent or imply an implemented executable bridge.
+
+#### Scenario: File bytes differ despite matching parsed JSON
+- **WHEN** raw exit JSON and OneLake readback are semantically alike but not byte-identical
+- **THEN** no verified equality receipt is emitted and reconciled evidence consumption pauses
+
+#### Scenario: Real byte equality passes but final metadata validation is incomplete
+- **WHEN** actual byte equality, digests, counts and prerequisite checks are verified
+- **THEN** the parent may emit the exact receipt with metadata_validation_status pending
+- **AND** ingestion_authorized remains false because this receipt never grants authority

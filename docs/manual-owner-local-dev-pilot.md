@@ -81,14 +81,69 @@ this documentation update did not inspect private artifacts or run live checks.
 | First real private notebook | Created; persisted code and Lakehouse readback verified in supplied evidence. |
 | First metadata-only job, Fabric runtime 2.0 | **FAILED** with `System_Cancelled_Session_Statements_Failed`. **No Bronze load started.** The job result alone does not establish root cause. |
 | Reader before sharing correction | Supported admin access audit initially found no exact item access; app SQL login rejected with SQLSTATE `28000`. SID and 10 selected-object SELECT grants were verified correct; the relevant global app API tenant setting was already enabled. |
-| Portal correction | User now confirms Share/Read granted; successful effective access still needs live verification. |
-| One newly authorized metadata-only diagnostic | **PENDING**. The coordinating owner is verifying/executing it; no verified result has been supplied to this documentation update. |
+| Portal correction | User Share/Read was followed by a passed source-app item API Read gate in supplied verified evidence. |
+| One newly authorized TOP(0) diagnostic | **Completed**. Exact persisted notebook code/default Lakehouse were verified before execution; exit metadata reports 10 tables and 92 ordered columns. No source records requested; no Bronze load started. |
+| Private exit/file reconciliation | Parent saved the raw exit JSON privately and is validating bytes read from the same OneLake file. **PENDING** until actual file/exit equality and final metadata validation are verified. |
 
-Remaining proof: effective dedicated-reader authentication, successful full
-exact-column metadata preflight, any reviewed integer adjustment, credential/
-runtime/deadline controls, and separately authorized Dev load reconciliation.
+The completed diagnostic reported Spark 4.1.1 and only these observed types:
+binary, boolean, decimal(19,4), decimal(8,2), int, smallint, string and timestamp.
+Observed types are not a substitute for final exact mapping/nullability
+validation or review of any permitted integer adjustment.
+
+Remaining proof: private file/exit equality, final exact metadata/nullability
+validation and any reviewed integer adjustment, credential/runtime/deadline
+controls, and separately authorized Dev ingestion/final load reconciliation.
 No Test/Prod, hosted Delivery-OS agents, native automated approvals or
 promotion/deployment automation is demonstrated.
+
+## Exact private parent receipt interface — version 1
+
+This is a documentation-only evidence interface, not an executable bridge,
+authenticated evidence service or approval adapter. The parent emits an actual
+receipt only after verifying the saved raw exit JSON against bytes read back
+from the same private OneLake file. No guessed/synthetic approval is accepted.
+
+All fields below are required, with no additional fields. Strings and booleans
+must have their exact JSON types; integer counts/version must be integers,
+not booleans. All literals shown are fixed except the two digests and
+`metadata_validation_status`, which permits only `"pending"` or `"passed"`.
+
+```json
+{
+  "receipt_schema_version": 1,
+  "evidence_kind": "manual_dev_sql_bronze_metadata_preflight",
+  "job_status": "Completed",
+  "persisted_notebook_code_verified": true,
+  "default_lakehouse_verified": true,
+  "source_item_read_verified": true,
+  "table_count": 10,
+  "ordered_column_count": 92,
+  "raw_exit_sha256": "<64 lowercase hex characters>",
+  "onelake_exit_sha256": "<64 lowercase hex characters>",
+  "exit_bytes_equal": true,
+  "metadata_validation_status": "pending",
+  "source_records_requested": false,
+  "bronze_load_started": false,
+  "ingestion_authorized": false
+}
+```
+
+The displayed digest placeholders are not valid receipt values. Compute SHA-256
+over the actual raw byte sequences, without reserialization, whitespace or
+newline normalization. Require byte-for-byte equality as well as equal
+64-character lowercase hexadecimal digests. Derive counts from actual exit
+metadata and confirm the private expected ordered selection. Verification
+booleans require real parent checks, not values copied from this example.
+Use `"pending"` until final exact type/nullability validation and any approved
+int/smallint-only adjustment are verified; only then use `"passed"`.
+
+The parent retains exact release/job/file bindings and verification evidence
+privately. Missing proof, failed job, mismatch, invalid fields/counts or a wrong
+file produces no verified receipt and blocks consumption as reconciled evidence.
+Even a valid `"passed"` receipt grants no ingestion authority: the false
+`ingestion_authorized` field describes this receipt's lack of authority, not
+whether an independent private human authorization exists. Authenticating the
+parent and joining evidence to real authorization are not implemented here.
 
 ## Public/private boundary
 
