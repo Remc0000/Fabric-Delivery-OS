@@ -30,6 +30,15 @@ consumed requests or ambiguous Fabric/model effects. Preserve durable intents
 and inspect the recorded job/result before deciding whether observation can
 resume; partial writes and unknown usage still require reconciliation.
 
+The ongoing software continuation adds an inert schema-1 installation human-role
+sub-contract and pure validator. It checks complete declared roles, explicit solo
+sharing and configured separation pairs; supplied human labels and numeric IDs
+are assertions, never authenticated credentials or grants. Keep reports
+offline-only, execution-disabled and authentication-unknown. No new installer,
+CLI effect, IAM, ledger write or native approval conversion follows from it.
+Full installation schemas and separate human implementation acceptance remain
+pending; update matching specifications and verify package import isolation.
+
 The human's delivery target is the full OS by 2026-11-30 17:00; Teams is optional
 and must not delay the critical path. A separately approved activation assessment
 may read existing related project configuration and Azure/GitHub/Fabric metadata
