@@ -39,6 +39,19 @@ context: |
   Native human approval jobs run in the public control repository itself.
   Private workflows cannot borrow public repository billing or approval features.
   Agent workers run in the adopter's Azure environment and use Foundry models.
+  The separately selected 2026-11-29 private-host software continuation implements
+  an analysis-only one-shot worker over existing authoritative ready private
+  registry/grant/spend/outbox records and the fixed direct-model SDK adapter.
+  It is not Fabric Apps model hosting or a Foundry Hosted Agent. The worker
+  creates no approvals, grants, requests, policies, budgets, reservations or
+  queue work; complete provider usage may be coordinated with existing ledgers,
+  while unknown outcomes retain reservations and burned claims. Model output is
+  a private untrusted proposal, never approval or executable code. Reusable
+  local-wheel install/preflight/start scripts and fresh synthetic installation
+  proof belong to this build. No cloud deployment, paid call, real state access,
+  service activation, new identity/role, source access or GitHub/Fabric operation
+  is authorized. Native provenance, private IAM/ACL, reliable local storage and
+  live authentication remain separately verified operator prerequisites.
   Human approval is required before building and separately before every
   deployment to development, test, or production. Agents never authorize work.
   Agents may file permitted sanitized proposal issues from existing authorized

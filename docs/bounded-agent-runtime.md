@@ -26,7 +26,7 @@ operator and rehearsal remain execution-disabled.
 | Final actual installed-wheel verification | 110 passed, zero skips, outside checkout with tests-only PYTHONPATH and real pinned SDK: 31 core/SDK, 19 preflight, 14 operator, 46 separately scoped Silver |
 | Package byte/import proof | Seven implementation files match tested checkout/wheel zip bytes; fresh package import loads no optional SDK/Spark libraries, with runtime/preflight/separate Silver exports available |
 | Live MI authentication, installed host, server cancellation | Separately gated and unproven |
-| Human implementation review/merge | Pending; the parent integrates evidence and proposes human review |
+| Human implementation review/merge | Human squash-merged [PR #24](https://github.com/Remc0000/Fabric-Delivery-OS/pull/24) on 2026-11-29 at `baf300fb66cc5816c69c8d5c710743defeb80a36`; bounded software accepted, no live activation |
 
 See the [proposal](../openspec/changes/build-bounded-foundry-agent-runtime/proposal.md),
 [design](../openspec/changes/build-bounded-foundry-agent-runtime/design.md) and

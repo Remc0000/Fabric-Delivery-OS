@@ -1,5 +1,25 @@
 # Working agreement
 
+The separately selected 2026-11-29 continuation permits building a private
+Azure agent host using Foundry models, not a Fabric App or Foundry Hosted Agent.
+Implement an analysis-only, one-shot worker over already prepared authoritative
+private registry/grant/spend/outbox records and the fixed SDK runtime. Add
+portable configuration examples, local-wheel installation/preflight/start
+scripts, synthetic tests and matching specifications. The host may claim
+existing ready work and coordinate validated provider usage in software; it
+must not create requests, approvals, grants, reservations or enqueue work.
+Treat model output only as a private untrusted proposal requiring later human
+approval. Unknown usage retains the existing reservation and burned claim.
+Preserve the existing offline CLI and legacy store schemas. Supported storage
+remains one private trusted host with distinct durable local files and DELETE
+journals, not ephemeral containers, network shares or a distributed ledger.
+No deployment, real installation-state access, model call, credential or role
+creation, service activation, GitHub/Fabric operation or new data access is
+authorized during this software build. Native approval-to-grant authentication,
+host IAM/ACL and live input/identity proof are external prerequisites, not
+Boolean configuration overrides. Document unsupported boundaries and verify a
+fresh synthetic installation without claiming a complete released platform.
+
 This repository contains a bounded Python core/evidence/spend package and offline
 operator, plus broader OpenSpec proposals, not a complete working platform.
 Explicit human authorization on 2026-11-17 permitted the core and separately
@@ -144,7 +164,9 @@ now passes 110 cases, zero skips, outside checkout with tests-only PYTHONPATH
 and the real pinned SDK. Seven implementation files match tested checkout/zip
 bytes. Fresh package import loads none of agent_framework, azure.identity,
 openai, httpx2 or pyspark; runtime/preflight and separate Silver exports exist.
-Human PR review and all live boundaries remain pending.
+The human squash-merged PR #24 at `baf300fb66cc5816c69c8d5c710743defeb80a36`
+on 2026-11-29, accepting these bounded runtime and Silver software slices.
+All live boundaries remain pending; this merge activates no agent or worker.
 These local checks do not prove installed host/IAM, live MI authentication or
 server cancellation. No automatic settlement,
 outbox/grant update or refund is authorized. Native authorization/ledger joining,

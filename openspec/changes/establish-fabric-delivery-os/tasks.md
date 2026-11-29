@@ -18,6 +18,22 @@ task count, not platform readiness, execution authority or release acceptance.
 Open PR work is labeled explicitly. Private identifiers/configuration and
 detailed installation evidence remain in the private solution.
 
+## Authorized private Azure agent host continuation (2026-11-29)
+
+The human selected an own private Azure host using Foundry models, not a
+Fabric App or Foundry Hosted Agent. The separate
+[host checklist](../build-private-azure-agent-host/tasks.md) tracks one-shot
+analysis of already prepared trusted private work and portable install/start
+assets. No live model/cloud/installation-state operation is authorized by this
+software build; native provenance, host identity and private storage remain
+independent prerequisites.
+
+- [x] H.1 Record the chosen own-host architecture and exact software-only scope, including reusable scripts and a fresh synthetic installation check.
+- [x] H.2 Implement existing-ready-work claim, fixed SDK invocation, private untrusted proposal and trusted usage/terminal coordination without creating authority.
+- [x] H.3 Verify synthetic lifecycle, denial, ambiguous outcome, import and offline/operational CLI boundaries.
+- [x] H.4 Supply parameterized local-wheel install/preflight/start instructions and verify a clean second synthetic installation.
+- [ ] H.5 Obtain separate human implementation review; any cloud host/model/permission bootstrap and actual native-to-grant integration remain separately gated.
+
 ## Authorized bounded Dev Silver continuation (2026-11-29)
 
 The separate [Silver checklist](../build-bounded-bronze-silver/tasks.md) records

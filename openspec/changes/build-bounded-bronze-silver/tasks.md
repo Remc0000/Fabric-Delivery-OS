@@ -18,7 +18,7 @@
 - [x] 3.2 Receive current synthetic runtime coverage, including widened nullable metadata acceptance, actual required-null refusal and retained exact names/types/order drift denial (same final combined run; not an additional test total).
 - [x] 3.3 Validate this OpenSpec change strictly and check owned relative links/whitespace (six owned files, eight valid relative links).
 - [x] 3.4 Receive main's final post-correction integrated regression: 347 passed, zero skips, including all 46 Silver cases, runtime/preflight, 14 operator cases and retained baseline.
-- [ ] 3.5 Obtain independent human PR review and acceptance.
+- [x] 3.5 Record independently verified human review and acceptance through the owner's squash merge of [PR #24](https://github.com/Remc0000/Fabric-Delivery-OS/pull/24) on 2026-11-29 at `baf300fb66cc5816c69c8d5c710743defeb80a36`; no live Silver authority.
 - [x] 3.6 Receive final installed-wheel/package evidence: 110 cases passed without skips outside checkout, seven checked code files byte-identical to tested source and SDK/Spark-free package import.
 - [x] 3.7 Receive post-save narrow dual-source-schema tests: two selected compiler cases and one configured-source-schema runtime case passed without skips, covering allowlist/strict target and exact quoted schema/version binding in worker/read-only validator; subsequently covered by the final combined run.
 - [x] 3.8 Receive actual private metadata-only module-CLI compilation success: closed ready compiled-not-deployed report, execution disabled and live unsupported; no real-data/Spark validation or authoritative PK/FK source proof.
@@ -49,7 +49,7 @@ installed checks are separate evidence, not cases to add to the 347 combined
 source-checkout total.
 
 These are supplied owner results, not independent documentation-owner
-execution. Human acceptance, real Delta/Spark behavior, authoritative source
+execution. Human software acceptance is recorded above. Real Delta/Spark behavior, authoritative source
 keys, independent synthetic-data classification and every live gate remain
 open. PK/FK declarations are proposals for human review. No software result
 authorizes discovery, relocation, bootstrap or writes.
