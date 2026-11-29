@@ -80,6 +80,16 @@ Needed installed skill-reference reads and skill updates on C: are permitted.
 Do not update skills merely to bypass gates or perform unrelated changes.
 All project work, packages, artifacts, temporary files and caches stay on D:.
 
+The isolated fresh-scope/enrollment software adds read-only verification, not a
+new issuer or live enrollment. Fresh scope requires the actual locked
+pre-counter and preserves historical verification semantics; its output cannot
+replace durable scope consumption. Enrollment creation is unattested and only
+the separate raw-creation-bound signature proves key possession and a candidate
+counter. Hardware, custody, human identity and initial counter state remain
+unknown. Preserve raw client data, accept only the exact known Chromium GREASE
+member, and keep all cross-origin/unknown-field denials. Browser transport
+helpers normalize outer JSON only and initiate no ceremony or server.
+
 The human's delivery target is the full OS by 2026-11-30 17:00; Teams is optional
 and must not delay the critical path. A separately approved activation assessment
 may read existing related project configuration and Azure/GitHub/Fabric metadata
