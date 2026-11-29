@@ -125,6 +125,14 @@ outbound guards with Windows loopback IPC. Synthetic grant/dispatch/model APIs
 were intentionally exercised; do not claim zero such API calls or live authority.
 CPython 3.13 in this proof remains offline-only, not the required patched host.
 
+The separate reusable offline verification script requires explicit clean
+frozen code, actual wheel/hash, matching installed bytes/pins, real fixtures and
+new D: evidence. It is not an installer, release gate, cloud service or sandbox.
+Preserve hash/RECORD/path/root/reparse/refusal checks, no acquisition/adoption,
+credential scrubbing and honest parent/child/source/loopback boundaries. Runtime
+tests intentionally exercise synthetic grant/model APIs; no zero-call claim.
+Execute only reviewed trusted tests in the shared host and retain failed receipts.
+
 The human's delivery target is the full OS by 2026-11-30 17:00; Teams is optional
 and must not delay the critical path. A separately approved activation assessment
 may read existing related project configuration and Azure/GitHub/Fabric metadata
