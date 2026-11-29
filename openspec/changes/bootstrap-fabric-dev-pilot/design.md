@@ -30,13 +30,16 @@ Do not automatically delete a workspace, reassign capacity or retry creation.
 
 ## Deliberately incomplete
 
-No paid capacity start/purchase, trial extension, global settings, role grants,
+Under the original bootstrap scope, no paid capacity start/purchase, trial
+extension, global settings, role grants,
 App/workspace identity creation, source access, Spark session, notebook or data
 load is authorized. Metadata verification establishes installation resources
 only, not actual SQL authentication, schema compatibility or worker behavior.
 
 The SQL-to-Bronze pilot still needs an exact private source contract, finite
-table/column/row scope, runtime and narrowly scoped identities. Its compiler
-currently binds all three stage mappings; do not invent Test/production IDs or
-create those environments from this Dev-only approval. Exact release and
-independent notebook deployment/load decisions remain prerequisites.
+table/column/row scope, runtime and narrowly scoped identities. At original
+bootstrap creation its compiler bound all three stage mappings. The subsequent approved version-2 Dev-only
+compiler is implemented; version 1 retains its exact three-stage requirements
+and exported bytes. Do not invent Test/production IDs, create those environments
+from this bootstrap approval or promote a Dev-only release. Exact release and
+independent notebook deployment/load decisions remain separate prerequisites.

@@ -17,8 +17,9 @@ default `dbo` schema.
 The SQL analytics endpoint was `InProgress` at the immediate readback and
 subsequently reported provisioning `Success`. This is service metadata, not
 proof that a SQL query, notebook job or source load has succeeded.
-No notebook, Spark session, Bronze table, source records, role/
-identity grant, schedule, paid capacity start or new trial was requested.
+Within that original bootstrap scope, no notebook, Spark session, Bronze table,
+source records, role/identity grant, schedule, paid capacity start or new trial
+was requested.
 
 Actual item IDs, capacity/account mapping and receipt remain private installation
 evidence. The author's resources are not shared defaults or a service for adopters.
@@ -46,7 +47,7 @@ model prompts; keep full responses/private mappings off public Git and unapprove
 model/tool routes. The actual setup command is
 not published as a released, supported installer.
 
-## SQL-to-Bronze is the next separate pilot
+## SQL-to-Bronze remains a separate scope
 
 The existing [compiler/worker contract](sql-bronze-module.md) still needs exact
 private SQL metadata: approved server/database, source schemas/tables, ordered
@@ -54,11 +55,19 @@ columns/types/nullability, new target tables and finite row/time limits. Identit
 Key Vault references and effective source/target permissions must be verified;
 do not provide secret values or source records to an agent.
 
-That compiler currently requires distinct real Dev/Test/production mappings.
-This Dev-only bootstrap does not authorize creating later environments or using
-invented IDs. Supply separately approved actual mappings, or separately review
-a genuine Dev-only compiler contract before compiling the live pilot release.
+At bootstrap creation the compiler required distinct real Dev/Test/production
+mappings. The subsequent approved [Dev-only compiler contract](../openspec/changes/add-dev-only-sql-bronze/proposal.md)
+is implemented on main: version 2 binds only Dev, while version 1 retains its
+exact three-stage requirements and exported bytes. This bootstrap does not
+authorize later environments, invented IDs or promotion of a Dev-only release.
 
 Obtain independent exact notebook deployment and source-read/data-load decisions.
 Resource creation alone proves neither SQL authentication nor fixed-worker
 behavior, hosted agents, execution-grant joining or delivery acceptance.
+
+The later [manual owner-local Dev pilot documentation PR #23](https://github.com/Remc0000/Fabric-Delivery-OS/pull/23)
+records separately authorized completed load and target-only validation in
+supplied sanitized evidence. It does not retroactively make this original
+metadata-only bootstrap a load proof. Hosted/native approval, Test/Prod,
+promotion and independent source-count equality remain unproven. No private
+pilot evidence was inspected for this documentation reconciliation.

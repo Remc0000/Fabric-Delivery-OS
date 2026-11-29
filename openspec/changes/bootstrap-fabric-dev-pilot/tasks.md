@@ -7,11 +7,21 @@
 - [x] 1.5 Publish sanitized specification/evidence in [framework #21](https://github.com/Remc0000/Fabric-Delivery-OS/pull/21) without claiming an installer or live data delivery.
 - [ ] 1.6 Obtain human documentation review/merge; publication is not acceptance.
 
-## 2. SQL-to-Bronze remains separate
+## 2. SQL-to-Bronze gates at original bootstrap creation
 
 - [ ] 2.1 Freeze private source/table/column/finite row scope and actual identity/runtime prerequisites.
 - [ ] 2.2 Resolve real stage mappings or separately approve a Dev-only compiler contract; never invent later-stage IDs.
 - [ ] 2.3 Obtain independent exact notebook deployment and source-read/data-load approval, then verify worker outcomes privately.
+
+These unchecked items preserve the original bootstrap's deferred scope, not a
+current status checklist for the later manual pilot. The approved version-2
+Dev-only compiler is now implemented; version 1 retains its exact three-stage
+requirements and exported bytes. The separate [manual pilot documentation PR #23](https://github.com/Remc0000/Fabric-Delivery-OS/pull/23)
+records supplied completion evidence for separately authorized load and
+target-only validation. Neither compiler acceptance nor that bounded pilot
+proves hosted/native approval, Test/Prod, promotion or independent source-count
+equality. This bootstrap PR does not import PR #23's files or mark their review
+accepted.
 
 ## Bounded evidence on 2026-11-26
 
@@ -23,9 +33,10 @@
   its name and `properties.defaultSchema: dbo`.
 - The automatically provisioned SQL endpoint was initially `InProgress` and
   subsequently reported provisioning `Success`. Actual SQL queries and any
-  source/runtime/job behavior remain unproven.
+  source/runtime/job behavior were not proven by this bootstrap.
 - Actual mapping and receipt were retained privately, outside public Git.
-  No capacity/rights/identity changes, source reads, notebook jobs or loads occurred.
-- All 9 current OpenSpec changes passed strict validation; 41 relative links in
+  No capacity/rights/identity changes, source reads, notebook jobs or loads occurred
+  within the original bootstrap scope.
+- At original publication, all 9 then-current OpenSpec changes passed strict validation; 41 relative links in
   changed Markdown resolved and whitespace checks passed. Public source contains
   no live item/account mapping. Human documentation review/merge remains pending.

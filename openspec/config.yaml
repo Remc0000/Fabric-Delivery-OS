@@ -28,6 +28,12 @@ context: |
   with fixed bounded create-only Bronze worker source. It reads no source records
   or credentials during compilation. Actual identity, Fabric deployment/load,
   business semantics and live acceptance are not proven by synthetic tests.
+  A subsequent explicitly authorized software continuation adds opt-in contract
+  version 2 for development-only SQL-to-Bronze compilation. Version 1 retains
+  three distinct targets and unchanged exported bytes. Dev-only releases have
+  no later-stage artifacts or promotion support. Private source-catalog discovery
+  and pilot planning confer no sensitive-column, identity, deployment or load
+  approval; no live worker or new environment is activated.
   Selected architecture: GitHub Free, a public framework repository, a separate
   public control repository per installation, and private solution repositories.
   Native human approval jobs run in the public control repository itself.
@@ -70,6 +76,12 @@ context: |
   Manual JSON edits are supported; version/source/interface assertions do not
   authenticate history, expertise or rights. Real required skills, acquisition,
   loaders, hosted identities and runtime management remain unimplemented.
+  After human merge #19, a separately selected input-free offline delivery demo
+  joins synthetic issue/skills/proposal/test-grant/one-claim/result in disposable
+  stores and proves durable pre-claim skill/capture drift refusal. It accepts no
+  installation state, credentials or callbacks and preserves all live blockers.
+  A Dev Fabric pilot requires distinct exact source/target/identity verification
+  and deployment/load scope; the demo and its merge authorize no live effects.
   The separate add-teams-experience-layer proposal is specification-only.
   Teams is an optional conversational intake/feedback/review-navigation layer;
   GitHub remains the governance backbone with private immutable requests/evidence.
@@ -82,8 +94,12 @@ context: |
   A separately authorized owner-local Dev bootstrap created and read back one
   new capacity-assigned workspace and one schema-enabled Lakehouse on a
   human-selected existing active trial/region. Private mappings/receipt stay
-  out of public Git. SQL query readiness, source/runtime/identity behavior,
-  notebook deployment/load and later stages remain distinct unproven gates.
+  out of public Git. This original metadata-only proof establishes no SQL query,
+  source/runtime/identity behavior or notebook deployment/load. The subsequent
+  approved compiler version 2 is Dev-only; version 1 retains its exact three-stage
+  requirements and exported bytes. Later separately authorized manual pilot
+  evidence is distinct from bootstrap and does not establish hosted/native
+  approval, Test/Prod, promotion or independent source-count equality.
 rules:
   proposal:
     - Clearly distinguish agreed scope, proposed design, and deferred ideas.

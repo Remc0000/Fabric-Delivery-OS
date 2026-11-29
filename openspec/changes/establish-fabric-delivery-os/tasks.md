@@ -78,7 +78,7 @@ detailed installation evidence remain in the private solution.
   - [ ] 2.2.2 Verify actual installation configuration, CLI/tool capabilities, identities, models, GitHub protection/federation and Fabric capacity before setup activation.
 - [ ] 2.3 Present an exact bootstrap plan before creating identities or rights; verify approved grants are minimal and ordinary workers cannot change them.
   - [x] 2.3.1 Record separately authorized private bootstrap plans and verify deployed credential storage preserves existing resources; this does not prove worker IAM or private retrieval.
-  - [x] 2.3.1.1 Complete separately approved owner-local creation/readback of one new capacity-assigned Dev workspace and schema-enabled Lakehouse; see [the bounded Dev proof](../bootstrap-fabric-dev-pilot/tasks.md). Actual SQL queries, source access, identities and notebook deployment/load remain separate.
+  - [x] 2.3.1.1 Complete separately approved owner-local creation/readback of one new capacity-assigned Dev workspace and schema-enabled Lakehouse; see [the bounded Dev proof](../bootstrap-fabric-dev-pilot/tasks.md). This original metadata-only scope proves no SQL queries, source access, identities or notebook deployment/load; later manual-pilot evidence remains separate.
   - [x] 2.3.2 Implement protected human-local App-key enrollment, authenticate registered App/owner permissions, and verify disabled version-bound storage; actual installation scopes and broker/runtime activation remain pending.
   - [x] 2.3.3 Implement and synthetically verify a separate private-pilot owner-local installation verifier, with source/registry-bound plan, metadata-only full-scope enumeration and mandatory token revocation; actual owner-local native proof remains pending in 2.6.1.
   - [x] 2.3.4 Refresh the pilot's referenced private bootstrap inventory and separate non-secret retrieval/provider-audit design; record bounded human resource-design/canonical-plan acceptance, fixed artifacts and local compile/regression plus offline parameter/preview-effect guards, while keeping unresolved full security validation, authenticated native preview, separate deployment/proof confirmation and actual private broker/runtime acceptance open.
@@ -113,7 +113,7 @@ detailed installation evidence remain in the private solution.
 ## 4. Skills and configuration
 
 - [ ] 4.1 Verify supported skill formats and approved upstream sources; verify a Fabric profile loads the required expertise without installing irrelevant app tools.
-  - [x] 4.1.1 Implement separately authorized supplied-data role policy/profile selection and local source/format/interface checks; actual upstream authentication, expertise and loading remain unfinished. See [the offline skill checklist](../build-offline-role-skills/tasks.md); human implementation review is pending.
+  - [x] 4.1.1 Implement separately authorized supplied-data role policy/profile selection and local source/format/interface checks; actual upstream authentication, expertise and loading remain unfinished. See [the offline skill checklist](../build-offline-role-skills/tasks.md); human acceptance is recorded through [framework #19](https://github.com/Remc0000/Fabric-Delivery-OS/pull/19).
 - [ ] 4.2 Implement automatic compatible skill refresh and immutable task snapshots; verify an update cannot change an approved run.
   - [x] 4.2.1 Implement pure supplied-catalog resolution, exact pins and immutable digest-bound snapshots; automatic acquisition and actual runtime snapshots remain unfinished.
 - [ ] 4.3 Implement visible quarantine and last-known-good selection; verify new package feeds, sources, tools, or rights require the applicable separate approval.
@@ -125,11 +125,16 @@ detailed installation evidence remain in the private solution.
 - [ ] 5.1 Implement inventory and impact contracts for new and existing solutions; verify unrelated existing items and detected drift are preserved or explicitly blocked.
 - [ ] 5.2 Implement only approved ingestion and Lakehouse medallion module behavior; verify repeat-run correctness and private reconciliation evidence.
   - [x] 5.2.1 Implement and synthetically test the offline SQL-to-Bronze compiler and bounded create-only snapshot worker in [framework #10](https://github.com/Remc0000/Fabric-Delivery-OS/pull/10), still awaiting human review/merge; no live deployment/load or broader medallion completion is claimed.
+  - [x] 5.2.2 Implement and verify [explicit Dev-only compiler support](../add-dev-only-sql-bronze/tasks.md), preserving version-1 bytes and independent live gates; human review/merge and private pilot acceptance remain separate.
 - [ ] 5.3 Implement approved semantic-model and report modules; verify actual API, format, identity, and measure/report acceptance support.
 - [ ] 5.4 Implement deterministic stage deployment with separate identities; verify exact artifact promotion and separate grants for each stage and data-changing operation.
 - [ ] 5.5 Implement partial-failure evidence and separately approved recovery; verify definition rollback is not misrepresented as data restoration.
 
 ## 6. End-to-end acceptance and distribution
+
+The separately selected [offline delivery rehearsal](../build-offline-delivery-demo/tasks.md)
+exercises synthetic local consistency only. Its implementation/review does not
+complete any live acceptance milestone below.
 
 - [ ] 6.1 Execute the separately approved private reference scenario through all human checkpoints; verify the accepted test release is the one promoted to production.
 - [ ] 6.2 Test rejection, concurrent development during acceptance, modified artifacts, duplicate dispatch, and recovery; verify each case stops or resumes at the correct checkpoint.

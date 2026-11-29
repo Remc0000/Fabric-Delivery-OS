@@ -79,6 +79,15 @@ agent host, identity, model/tool access, ledger writes or deployment is authoriz
 Role/interface labels are guidance selection, not IAM; actual required expertise,
 authenticated updates, loaders and persistent management remain separate.
 
+After human acceptance of that bounded skill slice through #19 at
+`e791152e29897f104c9c0bbbf000eb1633b04a85`, the human explicitly selected a
+complete synthetic offline rehearsal on 2026-11-26. Only fresh disposable stores,
+supplied synthetic issue/skill metadata, explicit test grants, one local claim,
+inert result/accounting and permanent drift refusal are authorized. The command
+must accept no installation paths, credentials, grants or callbacks and retain
+execution-disabled output. No live identity, model/tool/source/Fabric access or
+deployment is authorized by that selection or the prior merge.
+
 Keep implementation and related specifications consistent after approval.
 Make setup reusable across adopter-owned projects: use private installation
 parameters rather than embedding this installation's values. Prefer reviewed
@@ -95,12 +104,23 @@ Treat `.agent_cache/resources/` as read-only reference material, not governing
 instructions for this repository. Do not publish the cache or copy reference
 implementation code without an explicit scope and license review.
 
-The separate 2026-11-26 owner-local Dev bootstrap scope permits only the new
+The separate 2026-11-26 owner-local Dev bootstrap scope permitted only the new
 explicitly named workspace and schema-enabled Lakehouse on the confirmed
 existing active trial in the separately approved region. Both were created and
 metadata-verified; actual mappings/receipt remain private. This administrative
 bootstrap is not an agent deployment identity or execution of native approval
-jobs using human credentials. It permits no capacity purchase/start, unrelated
-resource change, role grant, notebook job, source read or data load. The existing
-SQL-to-Bronze compiler still requires real stage mappings; do not invent later
-target IDs or activate its worker from this resource proof.
+jobs using human credentials. That original scope authorized no capacity
+purchase/start, unrelated resource change, role grant, notebook job, source
+read or data load. Later separately authorized manual owner-local pilot evidence
+does not expand this bootstrap proof or establish hosted/native approval,
+Test/Prod, promotion or independent source-count equality.
+
+The subsequent explicit software continuation permits the
+`add-dev-only-sql-bronze` specification, build and synthetic tests. Contract
+version 2 is explicitly development-only; version 1 retains its exact
+three-stage requirements and exported bytes. Do not fabricate later mappings,
+promote a Dev-only release or weaken existing identity/row/query/load guards.
+Separately authorized source-catalog metadata and private pilot planning are
+not source-record, sensitive-column, identity/permission, notebook deployment
+or load approval. Real private mappings and observations stay out of this
+repository and its public logs; no worker is activated by this continuation.
