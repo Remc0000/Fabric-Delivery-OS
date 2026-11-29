@@ -28,7 +28,7 @@ readiness score; only separately recorded human acceptance completes a release.
 | Bounded Dev bootstrap | [Two owner-local Dev resources were created and read back](docs/fabric-dev-bootstrap.md) under separate human approval: an explicitly capacity-assigned workspace and schema-enabled Lakehouse. This original metadata-only proof is not agent hosting, SQL load proof, a shared installation or delivery acceptance; later manual-pilot evidence has a separate scope. |
 | Native GitHub gate proof | Separate public control smoke tests demonstrated human approval, human rejection, and refusal of a representative Actions-bot token. These are bounded gate tests, not production authorization or worker/cloud integration. |
 | Azure runtime and onboarding | Not wired by this package. No released installer, complete cloud preflight, active worker, model call, or verified live Fabric integration is supplied. |
-| First Fabric module | [SQL-to-Bronze compiler](docs/sql-bronze-module.md): explicit metadata to three frozen stages (version 1) or an explicitly scoped Dev-only release (version 2), with a fixed bounded create-only Spark worker. Compilation is usable offline; actual identity/deployment/load behavior is not live-verified. |
+| First Fabric module | [SQL-to-Bronze compiler](docs/sql-bronze-module.md): three frozen stages (version 1) or a Dev-only release (version 2), with a fixed bounded create-only Spark worker. The [manual Dev pilot](docs/manual-owner-local-dev-pilot.md) completed load and target-only validation in supplied verified evidence; hosted governance, Test/Prod and independent source-count fidelity remain unproven. |
 
 The [bot-refusal proof run](https://github.com/Remc0000/Fabric-Delivery-OS-Control/actions/runs/44172361707)
 used workflow revision `3c8ab11dfb2660dd451d701e11458527c67bc868`.
@@ -374,6 +374,28 @@ synthetic; real contracts and generated artifacts must remain private.
 `demo-delivery` takes no inputs and joins supplied synthetic intake/skills to the
 registry-bound local cycle, including pre-grant refusal and permanent skill/issue
 drift. See [the runnable rehearsal and separate Dev pilot boundary](docs/offline-delivery-demo.md).
+
+The [manual owner-local Dev pilot contract](docs/manual-owner-local-dev-pilot.md)
+is separate from these offline commands and the unproven hosted governance
+runtime. The owner verifies private Dev scope, exact SQLDatabase item Read plus
+client-GUID-based contained-user SID and selected-object SELECT (not source
+workspace-wide Viewer/ReadData), using the operator portal Share/Read step
+because exact sharing write support was not found in the supported public API.
+The owner manually runs the notebook with a dedicated Key Vault SQL reader,
+never owner/default SQL authentication; secret validity is at most 24 hours.
+All exact-column TOP(0) metadata must pass with preserved nullability and strict
+types before separately authorized ingestion. The pilot caps reads at 10M rows
+per table, queries at 120 seconds and jobs at 30 minutes including queue time;
+create-only failures pause for private reconciliation, without overwrite,
+automatic job retry or rollback. Supplied verified evidence now records the
+completed manual Dev pilot: exact metadata accepted without type/nullability
+changes, unchanged compiled worker payload, create-only load Completed and
+target-only validation Completed with result Passed for all 10 Delta targets.
+The original conditional load/validation approval was sufficient. Private
+validator exit/file bytes match; actual row counts remain private. Independent
+source-count equality is unavailable because the worker returns no per-table
+counts. This is not a shipped installer, hosted/native approval proof or
+Test/Prod acceptance.
 
 Read the [operator/schema guide](docs/offline-operator.md) and the component guides:
 [authorization](docs/authorization-core.md),

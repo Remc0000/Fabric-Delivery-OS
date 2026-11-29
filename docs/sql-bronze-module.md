@@ -102,11 +102,17 @@ the development payload hash alone.
 
 ## Fixed load behavior and limits
 
-Deployment only installs definitions. A **separate stage-bound load grant**
+Deployment only installs definitions. In the intended governed runtime, a **separate stage-bound load grant**
 must authorize source reads, schema/table creation and data loading before any
 job starts. The trusted dispatcher must bind the exact release, rendered
 stage artifact, current source/target/policy/profile and opaque UUID4
 `fdos_batch_id` job parameter. That batch ID is provenance, **not approval**.
+
+The separately authorized [manual owner-local Dev pilot](manual-owner-local-dev-pilot.md)
+uses explicit private human authorization and owner execution instead, not a
+demonstrated native grant/dispatcher. Its narrower operational limits, exact
+item Read plus contained-user SELECT gates and mandatory TOP(0) metadata
+preflight do not change compiler behavior or prove hosted governance.
 
 The worker checks all selected targets for existence before fetching credentials
 or reading source. It reads a Key Vault secret at execution time using the
@@ -140,7 +146,7 @@ to the frozen mapping and reconciling actual effects are trusted-host duties.
 Spark/connector errors may contain private diagnostics: keep job logs private
 and do not feed raw logs/results to an agent.
 
-## Verified platform boundaries, not live proof
+## Documented platform boundaries and bounded manual live proof
 
 Official references consulted for this implementation:
 
@@ -163,6 +169,17 @@ NotebookUtils and Azure Identity, trusted execution identity, narrowly scoped
 Key Vault/SQL access, runtime/cost/cancellation controls and private diagnostics.
 There is no auto-install, tenant-setting change, permission grant or alternative
 authentication fallback. Real authentication, notebook deployment/execution,
-schema compatibility and reconciliation remain **unverified** until separately
-authorized live testing; local format checks and synthetic worker doubles do
-not prove them. The existing preflight therefore remains live-blocked.
+schema compatibility and reconciliation require separately authorized live
+testing; local format checks and synthetic worker doubles do not prove them.
+The manual pilot guide now records supplied verified metadata acceptance,
+unchanged compiled worker payload, a **Completed** create-only Dev load and
+separately scoped target-only validation **Completed** with actual result
+**Passed**. Raw validator exit bytes match the actual OneLake evidence file.
+All 10 targets pass schema/worker-metadata, required-null, batch/source-label,
+Delta format, snapshot and count-bound checks; actual counts remain private.
+Independent source-count equality is not proven: the worker returns no
+per-table counts and validation reports
+`UNAVAILABLE_WORKER_DOES_NOT_RETURN_COUNTS`.
+This bounded owner-local proof establishes neither hosted governance nor
+Test/Prod/promotion. The existing offline preflight remains live-blocked; the
+public package still supplies no live dispatcher or installed platform.
