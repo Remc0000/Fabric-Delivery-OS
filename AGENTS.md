@@ -66,6 +66,16 @@ not installation authentication, native approval, grants or worker activation.
 Keep this optional package out of model/base CLI paths and review it separately
 before any live integration.
 
+The separate durable approval-state continuation is consent-only. Preserve
+independent cryptographic re-verification at consumption, exact stored challenge
+and credential/counter bindings, permanent burns and storage-uncertainty
+quarantine. Its companion guard is not an atomic transaction with other files
+or legacy ledgers. Fresh scope consumption remains unsupported; local state
+and editable reports do not authenticate ingress, issue grants or prove host
+ACLs/power-loss durability. Independent static security review and narrow
+schema-filter fix confirmation found no high-confidence vulnerabilities; nine
+focused cases passed. Human implementation and live acceptance remain separate.
+
 Needed installed skill-reference reads and skill updates on C: are permitted.
 Do not update skills merely to bypass gates or perform unrelated changes.
 All project work, packages, artifacts, temporary files and caches stay on D:.
