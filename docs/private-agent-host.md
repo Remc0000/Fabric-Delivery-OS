@@ -33,6 +33,23 @@ This does not prove INSTALL with an ordinary 3.14 venv, live authentication or a
 deployed host. The embeddable test stage is not a supported substitute for the
 ordinary Python/venv installation required below.
 
+### Accepted aggregate package evidence
+
+The human-accepted PR #27 revision
+`f8ed086c6b9a9ffd60bbdb5c0d0be538ad6d2c4c` was separately built with standard
+setuptools into a new framework wheel. All 27 packaged Python files matched its
+frozen checkout, including the nine declared-role exports and both console
+entrypoints. A fresh offline CPython 3.13 installation passed seven role-contract
+and five broker-isolation cases outside checkout, with installed module paths
+asserted. The installer and 33 approved CP313 dependency wheels were unchanged.
+All new installation/cache/test files stayed on D:; the existing venv launcher
+used its already installed base interpreter on C:.
+
+The private artifact is not a published release or a complete installer.
+Adopters supply their own reviewed wheel/hash and ABI-compatible approved
+dependencies. This proof does not establish a patched live interpreter,
+CP314 venv installation, authentication, hosting or native execution authority.
+
 ## What is reusable
 
 - [INSTALL](../scripts/install-private-agent-host.ps1): new isolated venv from
