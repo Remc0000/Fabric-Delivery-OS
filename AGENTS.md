@@ -90,6 +90,21 @@ unknown. Preserve raw client data, accept only the exact known Chromium GREASE
 member, and keep all cross-origin/unknown-field denials. Browser transport
 helpers normalize outer JSON only and initiate no ceremony or server.
 
+The successor ceremony-state software is a separately identified schema-2
+optional local store, not a live enrollment service. Persist both store-generated
+enrollment nonces and exact creation bytes before presentation. Reverified
+confirmation creates an inactive candidate, never an automatic enrollment
+statement or active counter. A later exact root-signed enrollment must bind its
+evidence/key/assignment/initial count, and complete run-linked fresh scope
+verification must establish/advance the counter inside the lock. Pre-dispatch
+nonce preparation accepts only inert proposed records and invents no seal, run
+or OIDC context. Consent must reverify its exact locally committed spent scope
+predecessor inside the same transaction, without clearing replay IDs. Preserve
+schema-1 behavior, fixed identities, one counter, permanent burns and storage
+quarantine; no migration, rotation, recovery, signer, grant/import or model tool.
+The thirty focused cases are ordinary synthetic evidence, not authenticated
+ingress, human/root custody, host isolation or live acceptance.
+
 The human's delivery target is the full OS by 2026-11-30 17:00; Teams is optional
 and must not delay the critical path. A separately approved activation assessment
 may read existing related project configuration and Azure/GitHub/Fabric metadata

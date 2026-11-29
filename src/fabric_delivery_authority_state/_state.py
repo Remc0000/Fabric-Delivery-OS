@@ -12,7 +12,7 @@ import secrets
 import sqlite3
 import stat
 import time
-from typing import TYPE_CHECKING, NoReturn
+from typing import TYPE_CHECKING, NoReturn, Self
 from uuid import UUID, uuid4
 
 if TYPE_CHECKING:
@@ -220,6 +220,11 @@ class AuthorityStateStore:
     A matching store ID, typed context or digest is NOT authenticated authority.
     """
 
+    _sql = _SQL
+    _app = _APP
+    _version = 1
+    _guard_prefix = "FDOAUTHSTATE1:"
+
     def __init__(self, path: Path, store_id: str):
         self.path = _path(path)
         _uuid(store_id)
@@ -229,7 +234,7 @@ class AuthorityStateStore:
         self._halted = False
 
     @classmethod
-    def create(cls, path: Path) -> AuthorityStateStore:
+    def create(cls, path: Path) -> Self:
         """Exclusively initialize new ordinary local files, never adopt existing ones.
 
         Parameters
@@ -257,11 +262,11 @@ class AuthorityStateStore:
                     os.close(fd)
             store = cls(path, store_id)
             with store._transaction(initializing=True) as (db, _):
-                for sql in _SQL.values():
+                for sql in cls._sql.values():
                     db.execute(sql)
                 db.execute("INSERT INTO meta VALUES (1, ?, 0)", (store_id,))
-                db.execute(f"PRAGMA application_id={_APP}")
-                db.execute("PRAGMA user_version=1")
+                db.execute(f"PRAGMA application_id={cls._app}")
+                db.execute(f"PRAGMA user_version={cls._version}")
             return store
         except AuthorityStateDenied:
             raise
@@ -269,7 +274,7 @@ class AuthorityStateStore:
             raise AuthorityStateDenied("state_path_denied") from None
 
     @classmethod
-    def open(cls, path: Path, expected_store_id: str, expected_file_identities: tuple) -> AuthorityStateStore:
+    def open(cls, path: Path, expected_store_id: str, expected_file_identities: tuple) -> Self:
         """Open only exact existing state/guard identity and schema.
 
         Parameters
@@ -297,9 +302,9 @@ class AuthorityStateStore:
         """Observed file identities to retain privately; not authenticated pins."""
         return self._ids
 
-    @staticmethod
-    def _guard_bytes(store_id: str, armed: bool) -> bytes:
-        return ("FDOAUTHSTATE1:" + store_id + ":" + ("1" if armed else "0") + "\n").encode("ascii")
+    @classmethod
+    def _guard_bytes(cls, store_id: str, armed: bool) -> bytes:
+        return (cls._guard_prefix + store_id + ":" + ("1" if armed else "0") + "\n").encode("ascii")
 
     def _identities(self) -> None:
         _path(self.path)
@@ -326,9 +331,9 @@ class AuthorityStateStore:
     def _schema(self, db, *, initializing: bool = False) -> None:
         _check(db.execute("PRAGMA journal_mode").fetchone()[0] == "delete", "state_schema_denied")
         actual = dict(db.execute("SELECT name,sql FROM sqlite_master WHERE name NOT LIKE 'sqlite\\_%' ESCAPE '\\'"))
-        _check(actual == ({} if initializing else _SQL), "state_schema_denied")
-        _check(db.execute("PRAGMA application_id").fetchone()[0] == (0 if initializing else _APP), "state_schema_denied")
-        _check(db.execute("PRAGMA user_version").fetchone()[0] == (0 if initializing else 1), "state_schema_denied")
+        _check(actual == ({} if initializing else self._sql), "state_schema_denied")
+        _check(db.execute("PRAGMA application_id").fetchone()[0] == (0 if initializing else self._app), "state_schema_denied")
+        _check(db.execute("PRAGMA user_version").fetchone()[0] == (0 if initializing else self._version), "state_schema_denied")
         if not initializing:
             rows = db.execute("SELECT singleton,store_id,last_time FROM meta").fetchall()
             _check(len(rows) == 1 and rows[0][0:2] == (1, self.store_id), "state_schema_denied")
@@ -386,6 +391,9 @@ class AuthorityStateStore:
         _check(type(context.now) is int and context.now == now, "state_expired")
         _check(now >= db.execute("SELECT last_time FROM meta").fetchone()[0], "state_expired")
         return now
+
+    def _scope_predecessor(self, db, scope, context) -> None:
+        """Schema 1 accepts its historical scope without a local scope ledger."""
 
     def prepare_execution(
         self, scope: ScopeVerificationBundle, consent: bytes,
@@ -455,6 +463,7 @@ class AuthorityStateStore:
                     _check(proof.new_sign_count == context.current_sign_count, "state_counter_denied")
                 else:
                     _check(counter == (key, enrolled, epoch, context.current_sign_count), "state_counter_denied")
+                self._scope_predecessor(db, scope, context)
                 logical = ahash(["FDO/consent/v1", run["request_id"], run["repository_id"], run["run_id"], run["run_attempt"], run["gate_environment"]])
                 fixed = _context_hash(context, fixed=True)
                 binding = ahash([logical, ahash(payload), fixed, proposed["session_digest"], credential, key, enrolled, epoch])
@@ -524,6 +533,7 @@ class AuthorityStateStore:
                     _check(credential == row[3], "state_binding_denied")
                     counter = db.execute("SELECT key_hash,enrollment_hash,epoch,sign_count FROM counters WHERE credential_hash=?", (credential,)).fetchone()
                     _check(counter == (key, enrolled, epoch, context.current_sign_count), "state_counter_denied")
+                    self._scope_predecessor(db, bundle.scope, context)
                     terminal = frozenset(r[0] for r in db.execute("SELECT identity FROM terminal_ids"))
                     _check(type(context.used_ids) is frozenset and len(terminal | context.used_ids) <= 4096, "state_capacity")
                     effective = replace(context, used_ids=terminal | context.used_ids)
