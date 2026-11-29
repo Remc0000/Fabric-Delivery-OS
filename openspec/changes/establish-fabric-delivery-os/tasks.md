@@ -64,7 +64,7 @@ prerequisites. The fifth broker file is not part of the atomic four-file ledger.
 - [x] N.2 Implement immutable private registration, correlated observations and conservative existing-grant handoff without issuing authority.
 - [x] N.3 Verify synthetic signatures/bindings, denial, replay, drift and handoff ambiguity while preserving legacy behavior.
 - [x] N.4 Document reusable trusted-service integration and verify the installed package, imports and strict specifications.
-- [ ] N.5 Obtain separate human implementation review; live authentication, ingestion, grants and execution remain separately gated.
+- [x] N.5 Record human implementation acceptance through PR #26 at `186d5c55f8e4368d3843dc4f232542b7abf7f4eb`; live authentication, ingestion, grants and execution remain separately gated.
 
 ## Authorized private Azure agent host continuation (2026-11-29)
 

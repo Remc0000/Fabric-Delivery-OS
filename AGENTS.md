@@ -62,6 +62,10 @@ and mocked GitHub/JWKS/model transports. No real grants, GitHub intake/dispatch,
 model calls, Azure changes, credentials, listeners or Fabric operations are
 authorized. Preserve legacy schemas/CLIs, SDK-free base imports and host authority.
 
+The human subsequently squash-merged broker PR #26 on 2026-11-29 at
+`186d5c55f8e4368d3843dc4f232542b7abf7f4eb`. This accepts its bounded software
+and supplied synthetic evidence only; no grant issuer or live worker is activated.
+
 Human squash merge of private-host PR #25 at
 `bad78576dbcf09da15e467bee18341cd8fe61f5f` on 2026-11-29 accepts its bounded
 software and supplied synthetic evidence only; it activates no Azure agent.
