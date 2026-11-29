@@ -57,6 +57,15 @@ challenge/import integration, isolation and live issuance require real evidence.
 Do not manufacture those facts or add model-facing signing/grant interfaces.
 Required deployment/security gates and the latest private budget/expiry remain.
 
+The separate control run-link software accepts only offline metadata and an
+externally supplied trusted-service transport boundary. No authenticated
+admission or live transport ships. Preserve its one-attempt durable intent,
+exact returned-run binding and refusal of lookup/adoption/retry after an
+ambiguous dispatch. Caller declarations and execution-disabled receipts are
+not installation authentication, native approval, grants or worker activation.
+Keep this optional package out of model/base CLI paths and review it separately
+before any live integration.
+
 Needed installed skill-reference reads and skill updates on C: are permitted.
 Do not update skills merely to bypass gates or perform unrelated changes.
 All project work, packages, artifacts, temporary files and caches stay on D:.

@@ -49,6 +49,7 @@ records out of models/public artifacts and retain exact plan/security gates.
   - [x] A.3.1 Execute one separately permitted manual-owner read-only baseline and independently bind its notebook exit to the exact definition, job, plan and batch. All ten declared pinned Bronze checks passed; Silver remained absent. Original SQL fidelity, source semantics and native agent authority remain unproven.
   - [ ] A.3.2 Prepare and separately verify bounded create-only schema/load execution and independent Silver validation; the read-only baseline does not complete this step.
     - [x] A.3.2.1 Implement explicit stage/batch-bound exits for newly generated load/validation notebooks; preserve worker bytes/APIs, require separate validation after load, and verify 60 focused cases plus independent static review. New private releases, human review and live evidence remain separate.
+    - [x] A.3.2.2 Freeze a separate private v2 continuation from the exact new compiler commit and verify 24 combined offline protocol/bootstrap/revision cases against its actual payloads. Old artifacts and baseline remain unchanged; human implementation review, exact owner selection and live Silver evidence are still pending.
 - [ ] A.4 Verify actual deployment, durable host storage, identity/model access and live outcomes without claiming unsupported native automation or full OS acceptance.
 - [x] A.5 Document permitted normal restart versus policy bypass, durable-state revalidation and no replay of ambiguous effects in [live operation guidance](../../../docs/live-operations.md); no restart daemon or live recovery proof is implied.
 
@@ -79,8 +80,10 @@ and expiry; approval is not evidence of actual presence, custody, pins, isolatio
 or grant issuance. Keep current native conversion denials and ledger APIs intact.
 
 - [x] W.1 Record the explicit supplemental software/assurance selection separately from actual enrollment and execution authority.
-- [ ] W.2 Build and verify the optional external schema/cryptographic-verifier unit with SDK-free base imports and no live issuer, CLI or grants.
+- [x] W.2 Build and verify the optional external schema/cryptographic-verifier unit with SDK-free base imports and no live issuer, CLI or grants; 24 focused and 53 unchanged native/OIDC cases passed, and independent static security review found no high-confidence vulnerabilities. Human review and live evidence remain separate.
 - [ ] W.3 Separately integrate authenticated scope/ingress, durable challenge/decision/import state and exact legacy handoff; no typed declaration or Boolean grants authority.
+  - [x] W.3.1 Implement only the separate control-dispatch metadata/once-attempt unit with exact returned-run bindings and synthetic no-replay proof; 13 focused cases passed on complete test runtimes and independent static security review found no high-confidence vulnerabilities. It does not authenticate admission, issue grants or activate the native flow.
+  - [ ] W.3.2 Implement and verify a separate durable challenge/decision/counter state unit; independently reverify exact signed context during consumption. It is not authenticated ingress, an issuer or a legacy-ledger transaction.
 - [ ] W.4 Obtain human implementation review and real enrollment, identity, policy, hosting/isolation and live acceptance evidence.
 
 ## Authorized private Azure agent host continuation (2026-11-29)
