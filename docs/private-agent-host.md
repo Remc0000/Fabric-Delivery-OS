@@ -68,6 +68,15 @@ CP313 artifact preserves the accepted PR #27 package rather than replacing it.
 It is not human acceptance, an ordinary patched host installation, an issuer
 or a live deployment.
 
+The separately frozen consent-state revision
+`79636de9e572e6bbe37697387c6b2e4ba16f8ecd` was also packaged without replacing
+earlier artifacts. All 35 Python files across four packages and 40 RECORD
+entries matched, and 17 focused installed cases passed with zero skips in a
+retained harness. Wheel SHA-256:
+`4010588a263c303a61a2b4ce5cbe5ebd69ebe68dfc1bc60676f55b5a9fc12b87`.
+This remains offline CP313 evidence; consent state neither authenticates
+ingress nor supplies fresh scope consumption, an issuer or live authority.
+
 ## What is reusable
 
 - [INSTALL](../scripts/install-private-agent-host.ps1): new isolated venv from
