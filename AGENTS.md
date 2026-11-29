@@ -105,6 +105,17 @@ quarantine; no migration, rotation, recovery, signer, grant/import or model tool
 The thirty focused cases are ordinary synthetic evidence, not authenticated
 ingress, human/root custody, host isolation or live acceptance.
 
+The separate operator-access primitive verifies only Microsoft Entra v2
+delegated custom-API tokens under externally supplied exact RSA/policy pins.
+Preserve exact tenant/issuer/API audience/browser actor/immutable subject and
+purpose scopes, raw signatures, bounded parsing and conservative integer times.
+It returns execution-disabled digests, never raw tokens or identity, and remains
+lazy and outside core/model/CLI paths. Eight synthetic RSA cases are not live
+Microsoft key provenance, API registration/consent, healthy clocks, browser
+sessions/CSRF, GitHub identity mapping, WebAuthn intent/custody or grant issuance.
+Do not substitute Graph/Fabric tokens or mutable names for this API identity,
+or add live acquisition/listeners/authority through these typed declarations.
+
 The human's delivery target is the full OS by 2026-11-30 17:00; Teams is optional
 and must not delay the critical path. A separately approved activation assessment
 may read existing related project configuration and Azure/GitHub/Fabric metadata
