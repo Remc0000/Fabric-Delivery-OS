@@ -52,6 +52,16 @@ context: |
   service activation, new identity/role, source access or GitHub/Fabric operation
   is authorized. Native provenance, private IAM/ACL, reliable local storage and
   live authentication remain separately verified operator prerequisites.
+  Human merge of private-host PR #25 accepts its bounded software and synthetic
+  installation evidence, not live activation. The next explicitly selected
+  software continuation adds analysis-only durable private run registration,
+  correlated native/OIDC observations and a one-attempt handoff of an already
+  externally authorized grant. It issues no grants or human decisions.
+  Broker metadata is a separate fifth file, not part of the atomic four-file
+  coordinator; intent precedes handoff and ambiguous results cannot be retried
+  or adopted. Native observations retain bypass, human credential, App, input
+  and live federation blockers. No real grants, API intake/dispatch, model calls,
+  Azure changes, credentials, listener or Fabric operation is authorized.
   Human approval is required before building and separately before every
   deployment to development, test, or production. Agents never authorize work.
   Agents may file permitted sanitized proposal issues from existing authorized

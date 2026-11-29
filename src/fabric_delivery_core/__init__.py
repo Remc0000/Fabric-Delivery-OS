@@ -1,5 +1,10 @@
 """Trusted-caller delivery primitives; no approval authority or hosted activation."""
 
+from .approval_broker import (
+    ApprovalBrokerDenied, ApprovalBrokerSnapshot, ApprovalRunRegistration,
+    JoinedApprovalObservation, SQLiteApprovalBrokerStore,
+)
+from .approval_handoff import enqueue_external_approval
 from .agent_host import (
     AgentHostConfig, AgentHostDenied, AgentHostResult, framework_snapshot_digest,
     run_private_analysis_once,
@@ -34,6 +39,12 @@ from .skill_profiles import (
 )
 
 __all__ = [
+    "ApprovalBrokerDenied",
+    "ApprovalBrokerSnapshot",
+    "ApprovalRunRegistration",
+    "JoinedApprovalObservation",
+    "SQLiteApprovalBrokerStore",
+    "enqueue_external_approval",
     "AgentHostConfig",
     "AgentHostDenied",
     "AgentHostResult",

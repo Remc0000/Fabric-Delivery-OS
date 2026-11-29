@@ -6,8 +6,10 @@ private Windows host with Foundry direct-model SDKs. Following main's subsequent
 explicit authorization, this worker completed one targeted fresh D: synthetic
 offline installation smoke. Main subsequently supplied complete source and
 installed-wheel local suites plus first/second installation preflight evidence.
-No live model call was executed. Human review, all live gates and broader
-negative-case coverage not specifically evidenced remain pending.
+No live model call was executed. The human accepted this bounded software through
+[PR #25](https://github.com/Remc0000/Fabric-Delivery-OS/pull/25), squash commit
+`bad78576dbcf09da15e467bee18341cd8fe61f5f`. All live gates and broader negative-case
+coverage not specifically evidenced remain pending.
 
 Not Foundry Hosted Agent or Fabric Apps. Existing Python **>=3.11** and
 PowerShell on Windows are required. Support is limited to one trusted host with
@@ -272,7 +274,7 @@ deleted or adopted. No START/preflight/fixture/model call was made.
   model/cloud call was made.
 
 This worker records supplied evidence without rerunning suites, installs or
-START. Human review and **all live gates remain unchecked**. Aggregate results
+START. Human review is accepted through PR #25; **all live gates remain unchecked**. Aggregate results
 do not independently establish every negative installer case (wrong hash/old
 Python/incomplete wheels/root/UNC/reparse/existing paths) or new SDK signature
 inspection; the checklist distinguishes supplied proof from remaining coverage.
