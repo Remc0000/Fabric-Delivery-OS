@@ -374,6 +374,21 @@ synthetic; real contracts and generated artifacts must remain private.
 registry-bound local cycle, including pre-grant refusal and permanent skill/issue
 drift. See [the runnable rehearsal and separate Dev pilot boundary](docs/offline-delivery-demo.md).
 
+The [manual owner-local Dev pilot contract](docs/manual-owner-local-dev-pilot.md)
+is separate from these offline commands and the unproven hosted governance
+runtime. The owner verifies private Dev scope, exact SQLDatabase item Read plus
+client-GUID-based contained-user SID and selected-object SELECT (not source
+workspace-wide Viewer/ReadData), using the operator portal Share/Read step
+because exact sharing write support was not found in the supported public API.
+The owner manually runs the notebook with a dedicated Key Vault SQL reader,
+never owner/default SQL authentication; secret validity is at most 24 hours.
+All exact-column TOP(0) metadata must pass with preserved nullability and strict
+types before separately authorized ingestion. The pilot caps reads at 10M rows
+per table, queries at 120 seconds and jobs at 30 minutes including queue time;
+create-only failures pause for private reconciliation, without overwrite,
+automatic job retry or rollback. The new metadata-only diagnostic is PENDING;
+no Bronze load started. This is not a shipped installer or native approval proof.
+
 Read the [operator/schema guide](docs/offline-operator.md) and the component guides:
 [authorization](docs/authorization-core.md),
 [spend](docs/spend-guardrails.md),

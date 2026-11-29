@@ -14,7 +14,7 @@
 - [x] 3.1 Verify denial, CLI, export failure and exact version-1 compatibility cases.
 - [x] 3.2 Run regressions, installed-wheel checks and strict OpenSpec/document checks.
 - [x] 3.3 Publish the sanitized [implementation PR #22](https://github.com/Remc0000/Fabric-Delivery-OS/pull/22) for independent human review.
-- [ ] 3.4 Obtain human implementation review and merge.
+- [x] 3.4 Obtain human implementation review and merge through [PR #22](https://github.com/Remc0000/Fabric-Delivery-OS/pull/22) at `359cd7dce323839eb27e032fe033427d95d731c3`.
 
 ## 4. Deferred private pilot gates
 

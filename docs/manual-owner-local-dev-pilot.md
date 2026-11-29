@@ -1,0 +1,99 @@
+# Manual owner-local Dev SQL-to-Bronze pilot
+
+**Operational contract, not a hosted runtime or live acceptance claim.**
+The [pilot OpenSpec](../openspec/changes/specify-manual-owner-local-dev-pilot/specs/manual-owner-local-sql-bronze-pilot/spec.md)
+defines this separately authorized private execution path.
+
+## Three different boundaries
+
+| Path | What it establishes | What it does not establish |
+| --- | --- | --- |
+| Offline compiler and builders | Version-2 Dev-only compiler is implemented and human-merged through [PR #22](https://github.com/Remc0000/Fabric-Delivery-OS/pull/22); supplied private offline builder checks passed. Version 1 retains three stages. | Source authentication, metadata compatibility, a successful load or live governance. |
+| Manual owner-local pilot | Owner manually runs a privately bound notebook against already provisioned private Dev workspace/Lakehouse, with dedicated SQL-reader authentication and separate authorization. | A native GitHub grant, hosted Delivery-OS agents, automated approval or promotion/deployment. |
+| Intended hosted governance | Offline registry/grant/spend/outbox components and broader proposals describe pieces of a future path. | No installed hosted path, evidence-to-grant service, Test/Prod or automated promotion/deployment has been demonstrated. |
+
+PR #21 remains a separate open bootstrap documentation PR; this change does
+not import or merge it. Private provisioning is supplied context, not a new
+provisioning operation performed by this documentation work.
+
+## Exact pilot bounds
+
+- User-selected synthetic demo data: **10 SalesLT tables, all 92 columns**.
+  Exact object/column mappings remain in the private contract.
+- **10,000,000 rows per table**, **120 seconds per query**, **30 minutes per job
+  including queue time**. Over-cap reads fail rather than truncate. The owner
+  must verify deadline/cancellation enforcement; offline compilation does not
+  supply a hosted queue watchdog or cap a cloud invoice.
+- **Create-only** Bronze snapshots: no overwrite, automatic job retry or
+  rollback. A later failure may leave earlier table commits; ambiguous effects
+  require private reconciliation and separately authorized recovery.
+- Dev-only version 2 cannot supply Test/Prod or promotion. Version-1 behavior
+  and the compiler's general limits are unchanged.
+
+## Owner/operator sequence and pause conditions
+
+1. **Bind scope privately.** Verify the approved Dev release, exact existing
+   workspace/Lakehouse, selected objects/columns and current authorization.
+   Deployment of notebook definitions is not authorization to ingest.
+2. **Establish both reader gates.** The dedicated app needs exact Fabric
+   SQLDatabase item **Read**, plus a contained external SQL user with SID based
+   on its client GUID and **SELECT on exactly the selected objects**.
+   Workspace-wide Viewer/ReadData is not a substitute. Correct SID/SELECT or a
+   global app API tenant setting alone does not prove item access.
+3. **Use the unavoidable portal step.** Exact sharing write support was not
+   found in the supported public API. An authorized operator grants Share/Read
+   in the portal, then verifies effective access. Do not invent an internal
+   sharing API or broaden source rights to bypass a failure.
+4. **Separate owner execution from SQL authentication.** The owner manually
+   runs the notebook and obtains the dedicated reader credential via Key Vault.
+   The secret exists in a protected vault with validity **no longer than
+   24 hours**. No owner/default-auth SQL fallback is allowed. Keep all actual
+   references, values and credential evidence private; this arrangement is
+   not a claim of organizational policy approval.
+5. **Pass metadata before ingestion.** Run exact-column `TOP(0)` live metadata
+   preflight for every selected object. Preserve SQL nullability and validate
+   types strictly. Only **RevisionNumber, Status and OrderQty** may use actual
+   runtime metadata for the approved **int/smallint-only** adjustment, never
+   casts. Any changed candidate must be privately reviewed/bound/read back;
+   original first-run artifacts remain immutable.
+6. **Handle diagnostics safely.** The new private diagnostic candidate uses
+   phase-specific safe errors, no broad catch-all and no secret/record logging.
+   Authentication, metadata or runtime failure blocks ingestion. A single
+   metadata diagnostic authorization does not authorize another run or a load.
+7. **Poll without redirecting credentials.** API 202 responses may provide
+   regional Location hosts. For token-bearing operations use documented public
+   operation/job endpoints derived from authenticated operation/job IDs,
+   never forward tokens to arbitrary Location origins. Pause if supported
+   routing or IDs cannot be verified.
+8. **Load only under separate exact authority.** After all metadata passes and
+   source/load authorization is verified, enforce the finite limits and
+   create-only behavior. On timeout/cancellation/failure, stop and reconcile
+   privately; do not automatically retry, overwrite or roll back.
+
+## Supplied evidence and current status — 2026-11-29
+
+This public record uses sanitized evidence supplied by the coordinating owner;
+this documentation update did not inspect private artifacts or run live checks.
+
+| Evidence | Status and limitation |
+| --- | --- |
+| Both private offline builders | Checks completed; not live execution proof. |
+| First real private notebook | Created; persisted code and Lakehouse readback verified in supplied evidence. |
+| First metadata-only job, Fabric runtime 2.0 | **FAILED** with `System_Cancelled_Session_Statements_Failed`. **No Bronze load started.** The job result alone does not establish root cause. |
+| Reader before sharing correction | Supported admin access audit initially found no exact item access; app SQL login rejected with SQLSTATE `28000`. SID and 10 selected-object SELECT grants were verified correct; the relevant global app API tenant setting was already enabled. |
+| Portal correction | User now confirms Share/Read granted; successful effective access still needs live verification. |
+| One newly authorized metadata-only diagnostic | **PENDING**. The coordinating owner is verifying/executing it; no verified result has been supplied to this documentation update. |
+
+Remaining proof: effective dedicated-reader authentication, successful full
+exact-column metadata preflight, any reviewed integer adjustment, credential/
+runtime/deadline controls, and separately authorized Dev load reconciliation.
+No Test/Prod, hosted Delivery-OS agents, native automated approvals or
+promotion/deployment automation is demonstrated.
+
+## Public/private boundary
+
+Private contracts, releases, notebook artifacts and receipts stay outside this
+public repository and its Actions logs. Do not publish secrets, real IDs/names/
+endpoints, secret-version URLs, identity numbers or private exception tags.
+Do not export records or feed raw runtime logs to agents. Public summaries are
+not private receipts, security-policy approval or permission to execute.
