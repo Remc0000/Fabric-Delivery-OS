@@ -25,7 +25,7 @@ Local regression/packaging evidence is not human review or live acceptance.
 - [x] 2.8 Record historical pre-runtime-preflight parent checks: all 278 unittest cases passed in the D: SDK environment without skips/model/cloud calls; actual protected-feed-built wheel force-installed with no index/dependencies in D: passed all 31 runtime cases outside checkout at D:\tools\tmp. These are not new integrated totals.
   - [x] 2.8.1 Record five standard-library-only base runtime exports and optional runtime SDK extra; missing extras visibly skip SDK tests, while the full SDK focused environment had no skips.
   - [x] 2.8.2 Record five available installed-wheel runtime exports and preserved python -m offline CLI help with no live command; cap/store/no-tools/cancellation/exclusive-attempt source contracts unchanged.
-- [ ] 2.9 Parent integrates final SDK/test evidence, obtains human implementation review and proposes a human-review PR; no self-approval, commit/PR creation or merge is performed by this documentation slice.
+- [x] 2.9 Integrate final SDK/test evidence and record independently verified human acceptance: the owner squash-merged PR #24 on 2026-11-29 at `baf300fb66cc5816c69c8d5c710743defeb80a36`; no assistant approval or merge and no live activation.
 - [x] 2.10 Record integrated read-only preflight-runtime command/API and helper-reported 19 focused passes; config/exact five SDK metadata pins/worker readability only, exits 3/2, fixed execution-disabled schema and all six live blockers preserved.
   - [x] 2.10.1 Record main's 62 integrated focused passes with zero skips (21 core, ten real-SDK HTTP mock, 19 preflight, 12 operator) and top-level preflight_runtime export alongside the five execution APIs.
 - [x] 2.11 Record the isolated standalone runtime regression snapshot: 299 tests pass, zero skips, including historical tests and runtime/adapter/preflight integration but excluding independent ongoing Silver tests; preflight CLI/software tests have the 62-case focused proof.
@@ -60,7 +60,9 @@ Local regression/packaging evidence is not human review or live acceptance.
   failed Windows multiprocessing spawn; ordinary `python -B -m unittest` with
   an explicit module list passed, without any source-code fix.
 - Exhaustive verification beyond the supplied local evidence remains distinct
-  from these aggregate passes; human PR review is still pending.
+  from these aggregate passes. Human software acceptance is recorded through
+  [PR #24](https://github.com/Remc0000/Fabric-Delivery-OS/pull/24);
+  that merge confers no live authority.
   Live auth/model/server cancellation, installed-host/IAM and native-grant proof
   remain unproven; future gates stay unchecked.
 - On 2026-11-29, existing `openspec validate <change> --strict --no-interactive`

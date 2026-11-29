@@ -23,6 +23,10 @@ deduplication is allowed. Nonconforming input fails rather than becoming a
 silently altered Silver table. The slice is neither live-ready nor
 native-governed; compilation does not authorize any Fabric effect.
 
+The owner accepted this bounded software by squash-merging
+[PR #24](https://github.com/Remc0000/Fabric-Delivery-OS/pull/24) on 2026-11-29.
+That implementation review does not authorize live Silver operations.
+
 ## Offline interface
 
 The fixed integration interface is:

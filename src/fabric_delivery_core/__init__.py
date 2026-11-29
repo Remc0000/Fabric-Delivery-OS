@@ -1,5 +1,9 @@
 """Trusted-caller delivery primitives; no approval authority or hosted activation."""
 
+from .agent_host import (
+    AgentHostConfig, AgentHostDenied, AgentHostResult, framework_snapshot_digest,
+    run_private_analysis_once,
+)
 from .agent_runtime import (
     AgentRuntimeConfig, AgentRuntimeResult, RuntimeDenied, run_agent_once,
     runtime_worker_digest,
@@ -30,6 +34,11 @@ from .skill_profiles import (
 )
 
 __all__ = [
+    "AgentHostConfig",
+    "AgentHostDenied",
+    "AgentHostResult",
+    "framework_snapshot_digest",
+    "run_private_analysis_once",
     "AgentRuntimeConfig",
     "AgentRuntimeResult",
     "RuntimeDenied",

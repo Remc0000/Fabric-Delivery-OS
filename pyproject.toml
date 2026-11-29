@@ -5,13 +5,14 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "fabric-delivery-core"
 version = "0.1.0"
-description = "Offline delivery preflight, immutable authorization, identity evidence and spend guards"
+description = "Trusted-host delivery primitives, offline preflight, immutable authorization and spend guards"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []
 
 [project.scripts]
 fabric-delivery = "fabric_delivery_core.operator:main"
+fabric-delivery-agent = "fabric_delivery_core.host_operator:main"
 
 [project.optional-dependencies]
 github = ["requests>=2.32.5,<3"]
