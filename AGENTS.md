@@ -132,6 +132,11 @@ Preserve hash/RECORD/path/root/reparse/refusal checks, no acquisition/adoption,
 credential scrubbing and honest parent/child/source/loopback boundaries. Runtime
 tests intentionally exercise synthetic grant/model APIs; no zero-call claim.
 Execute only reviewed trusted tests in the shared host and retain failed receipts.
+Exact frozen runner commit `93cfe9a` passed the full 553-case/38-module suite in
+a distinct installed runtime/authority environment, zero failures/errors/skips,
+with all 42 Python files/47 RECORD entries matched and unchanged. The actual CLI
+also refused existing evidence without changing its files or modification times.
+Human acceptance and live gates remain separate from this software evidence.
 
 The human's delivery target is the full OS by 2026-11-30 17:00; Teams is optional
 and must not delay the critical path. A separately approved activation assessment

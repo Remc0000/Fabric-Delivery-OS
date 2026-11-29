@@ -23,6 +23,9 @@ script requires Windows and an installed venv, exact current runtime/authority
 pins, matching Git HEAD with a clean worktree, and its own frozen script path.
 Typed command arguments and supplied hashes are operator-controlled inputs,
 not authenticated release authority.
+The operator must already control private ancestors/ACLs for checkout, install,
+fixtures and evidence. Preliminary path checks do not supply race-proof storage,
+shared-host isolation or protection from another process replacing those paths.
 
 The wheel must be bounded, unambiguous and have matching complete RECORD
 membership/digests, no traversal/absolute/stream names, and exactly the checkout's
