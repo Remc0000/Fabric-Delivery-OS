@@ -146,7 +146,7 @@ to the frozen mapping and reconciling actual effects are trusted-host duties.
 Spark/connector errors may contain private diagnostics: keep job logs private
 and do not feed raw logs/results to an agent.
 
-## Verified platform boundaries, not live proof
+## Documented platform boundaries and bounded manual live proof
 
 Official references consulted for this implementation:
 
@@ -171,8 +171,15 @@ There is no auto-install, tenant-setting change, permission grant or alternative
 authentication fallback. Real authentication, notebook deployment/execution,
 schema compatibility and reconciliation require separately authorized live
 testing; local format checks and synthetic worker doubles do not prove them.
-The manual pilot guide records the failed first metadata job and the new
-TOP(0) diagnostic **Completed** in supplied verified evidence. Private exit/file
-equality and final metadata validation remain pending; no source records were
-requested or Bronze load started. End-to-end load and hosted governance remain unverified. The existing
-offline preflight therefore remains live-blocked.
+The manual pilot guide now records supplied verified metadata acceptance,
+unchanged compiled worker payload, a **Completed** create-only Dev load and
+separately scoped target-only validation **Completed** with actual result
+**Passed**. Raw validator exit bytes match the actual OneLake evidence file.
+All 10 targets pass schema/worker-metadata, required-null, batch/source-label,
+Delta format, snapshot and count-bound checks; actual counts remain private.
+Independent source-count equality is not proven: the worker returns no
+per-table counts and validation reports
+`UNAVAILABLE_WORKER_DOES_NOT_RETURN_COUNTS`.
+This bounded owner-local proof establishes neither hosted governance nor
+Test/Prod/promotion. The existing offline preflight remains live-blocked; the
+public package still supplies no live dispatcher or installed platform.

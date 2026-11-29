@@ -96,6 +96,8 @@ The newly authorized single metadata-only diagnostic SHALL remain PENDING
 until its verified result is supplied. A verified Completed result SHALL be
 recorded without inferring file/exit equality, final validation, ingestion
 authority or Bronze load success.
+Separately supplied verified load/validation evidence SHALL be recorded as
+bounded manual Dev completion, not as hosted/platform acceptance.
 
 #### Scenario: Only supplied first-run evidence and a new authorization exist
 - **WHEN** notebook readback is reported verified and the first metadata-only job failed with System_Cancelled_Session_Statements_Failed on runtime 2.0
@@ -106,6 +108,32 @@ authority or Bronze load success.
 - **WHEN** the owner verifies persisted notebook code/default Lakehouse and a passed source-app API Read gate, with a Completed TOP(0) exit reporting 10 tables/92 ordered columns
 - **THEN** public metadata-preflight status becomes Completed with no source records requested or Bronze load started
 - **AND** private file/exit equality and final metadata validation remain pending until independently verified
+
+#### Scenario: The owner supplies verified manual load and target-validation completion
+- **WHEN** the original conditional scope is satisfied, the real create-only load is Completed, and separately scoped target-only validation is Completed with actual result Passed and byte-exact evidence readback
+- **THEN** the manual Dev pilot is recorded as completed without publishing private counts or artifacts
+- **AND** hosted/native governance, Test/Prod and independent source-count fidelity remain unproven
+
+### Requirement: Target-only validation does not imply source-count fidelity
+Validation SHALL separately report job completion and the actual validation
+result. It SHALL verify the 10 Delta targets, exact source-column
+schema/order/types plus worker metadata columns, required-null constraints,
+batch/source labels, format, snapshot and count bounds within the approved
+target-only scope. Raw validator exit bytes SHALL match the actual OneLake
+evidence file before reporting reconciled evidence. Actual row counts SHALL
+remain private. Since the worker returns no per-table counts, validation SHALL
+report `UNAVAILABLE_WORKER_DOES_NOT_RETURN_COUNTS` rather than invent source-count
+equality or issue new source-count queries. Completion SHALL NOT imply live
+cancellation, cross-table consistency, automatic recovery or platform proof.
+
+#### Scenario: The job completes but its validation result fails
+- **WHEN** the validation job is Completed but any required target check fails
+- **THEN** completion alone is not Passed validation or manual pilot acceptance
+
+#### Scenario: Target checks pass but worker counts are unavailable
+- **WHEN** all target checks pass and no per-table worker counts were returned
+- **THEN** target-only validation may report Passed with count bounds verified
+- **AND** independent source-count fidelity remains explicitly unavailable, not asserted
 
 ### Requirement: Private parent receipts require real reconciled evidence
 The parent evidence interface SHALL use the exact closed version-1 JSON
@@ -119,6 +147,8 @@ Final metadata validation SHALL remain pending until exact types/nullability
 and any approved integer adjustment are verified. Missing proof or mismatch
 SHALL prevent a verified receipt. Receipt validity SHALL NOT grant ingestion,
 authenticate the parent or imply an implemented executable bridge.
+The public metadata-stage example SHALL remain synthetic/placeholders and
+SHALL NOT be presented as a real post-load validation receipt.
 
 #### Scenario: File bytes differ despite matching parsed JSON
 - **WHEN** raw exit JSON and OneLake readback are semantically alike but not byte-identical

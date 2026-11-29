@@ -1,6 +1,7 @@
 # Manual owner-local Dev SQL-to-Bronze pilot
 
-**Operational contract, not a hosted runtime or live acceptance claim.**
+**Completed manual Dev pilot in supplied verified evidence, not hosted runtime
+or platform acceptance.**
 The [pilot OpenSpec](../openspec/changes/specify-manual-owner-local-dev-pilot/specs/manual-owner-local-sql-bronze-pilot/spec.md)
 defines this separately authorized private execution path.
 
@@ -9,7 +10,7 @@ defines this separately authorized private execution path.
 | Path | What it establishes | What it does not establish |
 | --- | --- | --- |
 | Offline compiler and builders | Version-2 Dev-only compiler is implemented and human-merged through [PR #22](https://github.com/Remc0000/Fabric-Delivery-OS/pull/22); supplied private offline builder checks passed. Version 1 retains three stages. | Source authentication, metadata compatibility, a successful load or live governance. |
-| Manual owner-local pilot | Owner manually runs a privately bound notebook against already provisioned private Dev workspace/Lakehouse, with dedicated SQL-reader authentication and separate authorization. | A native GitHub grant, hosted Delivery-OS agents, automated approval or promotion/deployment. |
+| Manual owner-local pilot | Privately bound owner-run metadata preflight, create-only load and target-only validation completed under the original conditional scope authorization. | A native GitHub grant, hosted Delivery-OS agents, automated approval, Test/Prod, promotion/deployment or independent source-count fidelity. |
 | Intended hosted governance | Offline registry/grant/spend/outbox components and broader proposals describe pieces of a future path. | No installed hosted path, evidence-to-grant service, Test/Prod or automated promotion/deployment has been demonstrated. |
 
 PR #21 remains a separate open bootstrap documentation PR; this change does
@@ -77,32 +78,45 @@ this documentation update did not inspect private artifacts or run live checks.
 
 | Evidence | Status and limitation |
 | --- | --- |
-| Both private offline builders | Checks completed; not live execution proof. |
+| Private offline build and final bridge | Completed. Final bridge accepted live schema without type or SQL-nullability changes; exact compiled worker payload bytes unchanged. Offline success alone is not live execution proof. |
 | First real private notebook | Created; persisted code and Lakehouse readback verified in supplied evidence. |
-| First metadata-only job, Fabric runtime 2.0 | **FAILED** with `System_Cancelled_Session_Statements_Failed`. **No Bronze load started.** The job result alone does not establish root cause. |
+| First metadata-only job, Fabric runtime 2.0 | **FAILED** with `System_Cancelled_Session_Statements_Failed`. No Bronze load started in that first attempt. The job result alone does not establish root cause. |
 | Reader before sharing correction | Supported admin access audit initially found no exact item access; app SQL login rejected with SQLSTATE `28000`. SID and 10 selected-object SELECT grants were verified correct; the relevant global app API tenant setting was already enabled. |
 | Portal correction | User Share/Read was followed by a passed source-app item API Read gate in supplied verified evidence. |
-| One newly authorized TOP(0) diagnostic | **Completed**. Exact persisted notebook code/default Lakehouse were verified before execution; exit metadata reports 10 tables and 92 ordered columns. No source records requested; no Bronze load started. |
-| Private exit/file reconciliation | Parent saved the raw exit JSON privately and is validating bytes read from the same OneLake file. **PENDING** until actual file/exit equality and final metadata validation are verified. |
+| One newly authorized TOP(0) diagnostic | **Completed**. Exact persisted notebook code/default Lakehouse verified before execution; 10 tables/92 ordered columns. This diagnostic requested no source records and started no load. |
+| Metadata exit/file reconciliation | **Completed**. Authoritative API exit UTF-8 bytes equal the actual OneLake metadata file; raw proof privately persisted. The initial local-copy mismatch was Windows text-mode LF-to-CRLF conversion. |
+| Original conditional load/validation scope | Already explicitly approved and sufficient for the unchanged bounded owner-local scope. The additional approval covered only the diagnostic rerun, not a replacement load approval or native grant. |
+| Runtime guard checks | 15 private targeted dispatcher tests, including cancellation. The metadata run completed within the bound; no live cancellation is claimed. |
+| Real create-only Dev load | Job **Completed**. No retry, rollback, overwrite or new tenant changes. |
+| Separately scoped target-only validation | Job **Completed**, actual result **Passed**. Raw validator exit bytes equal the actual OneLake evidence file. All 10 Delta targets exist; exact source-column schema/order/types plus worker metadata columns, required-null checks, batch/source-label checks, format/snapshot/count bounds passed. |
+| Target counts versus source fidelity | Aggregate target row counts verified privately; actual counts are not published. Independent source-count equality is **not proven**: validation reports `UNAVAILABLE_WORKER_DOES_NOT_RETURN_COUNTS`. |
 
 The completed diagnostic reported Spark 4.1.1 and only these observed types:
 binary, boolean, decimal(19,4), decimal(8,2), int, smallint, string and timestamp.
-Observed types are not a substitute for final exact mapping/nullability
-validation or review of any permitted integer adjustment.
+Final bridge acceptance required no type or SQL-nullability adjustment and
+left the exact compiled worker payload bytes unchanged.
 
-Remaining proof: private file/exit equality, final exact metadata/nullability
-validation and any reviewed integer adjustment, credential/runtime/deadline
-controls, and separately authorized Dev ingestion/final load reconciliation.
-No Test/Prod, hosted Delivery-OS agents, native automated approvals or
-promotion/deployment automation is demonstrated.
+Target validation found zero required-null violations, zero wrong-batch rows
+and zero wrong-source-label rows. It validated target format, snapshot and count
+bounds, not independent equality with source counts: the worker does not return
+per-table counts. This target-only validation did not introduce source-count
+queries or a cross-table point-in-time consistency guarantee.
+
+The bounded manual Dev pilot is complete. Remaining platform/hosted runtime,
+native automated approvals, Test/Prod, promotion/deployment and independent
+source-count fidelity are **not proven**. No public row counts, private hashes
+or installation details are evidence attachments to this summary.
 
 ## Exact private parent receipt interface — version 1
 
-This is a documentation-only evidence interface, not an executable bridge,
+This is a documentation-only metadata-stage evidence interface, not an executable bridge,
 authenticated evidence service or approval adapter. The parent emits an actual
 receipt only after verifying the saved raw exit JSON against bytes read back
 from the same private OneLake file. No guessed/synthetic approval is accepted.
 
+The following public example remains synthetic/placeholders for the
+metadata-only stage; its pending/false values are not the current post-load
+pilot status, and this interface does not describe a load-validation receipt.
 All fields below are required, with no additional fields. Strings and booleans
 must have their exact JSON types; integer counts/version must be integers,
 not booleans. All literals shown are fixed except the two digests and

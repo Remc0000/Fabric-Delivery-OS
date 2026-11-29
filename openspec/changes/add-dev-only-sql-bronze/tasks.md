@@ -16,12 +16,19 @@
 - [x] 3.3 Publish the sanitized [implementation PR #22](https://github.com/Remc0000/Fabric-Delivery-OS/pull/22) for independent human review.
 - [x] 3.4 Obtain human implementation review and merge through [PR #22](https://github.com/Remc0000/Fabric-Delivery-OS/pull/22) at `359cd7dce323839eb27e032fe033427d95d731c3`.
 
-## 4. Deferred private pilot gates
+## 4. Private manual pilot gates — completed supplied proof
 
-- [ ] 4.1 Review sensitive column selection and exact private source/target mappings.
-- [ ] 4.2 Verify approved runtime/source identities, rights and connector compatibility.
-- [ ] 4.3 Obtain separate notebook-deployment and bounded source/load authorization.
-- [ ] 4.4 Execute and reconcile the approved private Dev pilot, without model row access.
+- [x] 4.1 Receive supplied verification of the user-selected synthetic demo scope and exact private source/target mappings.
+- [x] 4.2 Receive supplied verified owner-local runtime/source access and live schema acceptance without type or SQL-nullability changes.
+- [x] 4.3 Record the original separate conditional notebook/load/validation scope authorization; the additional approval covered only the diagnostic rerun.
+- [x] 4.4 Receive supplied verified completion of the approved private Dev create-only load and target-only validation, without model row access.
+
+The [manual pilot evidence checklist](../specify-manual-owner-local-dev-pilot/tasks.md)
+records completed private offline bridge/contract freeze, unchanged compiled
+worker payload, actual validation Passed and byte-exact evidence readback.
+Actual row counts remain private. Independent source-count equality is not
+proven because the worker returns no per-table counts; hosted/native governance,
+Test/Prod and promotion/deployment remain unproven.
 
 Verification: 247 regressions passed, including 19 compiler/worker cases.
 The actual installed wheel passed those 19 cases and its module entrypoint

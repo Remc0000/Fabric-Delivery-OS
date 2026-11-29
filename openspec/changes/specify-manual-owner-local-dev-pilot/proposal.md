@@ -11,8 +11,11 @@ sharing or synthetic checks into automated approval or successful load claims.
   dedicated reader, metadata gate, failure handling and private evidence boundary.
 - Document unavoidable owner/operator steps and distinguish them from offline
   software and the unproven hosted Delivery-OS path.
-- Record supplied verified completion of the newly authorized TOP(0) diagnostic;
-  keep private file/exit equality, final validation and ingestion pending.
+- Record supplied verified completion of offline bridge/contract freeze,
+  TOP(0) metadata reconciliation, unchanged worker payload, manual Dev
+  create-only load and separately scoped target-only validation.
+- Preserve the limits: independent source-count fidelity, hosted/platform
+  governance, Test/Prod and promotion/deployment remain unproven.
 - Define the exact private parent evidence receipt interface without creating
   an executable bridge or manufacturing approval.
 

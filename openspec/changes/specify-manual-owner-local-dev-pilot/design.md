@@ -63,15 +63,28 @@ names, endpoints, secret-version URLs, identity numbers or exception tags.
 The short-lived private credential arrangement implies no organizational
 policy approval.
 
-Supplied evidence records successful private offline builder checks, persisted
-notebook code/Lakehouse readback, and one failed metadata-only job on runtime 2.0.
-No Bronze load started. After user Share/Read, the coordinating owner supplied verified completion of
-the one authorized TOP(0) diagnostic: persisted code/default Lakehouse checked
-before execution, source-app API Read gate passed, 10 tables/92 ordered columns
-in exit metadata, and no requested records or Bronze load.
-Private file/exit byte equality and final type/nullability validation remain
-pending. None of this proves native GitHub grants, automated governance, hosted
-agents, Test/Prod or promotion/deployment automation.
+Supplied verified evidence records completed private offline build/bridge and
+contract freeze. After the first metadata-only failure, the separately
+authorized diagnostic completed and its authoritative exit bytes matched the
+actual OneLake metadata file. Live schema acceptance required no type or
+SQL-nullability changes; exact compiled worker payload bytes remained unchanged.
+The original conditional manual load/validation approval was sufficient for
+this scope; the extra approval covered only the diagnostic rerun.
+
+The real create-only Dev load Completed. Separately scoped target-only
+validation Completed with actual result Passed, and raw validator exit bytes
+matched the actual OneLake evidence file. All 10 Delta targets passed exact
+source-column schema/order/types plus worker metadata, required-null,
+batch/source-label, format/snapshot/count bounds. Actual target aggregate
+counts remain private. No independent source-count equality is asserted:
+the worker returns no per-table counts, and validation reports
+`UNAVAILABLE_WORKER_DOES_NOT_RETURN_COUNTS`.
+
+There were 15 private targeted dispatcher tests, including cancellation, not
+15 cancellation-only cases. Successful execution within bounds is not live
+cancellation proof. No retry, rollback, overwrite or new tenant changes occurred.
+This completes the bounded manual Dev pilot, not native GitHub grants,
+automated governance, hosted agents, Test/Prod or promotion/deployment proof.
 
 ### Exact evidence interface, no fabricated bridge
 
@@ -81,4 +94,7 @@ checks, observed counts and pending/passed final metadata validation. The parent
 must verify real bytes and retain private release/job/file bindings. A mismatch
 or missing proof prevents a verified receipt. Receipt validity is not approval;
 it always states that this evidence interface authorizes no ingestion.
-No executable receipt consumer, authorization join or bridge is implemented.
+No executable receipt consumer, authorization join or hosted bridge is
+implemented by this public spec/docs change. The supplied private offline
+bridge completion is separate. Public receipt examples remain synthetic
+metadata-stage placeholders, not real private post-load receipts.
