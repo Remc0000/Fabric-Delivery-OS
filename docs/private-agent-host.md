@@ -17,6 +17,22 @@ ordinary private durable local fixed-drive files and DELETE-journal SQLite.
 Ephemeral/container storage, UNC/network shares, reparse paths, distributed
 ledgers and automatic service/scheduler hosting are unsupported.
 
+### Python and wheel compatibility
+
+The Python version floor is an interface requirement, not security-patch approval.
+Select a maintained patched interpreter from an approved source and review its
+provenance. Every native wheel must match its actual architecture and ABI; never
+reuse CPython 3.13 native packages or site-packages with CPython 3.14.
+
+A separate CPython 3.14.10 embeddable test stage verified 33 exact installed SDK
+pins, real imports/constructor compatibility and ten synthetic Foundry adapter
+tests. External-network/process counters were zero; asyncio's Windows loopback
+socketpair was allowed. That harness is not a security sandbox. Its original
+inline source was not retained; detailed results remain private.
+This does not prove INSTALL with an ordinary 3.14 venv, live authentication or a
+deployed host. The embeddable test stage is not a supported substitute for the
+ordinary Python/venv installation required below.
+
 ## What is reusable
 
 - [INSTALL](../scripts/install-private-agent-host.ps1): new isolated venv from

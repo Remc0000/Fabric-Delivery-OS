@@ -43,6 +43,7 @@ records out of models/public artifacts and retain exact plan/security gates.
 
 - [x] A.1 Record the explicit Azure-use and live-Fabric operational permission separately from native grants and historical software evidence.
 - [ ] A.2 Verify an additive host/model/private-network plan, availability, pricing, minimum rights and required approval/security gates before provisioning.
+  - [x] A.2.1 Verify a separate patched CPython 3.14.10 offline SDK stage: 33 exact installed pins, imports/constructors and ten synthetic adapter tests passed. Retain the original inline-harness evidence limitation; no ordinary venv install, security isolation, live identity or deployment is proved.
 - [ ] A.3 Reconcile private Dev Silver inputs, current Bronze/target baseline, bounded create-only execution and independent validation.
   - [x] A.3.1 Execute one separately permitted manual-owner read-only baseline and independently bind its notebook exit to the exact definition, job, plan and batch. All ten declared pinned Bronze checks passed; Silver remained absent. Original SQL fidelity, source semantics and native agent authority remain unproven.
   - [ ] A.3.2 Prepare and separately verify bounded create-only schema/load execution and independent Silver validation; the read-only baseline does not complete this step.
