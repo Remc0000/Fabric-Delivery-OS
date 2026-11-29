@@ -116,6 +116,15 @@ sessions/CSRF, GitHub identity mapping, WebAuthn intent/custody or grant issuanc
 Do not substitute Graph/Fabric tokens or mutable names for this API identity,
 or add live acquisition/listeners/authority through these typed declarations.
 
+The exact unaccepted aggregate code commit `7b8b720` subsequently passed all
+37 existing offline test modules: 548 installed cases, zero failures/errors/
+skips, with both runtime and authority extras present. All 42 Python files
+matched frozen/wheel/install bytes. Preserve the separate source-boundary
+children, checkout scripts/Node assets, failed harness receipts and parent-only
+outbound guards with Windows loopback IPC. Synthetic grant/dispatch/model APIs
+were intentionally exercised; do not claim zero such API calls or live authority.
+CPython 3.13 in this proof remains offline-only, not the required patched host.
+
 The human's delivery target is the full OS by 2026-11-30 17:00; Teams is optional
 and must not delay the critical path. A separately approved activation assessment
 may read existing related project configuration and Azure/GitHub/Fabric metadata

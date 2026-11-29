@@ -5,3 +5,4 @@
 - [x] 1.4 Retain final eight-case focused evidence with exact hashes/logs, zero skips/effect calls and strict contract validation.
 - [x] 1.5 Obtain independent static review; no high-confidence vulnerabilities or material correctness bugs found. Review reproduced no tests or live operations.
 - [ ] 1.6 Obtain human implementation acceptance and authentic live prerequisites; no live readiness implied.
+- [x] 1.7 Verify the exact aggregate code wheel with both optional extras and every existing offline suite: 548 installed cases, zero failures/errors/skips; document source-child/script-asset and offline-only limitations.
