@@ -73,13 +73,63 @@ def _artifacts(contract: BronzeSilverContract, raw: bytes) -> dict[str, bytes]:
     validation_runtime = "".join(lines[:worker_node.lineno - 1] + lines[worker_node.end_lineno:])
 
     def notebook_artifacts(entrypoint: str, suffix: str, display_name: str) -> dict[str, bytes]:
+        # Only the two fixed entrypoints above are used. Their exceptions propagate:
+        # no finally/None fallback can turn a failed or partial job into an exit.
+        execution = (
+            "_FDOS_EXIT_BATCH_ID = fdos_batch_id\n"
+            "_FDOS_EXIT_TABLE_COUNT = len(CONFIG['tables'])\n"
+            "_FDOS_WORKER_RESULT = " + entrypoint
+            + "(spark, CONFIG, _FDOS_EXIT_BATCH_ID)\n"
+            "_require(type(_FDOS_EXIT_BATCH_ID) is str, 'notebook_exit_binding_invalid')\n"
+            "_FDOS_EXIT_BATCH = UUID(_FDOS_EXIT_BATCH_ID)\n"
+            "_require(str(_FDOS_EXIT_BATCH) == _FDOS_EXIT_BATCH_ID"
+            " and _FDOS_EXIT_BATCH.version == 4, 'notebook_exit_binding_invalid')\n"
+            "_require(type(_FDOS_EXIT_TABLE_COUNT) is int"
+            " and 1 <= _FDOS_EXIT_TABLE_COUNT <= 10, 'notebook_exit_count_invalid')\n"
+        )
+        if entrypoint == "run_silver":
+            execution += (
+                "_require(_FDOS_WORKER_RESULT is None, 'notebook_load_return_invalid')\n"
+                "_FDOS_EXIT_RESULT = {\n"
+                "    'schema_version': 1, 'status': 'worker_returned', 'stage': 'load',\n"
+                "    'batch_id': _FDOS_EXIT_BATCH_ID, 'table_count': _FDOS_EXIT_TABLE_COUNT,\n"
+                "    'independent_validation_required': True,\n"
+                "    'original_sql_fidelity': 'unproven', 'native_grant_claim': False,\n"
+                "}\n"
+            )
+        else:
+            execution += (
+                "_require(type(_FDOS_WORKER_RESULT) is dict"
+                " and set(_FDOS_WORKER_RESULT) == "
+                "{'event', 'table_count', 'original_sql_fidelity'}"
+                " and type(_FDOS_WORKER_RESULT['event']) is str"
+                " and _FDOS_WORKER_RESULT['event'] == 'silver_postwrite_verified'"
+                " and type(_FDOS_WORKER_RESULT['table_count']) is int"
+                " and _FDOS_WORKER_RESULT['table_count'] == _FDOS_EXIT_TABLE_COUNT"
+                " and type(_FDOS_WORKER_RESULT['original_sql_fidelity']) is str"
+                " and _FDOS_WORKER_RESULT['original_sql_fidelity'] == 'unproven',"
+                " 'notebook_validation_return_invalid')\n"
+                "_FDOS_EXIT_RESULT = {\n"
+                "    'schema_version': 1, 'status': 'validation_returned', 'stage': 'validation',\n"
+                "    'batch_id': _FDOS_EXIT_BATCH_ID, 'table_count': _FDOS_EXIT_TABLE_COUNT,\n"
+                "    'validation_result': _FDOS_WORKER_RESULT,\n"
+                "    'original_sql_fidelity': 'unproven', 'native_grant_claim': False,\n"
+                "}\n"
+            )
+        execution += (
+            "_FDOS_EXIT_JSON = json.dumps(_FDOS_EXIT_RESULT, sort_keys=True,"
+            " separators=(',', ':'), ensure_ascii=True, allow_nan=False)\n"
+            "_require(len(_FDOS_EXIT_JSON.encode('utf-8')) <= 1024,"
+            " 'notebook_exit_byte_limit')\n"
+            "import notebookutils\n"
+            "notebookutils.notebook.exit(_FDOS_EXIT_JSON)\n"
+        )
         sources = (
             ("parameters", "fdos_batch_id = None\n", {"tags": ["parameters"]}),
             ("configuration", "import json\nCONFIG = json.loads(" + repr(contract.canonical_json)
              + ")\n", {}),
-            ("worker", (runtime_text if entrypoint == "run_silver" else validation_runtime)
-             + "\n" + entrypoint
-             + "(spark, CONFIG, fdos_batch_id)\n", {}),
+            ("worker", runtime_text if entrypoint == "run_silver" else validation_runtime, {}),
+            ("execution", execution, {}),
         )
         notebook = _canonical({
             "nbformat": 4, "nbformat_minor": 5,

@@ -48,6 +48,7 @@ records out of models/public artifacts and retain exact plan/security gates.
 - [ ] A.3 Reconcile private Dev Silver inputs, current Bronze/target baseline, bounded create-only execution and independent validation.
   - [x] A.3.1 Execute one separately permitted manual-owner read-only baseline and independently bind its notebook exit to the exact definition, job, plan and batch. All ten declared pinned Bronze checks passed; Silver remained absent. Original SQL fidelity, source semantics and native agent authority remain unproven.
   - [ ] A.3.2 Prepare and separately verify bounded create-only schema/load execution and independent Silver validation; the read-only baseline does not complete this step.
+    - [x] A.3.2.1 Implement explicit stage/batch-bound exits for newly generated load/validation notebooks; preserve worker bytes/APIs, require separate validation after load, and verify 60 focused cases plus independent static review. New private releases, human review and live evidence remain separate.
 - [ ] A.4 Verify actual deployment, durable host storage, identity/model access and live outcomes without claiming unsupported native automation or full OS acceptance.
 - [x] A.5 Document permitted normal restart versus policy bypass, durable-state revalidation and no replay of ambiguous effects in [live operation guidance](../../../docs/live-operations.md); no restart daemon or live recovery proof is implied.
 

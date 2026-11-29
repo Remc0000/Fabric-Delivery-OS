@@ -328,6 +328,7 @@ class SilverRuntimeTests(unittest.TestCase):
             "defaultLakehouseId": self.contract["lakehouse_id"],
         }
         self.output = []
+        self.exits = []
         self.namespace = None
 
     def modules(self):
@@ -335,6 +336,9 @@ class SilverRuntimeTests(unittest.TestCase):
         modules["pyspark"].StorageLevel = SimpleNamespace(DISK_ONLY="DISK_ONLY")
         modules["pyspark.sql"].functions = Functions
         modules["notebookutils"].runtime = SimpleNamespace(context=self.context)
+        modules["notebookutils"].notebook = SimpleNamespace(
+            exit=lambda value: self.exits.append(json.loads(value)),
+        )
         return modules
 
     def execute(self, validation=False):
@@ -365,8 +369,10 @@ class SilverRuntimeTests(unittest.TestCase):
         self.assertFalse([name for name in self.spark.frames if name.startswith("`silver`")])
 
     def assert_closed_failure(self, reason, validation=False):
+        prior_exits = len(self.exits)
         with self.assertRaisesRegex(ValueError, "^" + reason + "$"):
             self.execute(validation=validation)
+        self.assertEqual(len(self.exits), prior_exits, "fixed failure must never emit success exit")
 
     def test_generated_ten_table_worker_preserves_values_columns_and_preflights_all_before_write(self):
         self.contract = runtime_contract(10)
@@ -390,6 +396,12 @@ class SilverRuntimeTests(unittest.TestCase):
             "event": "silver_postwrite_verified", "table_count": 10,
             "original_sql_fidelity": "unproven",
         })
+        self.assertEqual(self.exits, [{
+            "schema_version": 1, "status": "worker_returned", "stage": "load",
+            "batch_id": self.batch, "table_count": 10,
+            "independent_validation_required": True,
+            "original_sql_fidelity": "unproven", "native_grant_claim": False,
+        }])
 
     def test_nullable_composite_fk_match_simple_preserves_exempt_rows(self):
         self.source(1).rows[1]["ParentTenantID"] = None
@@ -683,11 +695,43 @@ class SilverRuntimeTests(unittest.TestCase):
     def test_independent_validation_reads_existing_targets_without_write_or_sql_fidelity_claim(self):
         self.execute()
         before = len(self.spark.events)
+        self.assertEqual(len(self.exits), 1)
         self.execute(validation=True)
         later = self.spark.events[before:]
         self.assertFalse([event for event in later if event[0] == "write"])
         self.assertEqual(self.output[-1]["original_sql_fidelity"], "unproven")
         self.assertTrue(all(event[1].startswith("DESCRIBE ") for event in later if event[0] == "sql"))
+        self.assertEqual(len(self.exits), 2)
+        self.assertEqual(self.exits[-1], {
+            "schema_version": 1, "status": "validation_returned", "stage": "validation",
+            "batch_id": self.batch, "table_count": len(self.contract["tables"]),
+            "validation_result": self.output[-1],
+            "original_sql_fidelity": "unproven", "native_grant_claim": False,
+        })
+        self.assertIs(self.namespace["_FDOS_EXIT_RESULT"]["validation_result"],
+                      self.namespace["_FDOS_WORKER_RESULT"])
+
+    def test_notebook_exit_control_flow_is_outside_fixed_worker_error_handler(self):
+        class SyntheticNotebookExit(Exception):
+            pass
+
+        ordinary_modules = self.modules
+
+        def exit_notebook(value):
+            raise SyntheticNotebookExit()
+
+        def modules():
+            result = ordinary_modules()
+            result["notebookutils"].notebook.exit = exit_notebook
+            return result
+
+        with patch.object(self, "modules", side_effect=modules), \
+             self.assertRaises(SyntheticNotebookExit):
+            self.execute()
+        self.assertEqual(self.output[-1]["event"], "silver_postwrite_verified")
+        self.assertFalse(any(event["event"] == "silver_blocked_manual" for event in self.output))
+        self.assertEqual(sum(event[0] == "write" for event in self.spark.events),
+                         len(self.contract["tables"]))
 
     def test_independent_validation_rejects_missing_extra_rows_and_changed_values_without_adoption(self):
         for defect in ("missing", "extra_rows", "changed_value", "target_version"):
