@@ -66,6 +66,21 @@ prerequisites. The fifth broker file is not part of the atomic four-file ledger.
 - [x] N.4 Document reusable trusted-service integration and verify the installed package, imports and strict specifications.
 - [x] N.5 Record human implementation acceptance through PR #26 at `186d5c55f8e4368d3843dc4f232542b7abf7f4eb`; live authentication, ingestion, grants and execution remain separately gated.
 
+## Authorized supplemental external approval continuation
+
+The human selected native GitHub approval AND independent transaction-bound
+WebAuthn execution confirmation, with the stated operator-reviewed bypass and
+enrollment assurance limitations. The confirmation is not proof of the native
+click's credential origin or historical GitHub bypass enforcement. Enrollment
+activities and Azure operations are permitted within the latest private budget
+and expiry; approval is not evidence of actual presence, custody, pins, isolation
+or grant issuance. Keep current native conversion denials and ledger APIs intact.
+
+- [x] W.1 Record the explicit supplemental software/assurance selection separately from actual enrollment and execution authority.
+- [ ] W.2 Build and verify the optional external schema/cryptographic-verifier unit with SDK-free base imports and no live issuer, CLI or grants.
+- [ ] W.3 Separately integrate authenticated scope/ingress, durable challenge/decision/import state and exact legacy handoff; no typed declaration or Boolean grants authority.
+- [ ] W.4 Obtain human implementation review and real enrollment, identity, policy, hosting/isolation and live acceptance evidence.
+
 ## Authorized private Azure agent host continuation (2026-11-29)
 
 The human selected an own private Azure host using Foundry models, not a
