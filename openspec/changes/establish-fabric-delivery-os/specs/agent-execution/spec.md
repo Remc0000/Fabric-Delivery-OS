@@ -15,6 +15,28 @@ GitHub AI credits pay for direct model calls.
 - **WHEN** its configured deployment is inaccessible or unsupported
 - **THEN** the task is blocked without silently changing provider or deployment
 
+### Requirement: Agent personas are descriptive aliases, not authority
+The documented crew SHALL use Bob for coordination, Wendy for specification and
+architecture, Scoop for metadata discovery, Muck for data engineering builds,
+Lofty for semantic models and reports, Dizzy for validation, Spud for independent
+review, and Roley for operational preparation. These names SHALL describe target
+responsibilities without claiming that the agents are deployed or their skills
+installed. They SHALL NOT introduce runtime role identifiers, authenticated
+identities, permissions, model deployments or pre-approved skill bundles.
+The configured role/profile, immutable skill/tool snapshots and request bindings
+SHALL remain authoritative. Personas SHALL NOT approve work, issue grants,
+replace human acceptance or perform autonomous deployment.
+
+#### Scenario: An operator changes a display name
+- **WHEN** a persona's nickname changes in documentation or a future interface
+- **THEN** existing role/profile identifiers and immutable approved-run bindings remain unchanged
+- **AND** no new permission, skill execution or deployment follows from the rename
+
+#### Scenario: A reader inspects the crew and its skills
+- **WHEN** the README lists persona responsibilities and intended expertise
+- **THEN** it distinguishes documented target capabilities from installed and authenticated runtime capabilities
+- **AND** validation and agent review remain evidence rather than human authorization
+
 ### Requirement: Workers have no ambient authority
 Agent tasks SHALL run in isolated, clean execution environments without human
 tokens, control-plane credentials, deployment credentials, inherited host

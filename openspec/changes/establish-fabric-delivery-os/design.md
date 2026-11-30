@@ -16,6 +16,23 @@ not the complete proposed runtime.
 No executable workflow, model, identity, tenant change, or Fabric resource is
 authorized by these documents themselves.
 
+### Human-readable delivery crew
+
+The [README crew catalogue](../../../README.md#meet-the-delivery-crew) gives the
+target responsibilities memorable display names: Bob coordinates, Wendy designs
+and specifies, Scoop investigates metadata, Muck builds data engineering
+artifacts, Lofty builds semantic models/reports, Dizzy validates, Spud reviews
+independently, and Roley prepares operations/delivery. The catalogue describes
+specializations of the existing profiles, not eight installed runtime services.
+Intended expertise is not an acquired or authenticated skill snapshot.
+
+Display aliases do not change runtime role/profile IDs, model/tool selection,
+immutable request bindings, identities or rights. Review/validation produce
+evidence only; the human retains approval and acceptance. Operational preparation
+does not replace fixed deterministic deployment workers or their separate
+environment identities. No code, installer or role-policy migration accompanies
+this documentation.
+
 ### Implemented bounded core
 
 `fabric-delivery-core` implements version-1 frozen SHA-256-bound manifests and a
