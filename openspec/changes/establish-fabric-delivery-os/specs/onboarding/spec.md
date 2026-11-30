@@ -10,11 +10,21 @@ The system SHALL check applicable CLI versions, skill/tool availability,
 authentication, repository features, identities, model access, and Fabric
 capabilities. Results SHALL distinguish ready, missing, incompatible,
 unauthorized, unknown, and not applicable. Unknown MUST NOT mean permitted.
+Checks SHALL follow the explicitly selected profile. GitHub-native v1 SHALL
+verify native agent/model/credit availability, applicable licensing and actual
+protection/secret/ref boundaries without requiring a Foundry host, endpoint or
+quota. Fabric workload identities and connectivity SHALL still be checked where
+required. Optional-profile checks SHALL NOT become unrelated release blockers.
 
 #### Scenario: A policy cannot be inspected
 - **WHEN** the caller lacks access to a required policy
 - **THEN** preflight reports the uncertainty and blocks dependent operations
 - **AND** it does not infer permission from a successful login
+
+#### Scenario: An installation uses the GitHub-native profile only
+- **WHEN** no Foundry resource or separate Azure model host is configured
+- **THEN** those optional checks report not applicable
+- **AND** required native credit/protection and Fabric access checks still block if missing or unknown
 
 ### Requirement: Offline input checks never assert live authorization
 The bounded offline operator SHALL validate strict local frozen manifest input,
@@ -82,12 +92,12 @@ broaden grants or perform a human approval to complete setup.
 - **THEN** it distinguishes that ID from the App ID and excludes credential URLs, OAuth callbacks and query parameters
 - **AND** a human report or ordinary CLI repository access is not substituted for authenticated installation and effective-scope evidence
 
-#### Scenario: An explicit owner-local flow verifies native installation scope
-- **WHEN** an adopter confirms a reviewed source/private-registry-bound native verification plan outside the agent
+#### Scenario: The optional Azure/public-control profile verifies installation scope
+- **WHEN** an adopter selects that profile and confirms its reviewed source/private-registry-bound native verification plan outside the agent
 - **THEN** a supported helper authenticates the App/owner/installation and exact selected-only permissions, uses at most one temporary metadata-read-only token per role to enumerate the full existing selected repository scope without repository narrowing, and confirms revocation before a safe receipt
 - **AND** unknown token issuance or cleanup never triggers retry or success, real keys/tokens remain outside agent context, and this separate metadata operation neither repeats Azure credential enrollment nor proves a live broker/runtime
 
-#### Scenario: An owner-local verification checkpoint completes
+#### Scenario: An Azure/public-control verification checkpoint completes
 - **WHEN** both protected safe receipts bind the reviewed source/plan, exact private role/installation/repository scope and confirmed token revocation
 - **THEN** onboarding records completion without repeating the consumed attempt, preserves original plan/registry inputs and records a separate private as-of snapshot
 - **AND** that snapshot does not confer continuous scope, credential enablement/retrieval, live broker authority or native stage approval
@@ -135,8 +145,9 @@ official documentation before installation.
 - **THEN** absent Rayfin tooling is marked not applicable rather than blocking the task
 
 ### Requirement: Provisioning and rights require an approved bootstrap plan
-The system SHALL propose creation or reuse of GitHub, Azure, Foundry, and Fabric
-identities and exact least-privilege grants. A human-authorized bootstrap
+The system SHALL propose creation or reuse of only the GitHub, Fabric and
+selected-profile Azure/Foundry resources or identities actually required, with
+exact least-privilege grants. A human-authorized bootstrap
 identity SHALL perform approved setup. Agents MUST NOT increase their own
 rights, register alternate credentials, or reuse interactive human sessions.
 
@@ -165,12 +176,30 @@ NOT silently choose another capacity or assume a trial.
 - **THEN** the installation can retain that mapping without demanding three capacities
 
 ### Requirement: Approval capability is verified before activation
-Onboarding SHALL verify the actual target control repository's visibility,
-reviewer support, role restrictions, trusted execution context, and Azure
-federation. Account membership, repository admin access, and an empty
-environment list MUST NOT be considered proof that a protected job can run.
+Onboarding SHALL verify the actual chosen governance topology's repository
+visibility, plan support, applicable reviewer policy, role restrictions,
+secret/ref boundaries, trusted execution context and workload authentication.
+Azure federation SHALL be checked when that identity route is selected, not
+required for unrelated native model work. Public-control protection SHALL NOT
+be inferred in a private caller. Account membership, repository admin access,
+API configuration success and an empty environment list MUST NOT be considered
+proof that a protected job can run.
 
 #### Scenario: GitHub rejects the reviewer rule
 - **WHEN** the API refuses a required protection for licensing or policy reasons
 - **THEN** the installation stays inactive and reports the exact blocker
 - **AND** it does not create an unprotected substitute
+
+### Requirement: A clean independent installation proves reproducibility
+Onboarding SHALL document supported platforms, pinned framework/template
+versions, private installation parameters, owner/admin actions and observable
+pause/resumption checks. Release acceptance SHALL include another clean project
+using independent configuration and identities without core code edits or the
+original installation's credentials, fixed paths or private kit. Proposed
+scripts and manual process documentation SHALL NOT be described as a shipped
+installer or actual second-adopter proof.
+
+#### Scenario: A second project uses a different owner and workspace mapping
+- **WHEN** it follows the documented selected-profile onboarding
+- **THEN** those values are supplied through private installation configuration
+- **AND** any unimplemented automation/manual step remains visible rather than being replaced by undocumented author intervention

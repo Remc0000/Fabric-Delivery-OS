@@ -1,6 +1,32 @@
 schema: spec-driven
 context: |
   Product: Fabric-Delivery-OS, a reusable Microsoft Fabric engineering framework.
+  Active delivery baseline (2026-11-30): GitHub-native v1 uses configured
+  GitHub Copilot Automations for bounded model work, Actions for controlled
+  orchestration/tests and separately approved fixed deployment, and Fabric
+  for data workloads. Foundry/private Azure model hosting is an optional profile,
+  never a native prerequisite or silent provider fallback. Existing optional
+  SDK/store contracts and historical proofs remain unchanged.
+  An authenticated authorized-human issue under installed policy starts bounded
+  analysis/draft specs automatically. One human acceptance of the exact current
+  specification also authorizes its corresponding bounded build without a
+  second build click. Preserve immutable bindings, technical admission, limits,
+  replay protection, human PR review/merge and separate deployment decisions.
+  Agent/App-created proposals retain explicit initial human-scope approval.
+  Distribution targets pinned reusable public framework assets plus a private
+  solution. Public control is conditional on actual effective plan/protection
+  requirements; public reusable workflows do not transfer their protections
+  into a private caller. Unsupported required protections block activation.
+  Deliver the selected reference outcome and prove clean independent
+  installation before proposing resource/repository retirement. Preserve
+  existing assets/data/evidence meanwhile; later cleanup requires an exact
+  separately human-approved dependency/retention/recovery/cost plan. Existing
+  budget, shutdown, approved pause and security policies still apply.
+  Product/adopter documentation may describe intended working behavior, but
+  scripts/packaged bootstrap come later. Never claim a shipped installer,
+  second-adopter proof or live end-to-end success from these documents.
+  See docs/github-native-v1.md and rebaseline-github-native-v1 for active scope.
+  Remaining dated entries below preserve their historical software boundaries.
   Status: broader proposals plus one bounded Python core/evidence/spend package
   and a credential-free offline operator; not an installed delivery runtime.
   Explicit human authorization on 2026-11-17 permits the immutable-request and
@@ -34,11 +60,12 @@ context: |
   no later-stage artifacts or promotion support. Private source-catalog discovery
   and pilot planning confer no sensitive-column, identity, deployment or load
   approval; no live worker or new environment is activated.
-  Selected architecture: GitHub Free, a public framework repository, a separate
-  public control repository per installation, and private solution repositories.
+  Retained public-control/Azure profile: GitHub Free, a public framework
+  repository, a separate public control repository, and private solutions.
   Native human approval jobs run in the public control repository itself.
   Private workflows cannot borrow public repository billing or approval features.
-  Agent workers run in the adopter's Azure environment and use Foundry models.
+  In that optional profile agent workers use adopter Azure compute/Foundry;
+  this is not the selected GitHub-native model runtime.
   The separately selected 2026-11-29 private-host software continuation implements
   an analysis-only one-shot worker over existing authoritative ready private
   registry/grant/spend/outbox records and the fixed direct-model SDK adapter.

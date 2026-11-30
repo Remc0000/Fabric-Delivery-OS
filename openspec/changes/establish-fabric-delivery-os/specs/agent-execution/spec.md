@@ -1,18 +1,22 @@
 ## Purpose
 
-Run bounded agent tasks on adopter-owned Azure compute while keeping model
-reasoning, authorization, and deterministic deployment separate.
+Run bounded tasks in the explicitly selected profile while keeping model
+reasoning, authorization, and deterministic deployment separate. GitHub-native
+is the v1 default; private Azure/Foundry hosting is optional.
 
 ## ADDED Requirements
 
 ### Requirement: Agent roles use explicit execution profiles
 The system SHALL provide bounded discovery/specification, building, and review
 profiles with explicit models, skills, tools, inputs, and output contracts.
-Model access SHALL use configured Foundry deployments rather than assume that
-GitHub AI credits pay for direct model calls.
+The default GitHub-native profile SHALL use configured native model access and
+credit controls. An explicitly selected Azure/Foundry profile SHALL use its
+approved deployments and separate billing; GitHub credits MUST NOT be assumed
+to fund direct Foundry calls. Missing Foundry SHALL NOT block a native-only
+profile. Neither profile SHALL silently fall back to another provider.
 
 #### Scenario: A role has no usable model deployment
-- **WHEN** its configured deployment is inaccessible or unsupported
+- **WHEN** its selected native model or explicit Foundry deployment is inaccessible or unsupported
 - **THEN** the task is blocked without silently changing provider or deployment
 
 ### Requirement: Agent personas are descriptive aliases, not authority

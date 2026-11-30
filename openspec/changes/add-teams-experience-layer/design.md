@@ -24,9 +24,9 @@ flowchart TD
     U["Human in Teams: report a Fabric problem"]
     I["Intake: approved user-supplied context and confirmed repository"]
     G["Private GitHub issue: work-contract anchor"]
-    Q["Human: authorize exact initial discovery scope/revision"]
+    Q["Trusted intake: bounded human-issue policy or explicit agent-proposal scope approval"]
     A["Delivery OS: bounded analysis and OpenSpec proposal"]
-    S["Human: review specification and explicitly authorize build"]
+    S["Human: accept exact current specification and its bounded build"]
     B["Delivery OS: isolated implementation, tests and linked PR"]
     R["Human: implementation review and merge"]
     D["Separate human Dev, Test, acceptance and production checkpoints"]
@@ -60,18 +60,24 @@ surface is incompatible and stays disabled; use an approved private/manual
 route, not a more permissive channel.
 
 Current GitHub documentation also describes Copilot cloud-agent sessions in the
-GitHub Teams app. That is a separate execution path, not the chosen private
-Azure/Microsoft Agent Framework/Foundry delivery runtime. Its existence must not
-silently turn intake into investigation or implementation. If it cannot be kept
-outside the pilot path, block that route until a separately reviewed design.
+GitHub Teams app. That is not automatically the trusted
+[GitHub-native v1 integration](../../../docs/github-native-v1.md), even though
+native model work is now the selected runtime direction. Teams must still route
+through the admitted issue/spec/build flow, not bypass it with a separate agent
+session. The optional Azure/Foundry profile is no longer a v1 prerequisite.
+Block any route that cannot preserve those boundaries pending a reviewed design.
 
 ### 3. Intake is not discovery authorization
 
 The intake layer may clarify the user's already supplied intent (for example,
 which pipeline the user means) under approved input policy. It cannot inspect
 Fabric, query source records, read additional channel history, retrieve logs, or
-start substantive analysis merely because an issue was created. Such work awaits
-the exact applicable human scope approval and independent data-access policy.
+start substantive analysis merely because an issue was created. The trusted
+GitHub adapter may admit an authenticated authorized-human issue under the
+installed bounded initial analysis/specification policy without another click.
+An App/agent-created issue instead requires exact human scope approval; a
+human chat initiator alone does not transform its issue-author identity.
+Independent data-access policy applies to both routes.
 
 All inbound text, links and attachments are untrusted. Source links are private
 provenance only, not permission to read the conversation or expose its contents.
