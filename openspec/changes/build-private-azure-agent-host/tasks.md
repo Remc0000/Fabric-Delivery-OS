@@ -67,8 +67,26 @@
 - [x] 3.12 Verify fresh kit-only ordinary installation and exact prior-tested
   44-file/eight-package/49-RECORD bytes plus distribution versions; not a second
   adopter, release or another 567-case test run.
+- [x] 3.13 Preserve the old kit and stage a distinct private candidate for exact
+  tested `d31adcb`: only framework wheel changed, same 42 inventory files and
+  38 unmodified vendor wheels/runtime/scripts. Actual fourth new kit-only
+  INSTALL and 48-Python/ten-package/53-RECORD/version/path proof passed; prior
+  587-case/41-module suite is not rerun or counted again. Human/live gates remain.
+- [x] 3.14 Retain a third immutable private kit for exact `e68a537`, including
+  input-object and signed-scope/storage packages; only framework wheel changed
+  among 42 inventory files. Actual fifth new kit-only ordinary INSTALL and
+  52-Python/12-package/57-RECORD/version/path match to the separately tested
+  612-case/43-module environment passed. Preserve both earlier kits and all
+  vendor/runtime/script bytes; no rerun/adopter/release/host/live claim.
 
 ## 4. External prerequisites and separate live gates pending
+
+Documentation/portability acceptance: the human reviewed and merged
+[PR #37](https://github.com/Remc0000/Fabric-Delivery-OS/pull/37) and
+[#40](https://github.com/Remc0000/Fabric-Delivery-OS/pull/40) into predecessor
+branches on 2026-11-30. Their `main` integration is pending in the successor
+integration PR. Actual kit proof is unchanged and clears none of these live
+host, identity, cost or execution requirements.
 
 - [ ] 4.1 Trusted broker/native-human review, immutable scope and genuine READY
   ledger preparation authenticated externally; no grant conversion in installer.

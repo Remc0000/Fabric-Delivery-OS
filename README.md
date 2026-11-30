@@ -13,19 +13,20 @@ repository does not start agents, configure approvals, or provision resources.
 
 ### Reviewed software versus integration
 
-On 2026-11-30 the human reviewed and merged PR #29 through #36 into their
-predecessor branches. Their bounded software is accepted, but those merges
-did not put it in `main`. This integration branch preserves the exact approved
-PR #36 source, dependencies, tests and scripts; only acceptance documentation
-is updated. Its aggregate code remains byte-matched to the retained 587-case
-installed CP314 proof. This is not a new test run or live acceptance.
+On 2026-11-30 the human reviewed and merged PR #29 through #40 into their
+predecessor branches. Human merge of [PR #41](https://github.com/Remc0000/Fabric-Delivery-OS/pull/41)
+integrated #29 through #36 into `main`. This successor integration adds the
+already accepted #37 through #40 changes while preserving that acceptance
+documentation. Its source/dependencies/tests/scripts remain byte-matched to
+the retained 612-case installed CP314 proof. The current kit retains its
+separate actual installation proof; neither is another suite run or live
+acceptance.
 
-Review and merge the integration PR targeting `main` before continuing the
-remaining PR #37 through #40 chain. Do not merge a successor into an obsolete
-predecessor branch and assume it reached `main`. Reconcile its ancestry and
-check its actual `main` diff before the next human merge. Historical "in review"
-labels and pending-human statements below describe the earlier evidence
-snapshots; the current bounded acceptance is recorded in the
+Review and merge this successor integration PR targeting `main` to complete
+the software integration. Do not merge into an obsolete predecessor branch
+and assume the change reached `main`. Check the actual base and diff before
+each human merge. Historical "in review" labels and pending-human statements
+below describe earlier evidence snapshots; current bounded acceptance is in the
 [OpenSpec checklist](openspec/changes/establish-fabric-delivery-os/tasks.md).
 
 The [OpenSpec task checklist](openspec/changes/establish-fabric-delivery-os/tasks.md)
@@ -64,9 +65,11 @@ by recording permission.
 | Coherent local ceremony state in review | A [separate schema-2 store](docs/coherent-ceremony-state.md) persists fresh enrollment/scope nonces and actual candidate signatures, consumes full run-linked scope under its locked pre-count, and requires that exact spent predecessor for consent using one counter. Thirty focused synthetic state/legacy/import/real-transport cases passed. Root custody, authenticated ingress, issuer/importer, human review and live acceptance remain separate. |
 | Delegated operator-token primitive in review | A [separate read-only Entra v2 verifier](docs/operator-access-verification.md) checks actual pinned RSA signatures, exact custom-API/tenant/browser/immutable subject and purpose-specific delegated scopes under conservative current limits. Eight focused synthetic cases passed. No live pins/app registration, browser session, GitHub mapping, service, grant conversion or human acceptance is supplied. |
 | Entra public key acquisition in review | A [separate fixed commercial-tenant v2 metadata/key observer](docs/fixed-entra-signing-keys.md) supplies public RSA pins for the unchanged delegated verifier. Ten new and eight unchanged focused cases, clean static review and exact `d31adcb` full 587-case installed CP314 proof passed. Exact URLs/no ambient auth/redirect/retry and Date/Age expiry apply. No live key fetch, accepted policy, operator admission or grant is claimed. |
+| Immutable private input objects in review | A [separate guarded input-only store](docs/private-input-objects.md) freezes bounded exact UTF-8 BLOBs/references using reviewed local state machinery, permanent request uniqueness and exact retained store/file/successful-snapshot pins. Fifteen focused cases, initial/narrow static reviews and exact `65c1570` full 602-case installed CP314 proof passed. It authenticates no upload/scope and signs no seal. Readable bytes do not reconcile uncertainty; two-file guard/power-loss, private-host and genuine human/live gates remain separate. |
+| Signed scope/storage join in review | A [separate read-only stored-scope reader](docs/stored-scope-input.md) reuses existing historical verification and binds the exact verified seal storage UUID/request/digest/size/window to the actual private object, with post-verification re-read and conservative clock/snapshot checks. Ten focused real synthetic signature cases, clean static review and exact `e68a537` full 612-case installed CP314 proof passed. It returns private bytes plus inert evidence, not fresh consumption, an issuer, grant or worker activation. |
 | Combined offline verification | Exact unaccepted code commit `7b8b720` passed [548 installed cases across all 37 test modules](docs/combined-offline-verification.md), with runtime and authority dependencies present and zero failures/errors/skips. All 42 packaged Python files matched; source-boundary children and checkout script/Node assets remain distinct. This is not live deployment, released installation or full OS acceptance. |
 | Reusable offline verification in review | A [repository-owned verification runner](docs/offline-release-runner.md) requires exact frozen/installed/wheel inputs and real fixtures, refuses hash/RECORD/path/evidence drift, and retains complete offline logs. Its exact frozen `93cfe9a` run passed all 553 cases across 38 modules with zero failures/errors/skips; actual evidence-adoption refusal preserved prior bytes/times. It downloads/installs nothing itself, activates no service and is not a release or isolation decision. |
-| Patched ordinary installation proof in review | [Actual PSF standard CPython 3.14.10/ordinary venv INSTALL](docs/ordinary-runtime-installation-proof.md), separate from embeddable staging, passed the exact `0e04dd3` full 567-case suite. Default START exited 3/live-blocked with unchanged empty synthetic stores. A [private offline kit](docs/offline-patched-host-kit.md) then passed a fresh kit-only byte/metadata installation check. No Azure host, native authority, public release or live acceptance is inferred. |
+| Patched ordinary installation proof in review | [Actual PSF standard CPython 3.14.10/ordinary venv INSTALL](docs/ordinary-runtime-installation-proof.md), separate from embeddable staging, passed the exact `0e04dd3` full 567-case suite. Default START exited 3/live-blocked with unchanged empty synthetic stores. [Preserved private offline kits](docs/offline-patched-host-kit.md), now including the current `e68a537` candidate, passed distinct fresh kit-only byte/metadata installations; the latest matches 52 Python files/12 packages/57 RECORD entries and the separately tested 612-case environment. No additional suite run, Azure host, native authority, public release or live acceptance is inferred. |
 | Bounded Dev Silver continuation | [Offline Bronze-to-Silver compiler and fixed workers](docs/bounded-bronze-silver.md), accepted through [PR #24](https://github.com/Remc0000/Fabric-Delivery-OS/pull/24). Preserves all supplied columns and supplies frozen bootstrap/validation artifacts. Live Silver discovery, schema creation, deployment and execution still require separate authorization and proof. |
 | Manual Dev baseline | One separately permitted read-only notebook completed and its exact job-bound exit value was independently checked. All ten declared pinned Bronze table checks passed; Silver remained absent. This is point-in-time declared-baseline evidence, not original SQL fidelity, Silver delivery or native agent execution. |
 | First Fabric module | [SQL-to-Bronze compiler](docs/sql-bronze-module.md): three frozen stages (version 1) or a Dev-only release (version 2), with a fixed bounded create-only Spark worker. The [manual Dev pilot](docs/manual-owner-local-dev-pilot.md) completed load and target-only validation in supplied verified evidence; hosted governance, Test/Prod and independent source-count fidelity remain unproven. |

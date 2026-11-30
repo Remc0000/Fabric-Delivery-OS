@@ -2,15 +2,16 @@
 
 ## Human-reviewed stack integration (2026-11-30)
 
-The human merged PR #28 into `main`, then reviewed and merged PR #29 through
-#36 into their predecessor branches. This accepts those bounded software
-slices, not live execution or integration into `main`. The separate
-`feat/integrate-approved-pr29-36` branch reconciles the equivalent PR #28
-squash ancestry while preserving the exact approved PR #36 source, tests,
-dependencies and scripts. Its additional changes record genuine software
-acceptance in the checklists; its PR still requires human review and merge.
-PR #37 through #40 remain separate, unaccepted successors. Preserve all
-authenticator, context, host, issuer, deployment, risk and budget gates.
+The human reviewed PR #28 through #40. PR #29 through #40 were merged into
+predecessor branches, not `main`. Human merge of integration PR #41 at
+`2a0d774207ea8fe5711f9cdf6ce10d227c560043` put PR #29 through #36 in `main`.
+The separate `feat/integrate-approved-pr37-40` successor integration preserves
+that genuine acceptance documentation and adds only the already accepted
+later software/kit changes. Its source/tests/dependencies/scripts remain
+byte-matched to the exact 612-case tested snapshot; additional changes record
+current acceptance only. Its PR still requires human review and merge.
+Software review does not authenticate enrollment, context, host, issuer,
+deployment, risk or budget headroom; preserve every live gate.
 
 ## Latest operational authorization (2026-11-29)
 
@@ -216,6 +217,64 @@ rows, mappings and raw logs. Actual fresh kit-only installation matches all
 Do not count that byte/metadata proof as another 567-case suite run or a second
 adopter/live release. Preserve private provenance, fixed hashes and every
 installation/security/authority/cost gate; no upload/service/source/model effect.
+
+A distinct newer private kit for exact `d31adcb` changes only the framework
+wheel among the 42 inventory files; all 38 cached vendor wheels, standard
+runtime and INSTALL/START bytes match the preserved old kit. Actual fourth new
+kit-only INSTALL and all 48 Python files/ten packages/53 RECORD entries plus
+distribution versions/paths matched the prior 587-case tested installation.
+Do not count another suite run, adopt the old kit or clear any human/live/
+host-ready flag. Keep all artifacts/configuration/proof private on D:.
+
+The separate private input-object continuation uses an input-only composition
+of reviewed state transactions with distinct schema/application/guard IDs.
+Preserve exact fixed-D paths, independently retained store/file identities,
+last-successful metadata/time snapshot pins,
+UTF-8/BOM/65536-byte/SHA/UUID4/time bounds, permanent request uniqueness,
+bounded reads and strict reference revalidation. It authenticates no input or
+human, signs no seal and exposes no authority operations. Existing dirty-guard/
+in-memory quarantine is not an atomic database/guard power-loss transaction:
+final guard-clear uncertainty can look healthy on disk, but original retained
+snapshot pins must deny adopting unknown committed rows. External successful
+outcome receipts/operator reconciliation remain required, with no automatic
+adoption/reset/recovery. Keep bytes/configuration/receipts private, caller APIs
+outside models/CLI, and genuine scope/seal/host/live acceptance separate.
+Fifteen focused synthetic cases passed with zero guarded parent socket/grant/
+freeze/enqueue/model calls; initial independent static review and a narrow
+snapshot-pin follow-up found no vulnerabilities. Input-store writes are
+intentional, not zero persistence or authenticated uploads.
+Exact `65c1570` subsequently passed 602 installed ordinary CP314 cases/
+42 test modules, all 50 Python files/11 packages/55 RECORD entries matching
+and unchanged. Separate installed lazy import loaded no HTTP/crypto/model SDKs
+and opened no sockets. Preserve full-suite loopback/source-child/synthetic API
+distinctions and whole-wheel optional-package binding; no live gate is cleared.
+
+The separate stored-scope input reader composes the unchanged historical
+scope verifier with actual protected input objects; do not duplicate or relax
+existing crypto/counter logic. Require original raw signed chain/current
+context, exact original reference and store/file/successful-snapshot pins,
+verified seal object/request/digest/size/freeze/window binding, actual entry
+clock and bounded post-verification re-read/time/snapshot checks. Clone
+declarations before callbacks; this authenticates neither their loader nor
+clock/pins/ingress. JSON contains no input bytes and stays execution-disabled.
+Ten real synthetic signature/storage cases do not create fresh scope/counter
+consumption, authenticated uploads, issuer/grants, ledger writes, model/CLI or
+live authority. Keep original re-verification/consumption and genuine human/
+host/native/receipt gates separate.
+Independent static review found no vulnerabilities in the reviewed reader.
+Exact `e68a537` separately passed 612 installed ordinary CP314 cases/
+43 test modules; all 52 Python files/12 packages/57 RECORD entries matched
+unchanged. Separate installed lazy import opened zero sockets and loaded
+no HTTP/crypto/model SDKs. Preserve parent loopback/source-child/synthetic API
+distinctions, full-wheel optional-package binding and every genuine live gate.
+
+A third distinct private kit binds exact `e68a537` and changes only the
+framework wheel among the 42 inventory files. Preserve both earlier kits and
+all 38 vendor wheels/runtime/INSTALL/START bytes. Actual fifth new kit-only
+ordinary INSTALL and 52-Python/12-package/57-RECORD/version/path match to the
+prior 612-case proof are portability evidence, not another suite run, second
+adopter, released installer or live authority. No configuration/credentials/
+ledgers/source rows/logs are included; all human/host/snapshot/live gates remain.
 
 The human's delivery target is the full OS by 2026-11-30 17:00; Teams is optional
 and must not delay the critical path. A separately approved activation assessment
