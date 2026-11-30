@@ -19,6 +19,8 @@ or counter operations.
 schema-1 SQL and `FDOINPUT1:` guard never open/migrate another state schema.
 Retain the returned `store_id`, both `file_identities` and `snapshot_digest`
 independently in private installation configuration. Reopen with all four:
+When loading JSON configuration, normalize the two nested file-identity pairs
+back to tuples; the API intentionally accepts exact tuples, not arbitrary lists.
 
 ```python
 from fabric_delivery_input_objects import PrivateInputObjectStore
@@ -88,7 +90,8 @@ or recreate/adopt a store to make a failed attempt succeed.
 an error while clearing the guard may leave a healthy-looking guard on disk
 while the original instance is halted. The separately retained last-successful
 snapshot denies adopting newly committed unknown rows in that case; missing
-or derived replacement pins must never be treated as success. File identities, modes, SQLite durability
+or derived replacement pins must never be treated as success. File identities,
+modes, SQLite durability
 and an inert inspection are not proof of original receipt delivery, reliable
 storage, private ACLs or safe recovery. Preserve external outcome receipts;
 after any uncertainty or interruption, park the affected store and require
@@ -106,12 +109,33 @@ clear them or activate a worker.
 Fifteen focused synthetic source cases passed with zero failures/errors/skips
 and all five parent socket/grant/freeze/enqueue/model guards at zero.
 Independent static review and a narrow snapshot-pin follow-up found no
-vulnerabilities. Source
-hashes, harness/log and receipts are retained privately on D:. They exercise
+vulnerabilities. Source hashes, harness/log and receipts are retained privately
+on D:. They exercise
 disposable synthetic byte/state writes only. The first combined source harness
 incorrectly re-executed under Windows spawn; its failed receipts were preserved,
-not counted as an unchanged-authority-state proof. Exact full installed proof
-is a separate required verification.
+not counted as an unchanged-authority-state proof.
 Parent network/grant/freeze/enqueue/model guards are separate from intentional
 input-store persistence and from full-suite synthetic authority/runtime APIs.
 No actual source input, live seal, cloud change or model dispatch is proved.
+
+Exact frozen code `65c1570bb27dba77d11d9ee7d03c582de2b93104` was built as
+whole-wheel SHA-256
+`ba64e8463a9a1ed25a22d31cc91b220398acc281e6a34f950dac096e6bfe4a2d`.
+A distinct fresh ordinary CPython 3.14.10 installation reused all 38 verified
+compatible cached vendor wheels, with no new package acquisition. The frozen
+public verification runner passed **602 cases across 42 test modules**, zero
+failures/errors/skips; all **50 Python files/11 packages/55 RECORD entries**
+matched and stayed unchanged with matching installed paths. The additional
+hashed synthetic worker fixture is not a test module.
+
+The full report SHA-256 is
+`b2d5c66295baac549847719ba2d170c6aa94d2dce401c060eca00960df872df9`.
+Its parent guard observed nine permitted loopback connects, zero DNS/outbound;
+full-suite synthetic grant/model APIs and frozen source/script/Node children
+were intentionally exercised, not an aggregate zero-call sandbox.
+A separate actual installed isolated import observed zero sockets and loaded
+no HTTP, crypto or model SDK packages. Core-only snapshot digests still omit
+optional packages; the entire wheel/all-package map binds this new package.
+Documentation changes after the code freeze do not replace that tested source.
+Human implementation acceptance, protected snapshot receipt handling and every
+authentic host/scope/seal/live gate remain pending.

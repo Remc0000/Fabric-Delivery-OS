@@ -230,6 +230,11 @@ Fifteen focused synthetic cases passed with zero guarded parent socket/grant/
 freeze/enqueue/model calls; initial independent static review and a narrow
 snapshot-pin follow-up found no vulnerabilities. Input-store writes are
 intentional, not zero persistence or authenticated uploads.
+Exact `65c1570` subsequently passed 602 installed ordinary CP314 cases/
+42 test modules, all 50 Python files/11 packages/55 RECORD entries matching
+and unchanged. Separate installed lazy import loaded no HTTP/crypto/model SDKs
+and opened no sockets. Preserve full-suite loopback/source-child/synthetic API
+distinctions and whole-wheel optional-package binding; no live gate is cleared.
 
 The human's delivery target is the full OS by 2026-11-30 17:00; Teams is optional
 and must not delay the critical path. A separately approved activation assessment
