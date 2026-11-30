@@ -1,5 +1,11 @@
 # Bounded direct-model runtime
 
+> **Optional Azure/Foundry profile.** This guide preserves the direct-model SDK
+> implementation and its original scoped proof. It is not a prerequisite or
+> fallback for [GitHub-native v1](github-native-v1.md). Existing source/API
+> contracts remain unchanged; selecting native model work does not prove this
+> separate host deployed, permit its retirement or authorize a paid call.
+
 ## Authorization and current evidence
 
 On **2026-11-29**, the human explicitly authorized code, specifications and local

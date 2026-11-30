@@ -94,8 +94,13 @@ definitions. Drafting a specification MUST NOT start implementation.
 The system SHALL track the initial human-issue/policy admission or explicit
 agent-proposal scope decision, specification review, authorized building, implementation
 review, separately authorized deployments, functional acceptance, and delivery.
-Human approval of a specification SHALL explicitly identify whether it also
-authorizes the corresponding build request. It MUST NOT authorize deployment.
+For the selected GitHub-native v1 policy, acceptance of the exact current
+specification SHALL also authorize its corresponding immutable bounded build,
+without another human build click. Technical admission SHALL still bind scope,
+revision, permitted effects, identity, runtime/policy, finite limits, freshness
+and one-attempt state. A generic approval of a document without those bindings
+SHALL NOT authorize execution. Specification/build acceptance MUST NOT authorize
+merge or deployment.
 Initial proposal approval SHALL NOT waive the later specification, build,
 implementation-review or independent stage-deployment decisions.
 For eligible human-filed issues, the initial scope decision is authenticated
@@ -106,9 +111,15 @@ issue creation under the installed bounded policy, not another approval dialog.
 - **THEN** only that investigation and its enumerated effects may execute under applicable access policy
 - **AND** implementation and deployment remain blocked pending their separate applicable approvals
 
-#### Scenario: Specifications are approved without a build grant
-- **WHEN** the current specifications are accepted but no build request is authorized
-- **THEN** implementation remains blocked and GitHub shows the missing authorization
+#### Scenario: The current specification and its bounded build are accepted
+- **WHEN** the configured human accepts the exact current specification under the installed v1 policy and technical admission verifies its corresponding bounded request
+- **THEN** that build may start without a separate human build command
+- **AND** implementation review/merge and each deployment still require their own decisions
+
+#### Scenario: A generic document approval lacks an executable binding
+- **WHEN** a comment or review cannot be bound to the exact current spec/build request
+- **THEN** implementation remains blocked with the missing binding reported
+- **AND** the system does not manufacture a grant from document status
 
 ### Requirement: Review and feedback remain attached to a revision
 The system SHALL link implementation pull requests to their issue and approved

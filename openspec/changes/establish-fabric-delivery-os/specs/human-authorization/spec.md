@@ -109,6 +109,13 @@ Labels, assignment, structural validation, agent reviews, mutable issue text
 or an unauthenticated author declaration alone MUST NOT authorize either route.
 Approval of bounded discovery/design MUST NOT imply build or deployment
 authority, and changed scope or revision SHALL invalidate affected prior grants.
+For the selected GitHub-native v1 policy, the configured human's acceptance of
+the exact current specification SHALL also authorize its corresponding immutable
+bounded build without another human build command. Technical admission SHALL
+enforce that combined binding, applicable limits, freshness and one-attempt
+consumption. This SHALL NOT authorize merge, deployment, broader source access
+or a changed specification. Historical document approvals SHALL NOT be replayed
+as prospective build authority.
 
 #### Scenario: Proposed issue has no human decision
 - **WHEN** an agent-created issue requests investigation or implementation without an authorized human decision
@@ -133,6 +140,11 @@ authority, and changed scope or revision SHALL invalidate affected prior grants.
 #### Scenario: Artifact content changes behind the same label
 - **WHEN** an artifact label resolves to different bytes after approval
 - **THEN** the execution is rejected as a request mismatch
+
+#### Scenario: A current specification is accepted for its bounded build
+- **WHEN** trusted GitHub evidence authenticates the configured human's acceptance of that exact spec/build request under the installed v1 policy
+- **THEN** no second human build click is required
+- **AND** changed scope invalidates affected acceptance while PR review and deployment remain separate
 
 ### Requirement: Native approval jobs execute in trusted public control
 For actions requiring a separate native approval, on GitHub Free required-reviewer

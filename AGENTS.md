@@ -1,5 +1,40 @@
 # Working agreement
 
+## Current delivery baseline: GitHub-native v1 (2026-11-30)
+
+The owner selected GitHub Copilot Automations for bounded model work, Actions
+for trusted orchestration/tests and separately approved fixed deployment, and
+Fabric as the workload target. Foundry/private Azure agent hosting is optional,
+not a prerequisite or silent fallback. Existing SDKs, stores and historical
+proofs retain their scoped contracts; do not rewrite them to impersonate the
+native integration.
+
+One acceptance of the exact current specification also authorizes its bounded
+build, without another human build click. Preserve immutable scope/revision,
+technical admission, finite limits, replay protection, independent human PR
+review/merge and separate exact-target deployment approval. Changed scope or
+feedback invalidates affected acceptance; do not replay historical approvals.
+
+The distribution target is pinned public framework assets plus an adopter-owned
+private solution. A separate public control repository remains conditional on
+the actual verified plan/protection policy. Importing a public workflow does
+not transfer its gates to a private caller. Do not remove required controls.
+
+First deliver the complete bounded reference outcome and prove clean independent
+installation. Only afterward propose retirement of unnecessary Azure resources
+or repositories, with exact dependency/retention/recovery/cost effects and a
+separate human approval. Preserve existing assets and evidence meanwhile,
+without waiving existing budget, mandatory shutdown, approved pause or security
+policies. No automatic deletion, archival or key rotation follows.
+
+Document the intended usable product and adopter process, but distinguish that
+target from implemented source and actual live proofs. Installation scripts
+and packaged bootstrap come later; do not invent commands or shipped releases.
+See `docs/github-native-v1.md` and the `rebaseline-github-native-v1` OpenSpec
+change for the active scope. Older Foundry/control/optional-authentication
+checklists below describe their profiles and historical proofs, not mandatory
+GitHub-native v1 release prerequisites.
+
 ## Current human approval choice (2026-11-30)
 
 The human explicitly withdrew the supplemental WebAuthn requirement. Accept the
@@ -30,11 +65,12 @@ Keep the existing optional WebAuthn software unchanged and off the critical path
 The human reviewed PR #28 through #40. PR #29 through #40 were merged into
 predecessor branches, not `main`. Human merge of integration PR #41 at
 `2a0d774207ea8fe5711f9cdf6ce10d227c560043` put PR #29 through #36 in `main`.
-The separate `feat/integrate-approved-pr37-40` successor integration preserves
-that genuine acceptance documentation and adds only the already accepted
-later software/kit changes. Its source/tests/dependencies/scripts remain
-byte-matched to the exact 612-case tested snapshot; additional changes record
-current acceptance only. Its PR still requires human review and merge.
+The separate `feat/integrate-approved-pr37-40` successor integration preserved
+that genuine acceptance documentation and added only the already accepted
+later software/kit changes. Its source/tests/dependencies/scripts were
+byte-matched to the exact 612-case tested snapshot; additional changes recorded
+acceptance only. Human merge of PR #42 at
+`af17e400d3b9f1afd0dd804cc1a25191aeefd024` completed that main integration.
 Software review does not authenticate enrollment, context, host, issuer,
 deployment, risk or budget headroom; preserve every live gate.
 

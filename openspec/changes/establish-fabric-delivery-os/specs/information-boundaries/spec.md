@@ -16,10 +16,11 @@ logs. They SHALL use opaque request references and allowlisted status fields.
 - **THEN** only an approved generic status is emitted and the diagnostic remains private
 
 ### Requirement: Public operational metadata is disclosed
-Onboarding SHALL explain that public control workflow definitions, run
-existence, timing, actor information exposed by GitHub, and stage labels can
-be visible. An installation whose policy forbids these disclosures MUST NOT
-activate this architecture.
+When a public control profile is selected, onboarding SHALL explain that its
+workflow definitions, run existence, timing, actor information exposed by GitHub,
+and stage labels can be visible. An installation whose policy forbids these disclosures MUST NOT
+activate that profile. A private topology SHALL require its own verified
+protection and data-handling support rather than an unprotected substitute.
 
 #### Scenario: A company requires private control metadata
 - **WHEN** its policy disallows public run timing or approval actor exposure

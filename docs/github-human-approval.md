@@ -44,8 +44,15 @@ Being logged in, an issue label or a model's recommendation is not build or
 deployment approval. The human issue authoring described above authorizes only
 the initial bounded proposal work. An authorized configured reviewer must
 explicitly approve the exact frozen scope, revision, effects and target through
-the applicable GitHub gate before building or deployment. Spec acceptance must
-state explicitly if it also authorizes building; deployment remains separate.
+the applicable GitHub gate before building or deployment. Under the selected
+[GitHub-native v1 policy](github-native-v1.md), accepting the exact current
+specification also authorizes that corresponding bounded build. There is no
+second human build click. Technical admission still verifies immutable scope,
+revision/effects, runtime/policy, freshness, limits and once-attempt state;
+generic document approval without that binding does not start implementation.
+Human PR review/merge and each exact-target deployment remain separate.
+Feedback or changed scope invalidates affected acceptance. Historical approvals
+are not replayed for newly enabled builds.
 
 The trusted integration must authenticate GitHub evidence, check immutable
 reviewer identity and the exact installation/request/run/attempt/environment
@@ -54,8 +61,9 @@ revocation and replay for that gated action. A generic login token, arbitrary
 comment or `approved=true` payload cannot stand in for that gate.
 
 Private scope, input, proposal and artifact details stay in the private solution.
-Public control receives only opaque correlation and allowlisted status; changing
-the human assurance route does not permit public issue content or model output.
+Where selected, public control receives only opaque correlation and allowlisted
+status; changing the human assurance route does not permit public issue content
+or model output.
 Agents must not receive the person's credentials, approve work, merge their own
 PRs or alter effective permissions or native protections.
 

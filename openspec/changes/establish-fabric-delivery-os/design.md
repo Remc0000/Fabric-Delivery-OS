@@ -6,15 +6,36 @@ architecture or its independent human gates. It remains specification-only and
 does not authorize integration setup, a different runtime or live execution.
 
 See `proposal.md` for scope and `specs/` for the behavior contract. The selected
-deployment model uses GitHub Free with two public repositories and private
-solutions. Native required reviewers are available on public control runs;
-this does not add native protection to private solution branches.
+[GitHub-native v1 baseline](../../../docs/github-native-v1.md) uses native model
+work and controlled Actions, targeting pinned framework assets plus a private
+solution. Public control is retained where verified plan/protection needs it;
+public workflow reuse does not transfer protections to private callers.
 
 The broader design remains proposed. Explicit human authorization on 2026-11-17
 permits the bounded core and later explicitly scoped software continuations below,
 not the complete proposed runtime.
 No executable workflow, model, identity, tenant change, or Fabric resource is
 authorized by these documents themselves.
+
+### Active profile and delivery order (2026-11-30)
+
+GitHub Copilot Automations and Actions are the native model/orchestration route;
+Fabric remains the workload target. Foundry/private Azure agent hosting is an
+optional explicitly selected profile, never a prerequisite or silent fallback.
+Required Entra/Fabric identity or private connectivity can still use Azure.
+The existing SDK, store and optional authority software retains exact behavior.
+
+One acceptance of the exact current specification also authorizes its bounded
+build without a second build click. Technical admission, immutable bindings,
+finite bounds, drift/replay refusal, human PR review/merge and separate
+exact-target deployment decisions remain. This is not a legacy observation-to-
+grant conversion or authority to replay earlier accepted specifications.
+
+Deliver the bounded reference outcome and prove a clean independent install
+before considering resource/repository reduction. A later exact dependency,
+retention, recovery and cost/risk retirement plan requires separate human
+approval. Existing spending/shutdown/pause/security policies remain in force.
+Scripts and packaged onboarding are later work, not a released installer.
 
 ### Current human approval decision (2026-11-30)
 
@@ -193,8 +214,9 @@ See [the local dispatch guide](../../../docs/durable-dispatch.md).
 
 - Put authorization outside agent control and make each meaningful grant
   traceable to immutable inputs.
-- Keep solution processing private even though the approval surface is public.
-- Use adopter-owned Azure compute for agents and Foundry for model access.
+- Keep solution content in its approved private boundary, including when a
+  selected profile uses a public approval surface.
+- Use GitHub-native model/orchestration for v1; keep Azure/Foundry hosting optional.
 - Deliver a complete but bounded batch analytics reference chain.
 - Support one human holding all permitted roles without requiring that policy
   for organizations that prohibit it.
@@ -203,7 +225,7 @@ See [the local dispatch guide](../../../docs/durable-dispatch.md).
 
 - Complete support for every Fabric workload or arbitrary external sources.
 - A centrally hosted multi-customer service.
-- GitHub Copilot as the initial agent runtime or billing source for model calls.
+- Making every optional Azure/Foundry runtime a prerequisite for native delivery.
 - Making private GitHub Free branches natively protected.
 - Automatic framework/control-plane upgrades or self-approved agent evolution.
 - A full capability encyclopedia, scenario-bundle marketplace, or metadata catalog.
@@ -212,17 +234,28 @@ See [the local dispatch guide](../../../docs/durable-dispatch.md).
 
 ### 1. Separate framework, installation control, and private solution
 
-The public framework publishes versioned reusable assets. Each adopter owns a
-separate public control repository that pins an approved framework revision.
+The public framework publishes versioned reusable assets. The native target is
+an adopter-owned private solution referencing a pinned approved release, without
+requiring a framework fork or separate public control repo in every installation.
+When the selected native reviewer policy requires public control, the adopter
+owns that separate repository and pins an approved framework revision.
 Private repositories own user issues, solution OpenSpec, implementation, and
 delivery evidence. Their runtime configuration is not copied into public files.
 
-Alternatives: a private Free control repository lacks the required native gate;
-Enterprise is not selected; a custom service deciding human approvals adds
-unnecessary responsibility. A private caller of a public reusable workflow
-still executes in the caller's context and is not the selected architecture.
+The actual plan and effective private protections must be verified. A private
+Free control repository cannot be assumed to provide required-reviewer gates;
+a private caller of a public reusable workflow still executes in the caller's
+context. Existing control repositories remain until working delivery and
+reproducibility are accepted and exact retirement is separately approved.
 
 ### 2. Use native gates plus a small private request dispatcher
+
+For native v1 the trusted adapter binds human issue/spec/build decisions to
+bounded native automation and Actions execution; it does not need the custom
+Azure dispatcher described below. That retained public-control/Azure design
+applies only when selected. The native integration must independently prove
+effective protection, issuer provenance, private inputs, once-attempt state and
+finite cost/run admission; no legacy SDK or Boolean supplies that proof.
 
 GitHub remains the human interface. A GitHub App-backed request adapter accepts
 private issues/events, validates installation membership, freezes a private
@@ -274,6 +307,11 @@ request/evidence storage, secret storage, and isolated job workers. Final SKUs,
 region, and APIs must pass onboarding. No resources are provisioned now.
 
 ### 3. Keep private work off the public Actions runner
+
+This decision's Azure placement describes the optional public-control/private-
+host profile. Native v1 may use supported private solution Actions and native
+automation contexts after data-policy/protection/identity acceptance; it must
+not send private source or credentials to a public framework/control run.
 
 The proposed public job is a minimal, clean GitHub-hosted dispatcher job. It
 does not check out solution code, invoke the model, execute generated code, or
@@ -364,7 +402,12 @@ user, not whether an AI did the work. For a solo installation that human may
 initiate and approve a run; agents still have no human credentials or reviewer
 membership. Stricter organizations enforce different-human rules.
 
-### 6. Start with a Python agent harness using Foundry models
+### 6. Retain the optional Python/Foundry harness profile
+
+The initial Python/Foundry design below is retained for that explicit optional
+profile. GitHub-native v1 instead uses configured native automation/model
+access and credits; it does not require this harness. Existing local spend
+software remains unchanged and is not automatically a native credit adapter.
 
 Python with Microsoft Agent Framework is the initial design candidate because
 it supplies model/tool primitives without making the LLM the process engine.
@@ -439,9 +482,9 @@ screenshots, and aggregates. Data checks run in the permitted data environment
 and return only approved control results. Model endpoints and telemetry follow
 the same policy.
 
-Public run timing, workflow shape, GitHub-visible approval actors, and opaque
-request IDs remain observable. This disclosure is a prerequisite accepted
-during installation, not something redaction can eliminate.
+For a selected public-control profile, run timing, workflow shape, GitHub-visible
+approval actors, and opaque request IDs remain observable. This disclosure is a
+prerequisite accepted during installation, not something redaction can eliminate.
 
 ### 9. Use module contracts, not hardcoded solution generation
 

@@ -1,5 +1,13 @@
 ## Progress interpretation
 
+The active critical path is now the
+[GitHub-native v1 release checklist](../rebaseline-github-native-v1/tasks.md):
+working bounded delivery, then clean independent installation, then only
+separately approved exact retirement if appropriate. Older Azure/Foundry,
+three-repository and optional WebAuthn tasks below retain their scoped history;
+they are not all mandatory native-v1 prerequisites. No unchecked live work is
+completed by this rebaseline. Scripts/packaged bootstrap remain future work.
+
 The separate [Teams experience checklist](../add-teams-experience-layer/tasks.md)
 tracks the specification-only 2026-11-26 extension and its unapproved future
 integration work. It does not mark any existing runtime/dispatcher milestone
@@ -18,24 +26,26 @@ task count, not platform readiness, execution authority or release acceptance.
 Open PR work is labeled explicitly. Private identifiers/configuration and
 detailed installation evidence remain in the private solution.
 
-## Human software review and pending main integration (2026-11-30)
+## Human-reviewed main integration (2026-11-30)
 
 The human merged PR #28 into `main`, then reviewed and merged PR #29 through
 #40 into predecessor branches. Human merge of integration
 [PR #41](https://github.com/Remc0000/Fabric-Delivery-OS/pull/41) at
 `2a0d774207ea8fe5711f9cdf6ce10d227c560043` put PR #29 through #36 in `main`.
-This successor integration adds only the accepted PR #37 through #40 changes
-and preserves the earlier acceptance documentation. Source/tests/dependencies/
-scripts match the exact 612-case tested snapshot; its PR still requires human
-merge. Historical pending-human and pending-main statements describe their
-original proof snapshots, not current live authority.
+The successor integration added only the accepted PR #37 through #40 changes
+and preserved the earlier acceptance documentation. Source/tests/dependencies/
+scripts matched the exact 612-case tested snapshot. Human merge of
+[PR #42](https://github.com/Remc0000/Fabric-Delivery-OS/pull/42) at
+`af17e400d3b9f1afd0dd804cc1a25191aeefd024` completed that main integration.
+Historical pending-human and pending-main statements describe their original
+proof snapshots, not current live authority.
 
 - [x] I.1 Record human software acceptance of [PR #29](https://github.com/Remc0000/Fabric-Delivery-OS/pull/29), [#30](https://github.com/Remc0000/Fabric-Delivery-OS/pull/30) and [#31](https://github.com/Remc0000/Fabric-Delivery-OS/pull/31): scope/enrollment/browser, ceremony state and delegated operator verification.
 - [x] I.2 Record human software acceptance of [PR #32](https://github.com/Remc0000/Fabric-Delivery-OS/pull/32) and [#33](https://github.com/Remc0000/Fabric-Delivery-OS/pull/33): reusable offline verification and bounded issue observation.
 - [x] I.3 Record human acceptance of [PR #34](https://github.com/Remc0000/Fabric-Delivery-OS/pull/34) installation documentation and [#35](https://github.com/Remc0000/Fabric-Delivery-OS/pull/35)/[#36](https://github.com/Remc0000/Fabric-Delivery-OS/pull/36) fixed HTTP/key-observer software.
 - [x] I.4 Human review and merge the exact-approved-snapshot integration PR #41 into `main` at `2a0d774207ea8fe5711f9cdf6ce10d227c560043`; PR #29 through #36 are now integrated.
 - [x] I.5 Record genuine human review/merge of PR #37 through #40 into predecessor branches on 2026-11-30; their main integration remains separate.
-- [ ] I.6 Human review and merge this successor integration PR into `main`; no self-merge or live activation.
+- [x] I.6 Human review and merge successor integration PR #42 into `main` at `af17e400d3b9f1afd0dd804cc1a25191aeefd024`; no self-merge or live activation.
 
 ## Delivery priority requested for 2026-11-30 17:00
 
