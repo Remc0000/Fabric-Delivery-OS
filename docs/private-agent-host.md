@@ -33,6 +33,50 @@ This does not prove INSTALL with an ordinary 3.14 venv, live authentication or a
 deployed host. The embeddable test stage is not a supported substitute for the
 ordinary Python/venv installation required below.
 
+### Accepted aggregate package evidence
+
+The human-accepted PR #27 revision
+`f8ed086c6b9a9ffd60bbdb5c0d0be538ad6d2c4c` was separately built with standard
+setuptools into a new framework wheel. All 27 packaged Python files matched its
+frozen checkout, including the nine declared-role exports and both console
+entrypoints. A fresh offline CPython 3.13 installation passed seven role-contract
+and five broker-isolation cases outside checkout, with installed module paths
+asserted. The installer and 33 approved CP313 dependency wheels were unchanged.
+All new installation/cache/test files stayed on D:; the existing venv launcher
+used its already installed base interpreter on C:.
+
+The private artifact is not a published release or a complete installer.
+Adopters supply their own reviewed wheel/hash and ABI-compatible approved
+dependencies. This proof does not establish a patched live interpreter,
+CP314 venv installation, authentication, hosting or native execution authority.
+
+### Pending-review optional package evidence
+
+A separate wheel from unaccepted commit
+`26acddcf4ad9a96b3120aacbc1bbfc0d3911a5a9` contains all 33 Python files across
+core, external approval verification and control run linkage. Its SHA-256 is
+`b93ffaf71ffbda1513a06b1aab02d7a8132c2af78349ca2b8c9a9699e55b2294`.
+All 38 RECORD entries and frozen/installed file hashes were checked. Eight
+focused installed cryptographic, isolation and run-link cases passed without
+skips in a retained parent harness, separately from the original agent's
+conversation-only 37-case report. Local dependency-import loopback probing is
+not an external connection or security-sandbox proof.
+
+The existing framework-digest helper covers only core files; the wheel hash
+and separate all-package file map bind the optional packages. This private
+CP313 artifact preserves the accepted PR #27 package rather than replacing it.
+It is not human acceptance, an ordinary patched host installation, an issuer
+or a live deployment.
+
+The separately frozen consent-state revision
+`79636de9e572e6bbe37697387c6b2e4ba16f8ecd` was also packaged without replacing
+earlier artifacts. All 35 Python files across four packages and 40 RECORD
+entries matched, and 17 focused installed cases passed with zero skips in a
+retained harness. Wheel SHA-256:
+`4010588a263c303a61a2b4ce5cbe5ebd69ebe68dfc1bc60676f55b5a9fc12b87`.
+This remains offline CP313 evidence; consent state neither authenticates
+ingress nor supplies fresh scope consumption, an issuer or live authority.
+
 ## What is reusable
 
 - [INSTALL](../scripts/install-private-agent-host.ps1): new isolated venv from

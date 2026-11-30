@@ -24,6 +24,18 @@ runtime = [
     "openai==3.57.0",
     "httpx2==2.16.2",
 ]
+authority = [
+    "webauthn==3.0.1",
+    "PyJWT==2.15.1",
+    "cryptography==50.0.2",
+    "cbor2==6.3.0",
+    "pyOpenSSL==26.4.0",
+    "pyasn1==0.6.5",
+    "pyasn1-modules==0.4.2",
+    "cffi==2.1.1",
+    "pycparser==3.12",
+    "typing_extensions==4.15.0; python_version < '3.13'",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]

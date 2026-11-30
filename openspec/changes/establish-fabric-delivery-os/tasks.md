@@ -44,9 +44,14 @@ records out of models/public artifacts and retain exact plan/security gates.
 - [x] A.1 Record the explicit Azure-use and live-Fabric operational permission separately from native grants and historical software evidence.
 - [ ] A.2 Verify an additive host/model/private-network plan, availability, pricing, minimum rights and required approval/security gates before provisioning.
   - [x] A.2.1 Verify a separate patched CPython 3.14.10 offline SDK stage: 33 exact installed pins, imports/constructors and ten synthetic adapter tests passed. Retain the original inline-harness evidence limitation; no ordinary venv install, security isolation, live identity or deployment is proved.
+  - [x] A.2.2 Build the exact human-accepted PR #27 aggregate wheel in a frozen checkout; verify 27 packaged Python files and a fresh offline CP313 installation with 12 focused installed cases. New state stayed on D: using an existing venv/base interpreter; no patched live-host, CP314 venv or authority proof is implied.
+  - [x] A.2.3 Separately package unaccepted optional-unit commit `26acddcf4ad9a96b3120aacbc1bbfc0d3911a5a9`; verify all 33 Python files, 38 RECORD entries and eight installed cases with a retained parent harness. Preserve the accepted artifact and distinguish the original conversation-only report; no human acceptance, patched host or live authority is implied.
+  - [x] A.2.4 Separately package reviewed consent-state commit `79636de9e572e6bbe37697387c6b2e4ba16f8ecd`; match all 35 Python files and 40 RECORD entries and verify 17 installed cases with retained source/logs. Preserve prior artifacts and all human, patched-host and live authority gates.
 - [ ] A.3 Reconcile private Dev Silver inputs, current Bronze/target baseline, bounded create-only execution and independent validation.
   - [x] A.3.1 Execute one separately permitted manual-owner read-only baseline and independently bind its notebook exit to the exact definition, job, plan and batch. All ten declared pinned Bronze checks passed; Silver remained absent. Original SQL fidelity, source semantics and native agent authority remain unproven.
   - [ ] A.3.2 Prepare and separately verify bounded create-only schema/load execution and independent Silver validation; the read-only baseline does not complete this step.
+    - [x] A.3.2.1 Implement explicit stage/batch-bound exits for newly generated load/validation notebooks; preserve worker bytes/APIs, require separate validation after load, and verify 60 focused cases plus independent static review. New private releases, human review and live evidence remain separate.
+    - [x] A.3.2.2 Freeze a separate private v2 continuation from the exact new compiler commit and verify 24 combined offline protocol/bootstrap/revision cases against its actual payloads. Old artifacts and baseline remain unchanged; human implementation review, exact owner selection and live Silver evidence are still pending.
 - [ ] A.4 Verify actual deployment, durable host storage, identity/model access and live outcomes without claiming unsupported native automation or full OS acceptance.
 - [x] A.5 Document permitted normal restart versus policy bypass, durable-state revalidation and no replay of ambiguous effects in [live operation guidance](../../../docs/live-operations.md); no restart daemon or live recovery proof is implied.
 
@@ -65,6 +70,23 @@ prerequisites. The fifth broker file is not part of the atomic four-file ledger.
 - [x] N.3 Verify synthetic signatures/bindings, denial, replay, drift and handoff ambiguity while preserving legacy behavior.
 - [x] N.4 Document reusable trusted-service integration and verify the installed package, imports and strict specifications.
 - [x] N.5 Record human implementation acceptance through PR #26 at `186d5c55f8e4368d3843dc4f232542b7abf7f4eb`; live authentication, ingestion, grants and execution remain separately gated.
+
+## Authorized supplemental external approval continuation
+
+The human selected native GitHub approval AND independent transaction-bound
+WebAuthn execution confirmation, with the stated operator-reviewed bypass and
+enrollment assurance limitations. The confirmation is not proof of the native
+click's credential origin or historical GitHub bypass enforcement. Enrollment
+activities and Azure operations are permitted within the latest private budget
+and expiry; approval is not evidence of actual presence, custody, pins, isolation
+or grant issuance. Keep current native conversion denials and ledger APIs intact.
+
+- [x] W.1 Record the explicit supplemental software/assurance selection separately from actual enrollment and execution authority.
+- [x] W.2 Build and verify the optional external schema/cryptographic-verifier unit with SDK-free base imports and no live issuer, CLI or grants; 24 focused and 53 unchanged native/OIDC cases passed, and independent static security review found no high-confidence vulnerabilities. Human review and live evidence remain separate.
+- [ ] W.3 Separately integrate authenticated scope/ingress, durable challenge/decision/import state and exact legacy handoff; no typed declaration or Boolean grants authority.
+  - [x] W.3.1 Implement only the separate control-dispatch metadata/once-attempt unit with exact returned-run bindings and synthetic no-replay proof; 13 focused cases passed on complete test runtimes and independent static security review found no high-confidence vulnerabilities. It does not authenticate admission, issue grants or activate the native flow.
+  - [x] W.3.2 Implement and verify separate consent-only durable challenge/decision/counter state with independent signed-context re-verification during consumption. Nine focused cases passed, including exact schema-drift refusal; independent static security review and narrow fix confirmation found no high-confidence vulnerabilities. Fresh scope consumption remains unsupported; this is not authenticated ingress, an issuer or a legacy-ledger transaction.
+- [ ] W.4 Obtain human implementation review and real enrollment, identity, policy, hosting/isolation and live acceptance evidence.
 
 ## Authorized private Azure agent host continuation (2026-11-29)
 

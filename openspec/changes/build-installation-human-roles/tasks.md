@@ -9,8 +9,8 @@
 
 ## 2. Outside this substep
 
-- [ ] 2.1 Parent integration and human review/acceptance; no commit, push or PR is performed here.
-  - [x] 2.1.1 Integrate the nine declared-role exports into the package and synchronize root status/umbrella scope; human review remains pending.
+- [x] 2.1 Record parent integration and human acceptance through PR #27 at `f8ed086c6b9a9ffd60bbdb5c0d0be538ad6d2c4c`; the original worker performed no commit, push or PR.
+  - [x] 2.1.1 Integrate the nine declared-role exports into the package and synchronize root status/umbrella scope; bounded human software review is accepted.
 - [ ] 2.2 Complete umbrella installation task 2.1 separately; this change does not complete it.
 - [ ] 2.3 Authenticate native humans/current policy, prove credential and gate provenance, and integrate independent operation approvals separately.
 - [ ] 2.4 Separately implement and authorize live installation/IAM/bootstrap/execution; declarations cannot enable it.

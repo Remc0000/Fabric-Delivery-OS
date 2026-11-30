@@ -7,10 +7,15 @@ check. Existing installation, authorization and execution APIs are unchanged.
 Nothing here approves work, issues authority, creates IAM membership, reads
 GitHub/Azure/Fabric, or enables execution.
 
+The human accepted this bounded software through
+[PR #27](https://github.com/Remc0000/Fabric-Delivery-OS/pull/27), squash commit
+`f8ed086c6b9a9ffd60bbdb5c0d0be538ad6d2c4c`. This is not full installation or
+live identity acceptance.
+
 ## API and explicit schema 1
 
-Import directly from `fabric_delivery_core.installation_contract`; top-level
-package exports are reserved for parent integration. Public source exports:
+Import from `fabric_delivery_core.installation_contract` or the integrated
+top-level `fabric_delivery_core` package. Public source exports:
 
 - `HUMAN_ROLES`: the seven exact identifiers below.
 - `DeclaredHuman(kind, github_user_id)` and

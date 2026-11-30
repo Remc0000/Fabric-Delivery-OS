@@ -36,8 +36,49 @@ sharing and configured separation pairs; supplied human labels and numeric IDs
 are assertions, never authenticated credentials or grants. Keep reports
 offline-only, execution-disabled and authentication-unknown. No new installer,
 CLI effect, IAM, ledger write or native approval conversion follows from it.
-Full installation schemas and separate human implementation acceptance remain
+Full installation schemas and end-to-end installation acceptance remain
 pending; update matching specifications and verify package import isolation.
+
+The human accepted the bounded declared-role software and operational guidance
+through squash merge of PR #27 at
+`f8ed086c6b9a9ffd60bbdb5c0d0be538ad6d2c4c`. Full installation acceptance,
+authenticated identities and live authority remain unproved.
+
+The human subsequently selected the supplemental execution-authority route:
+native GitHub approval AND an independent transaction-bound WebAuthn decision.
+This is an additional human execution confirmation, not proof of the native
+click's credential provenance. Operator-reviewed bypass configuration and
+enrollment assurance are not historical GitHub attestations. Build/test the
+bounded external schema/cryptographic-verifier unit in a separate optional
+package; keep base imports, native observation denials, legacy grants and
+coordinator APIs unchanged. Enrollment activities and Azure use are permitted,
+but actual authenticator presence/custody, pins, authenticated ingress, durable
+challenge/import integration, isolation and live issuance require real evidence.
+Do not manufacture those facts or add model-facing signing/grant interfaces.
+Required deployment/security gates and the latest private budget/expiry remain.
+
+The separate control run-link software accepts only offline metadata and an
+externally supplied trusted-service transport boundary. No authenticated
+admission or live transport ships. Preserve its one-attempt durable intent,
+exact returned-run binding and refusal of lookup/adoption/retry after an
+ambiguous dispatch. Caller declarations and execution-disabled receipts are
+not installation authentication, native approval, grants or worker activation.
+Keep this optional package out of model/base CLI paths and review it separately
+before any live integration.
+
+The separate durable approval-state continuation is consent-only. Preserve
+independent cryptographic re-verification at consumption, exact stored challenge
+and credential/counter bindings, permanent burns and storage-uncertainty
+quarantine. Its companion guard is not an atomic transaction with other files
+or legacy ledgers. Fresh scope consumption remains unsupported; local state
+and editable reports do not authenticate ingress, issue grants or prove host
+ACLs/power-loss durability. Independent static security review and narrow
+schema-filter fix confirmation found no high-confidence vulnerabilities; nine
+focused cases passed. Human implementation and live acceptance remain separate.
+
+Needed installed skill-reference reads and skill updates on C: are permitted.
+Do not update skills merely to bypass gates or perform unrelated changes.
+All project work, packages, artifacts, temporary files and caches stay on D:.
 
 The human's delivery target is the full OS by 2026-11-30 17:00; Teams is optional
 and must not delay the critical path. A separately approved activation assessment

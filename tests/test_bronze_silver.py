@@ -5,15 +5,19 @@ import base64
 import copy
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
+from importlib import resources
 import json
 from pathlib import Path
 import shutil
 import socket
+import sys
+from types import ModuleType, SimpleNamespace
 import unittest
-from unittest.mock import patch
-from uuid import uuid4
+from unittest.mock import Mock, patch
+from uuid import UUID, uuid4
 
 from fabric_delivery_core.bronze_silver import compile_bronze_silver
+from fabric_delivery_core.silver_runtime import SilverViolation, _require
 
 
 def synthetic_contract():
@@ -74,6 +78,228 @@ class BronzeSilverCompilerTests(unittest.TestCase):
         with self.assertRaises((ValueError, TypeError)):
             self.compile(value, text=text, output=destination)
         self.assertFalse(destination.exists(), "invalid input must not create a release")
+
+    def generated_wrapper(self, prefix, callback, *, batch=None, value=None):
+        """Execute the emitted call/exit cell with only synthetic SDK/function mocks."""
+        destination, _ = self.compile(value)
+        notebook = json.loads((destination / (prefix + ".notebook.ipynb")).read_text())
+        namespace = {"spark": object(), "UUID": UUID, "_require": _require}
+        exec("".join(notebook["cells"][1]["source"]), namespace)
+        namespace["fdos_batch_id"] = str(uuid4()) if batch is None else batch
+        entrypoint = "run_silver" if prefix == "development" else "validate_silver"
+        worker = Mock(side_effect=callback)
+        namespace[entrypoint] = worker
+        exit_mock = Mock()
+        module = ModuleType("notebookutils")
+        module.notebook = SimpleNamespace(exit=exit_mock)
+        cell, = [cell for cell in notebook["cells"] if cell["id"] == "execution"]
+
+        def execute():
+            with patch.dict(sys.modules, {"notebookutils": module}), \
+                 patch.object(socket.socket, "connect", side_effect=AssertionError("network")), \
+                 patch("socket.create_connection", side_effect=AssertionError("network")), \
+                 patch("subprocess.Popen", side_effect=AssertionError("process")):
+                exec("".join(cell["source"]), namespace)
+
+        return namespace, worker, exit_mock, execute
+
+    def test_generated_load_exit_follows_exact_worker_return_not_independent_acceptance(self):
+        events = []
+
+        def returned(spark, config, batch):
+            events.append("fixed_worker_returned")
+            return None  # The verified fixed run_silver API, not a missing-result fallback.
+
+        namespace, worker, exit_mock, execute = self.generated_wrapper("development", returned)
+        exit_mock.side_effect = lambda payload: events.append("explicit_exit")
+        execute()
+        worker.assert_called_once_with(
+            namespace["spark"], namespace["CONFIG"], namespace["fdos_batch_id"],
+        )
+        exit_mock.assert_called_once()
+        self.assertEqual(events, ["fixed_worker_returned", "explicit_exit"])
+        self.assertEqual(json.loads(exit_mock.call_args.args[0]), {
+            "schema_version": 1, "status": "worker_returned", "stage": "load",
+            "batch_id": namespace["fdos_batch_id"], "table_count": 10,
+            "independent_validation_required": True,
+            "original_sql_fidelity": "unproven", "native_grant_claim": False,
+        })
+        self.assertLessEqual(len(exit_mock.call_args.args[0].encode("utf-8")), 1024)
+
+    def test_generated_validation_exit_retains_actual_fixed_validator_result(self):
+        actual = {"event": "silver_postwrite_verified", "table_count": 10,
+                  "original_sql_fidelity": "unproven"}
+        namespace, worker, exit_mock, execute = self.generated_wrapper(
+            "development.validation", lambda *args: actual,
+        )
+        execute()
+        worker.assert_called_once_with(
+            namespace["spark"], namespace["CONFIG"], namespace["fdos_batch_id"],
+        )
+        exit_mock.assert_called_once()
+        self.assertIs(namespace["_FDOS_EXIT_RESULT"]["validation_result"], actual)
+        self.assertEqual(json.loads(exit_mock.call_args.args[0]), {
+            "schema_version": 1, "status": "validation_returned", "stage": "validation",
+            "batch_id": namespace["fdos_batch_id"], "table_count": 10,
+            "validation_result": actual,
+            "original_sql_fidelity": "unproven", "native_grant_claim": False,
+        })
+        self.assertLessEqual(len(exit_mock.call_args.args[0].encode("utf-8")), 1024)
+
+    def test_generated_exit_binds_batch_and_count_supplied_to_fixed_call(self):
+        for prefix in ("development", "development.validation"):
+            original_batch = str(uuid4())
+            namespace = {}
+
+            def returned(spark, config, batch):
+                self.assertEqual(batch, original_batch)
+                namespace["fdos_batch_id"] = str(uuid4())
+                config["tables"].clear()  # Synthetic adversarial callback, not fixed worker.
+                return (None if prefix == "development" else {
+                    "event": "silver_postwrite_verified", "table_count": 10,
+                    "original_sql_fidelity": "unproven",
+                })
+
+            with self.subTest(prefix=prefix):
+                namespace, _, exit_mock, execute = self.generated_wrapper(
+                    prefix, returned, batch=original_batch,
+                )
+                execute()
+                result = json.loads(exit_mock.call_args.args[0])
+                self.assertEqual(result["batch_id"], original_batch)
+                self.assertEqual(result["table_count"], 10)
+                self.assertNotEqual(result["batch_id"], namespace["fdos_batch_id"])
+
+    def test_generated_exit_count_boundaries_are_selected_table_count_not_rows(self):
+        for count in (1, 10):
+            value = synthetic_contract()
+            value["tables"] = value["tables"][:count]
+            value["foreign_keys"] = []
+            for prefix in ("development", "development.validation"):
+                returned = (None if prefix == "development" else {
+                    "event": "silver_postwrite_verified", "table_count": count,
+                    "original_sql_fidelity": "unproven",
+                })
+                with self.subTest(count=count, prefix=prefix):
+                    _, _, exit_mock, execute = self.generated_wrapper(
+                        prefix, lambda *args: returned, value=value,
+                    )
+                    execute()
+                    result = json.loads(exit_mock.call_args.args[0])
+                    self.assertEqual(result["table_count"], count)
+                    self.assertNotIn("rows", result)
+                    self.assertNotIn("CONFIG", exit_mock.call_args.args[0])
+
+    def test_generated_load_refuses_unexpected_return_instead_of_none_success_fallback(self):
+        for returned in (False, 0, "", {}, {"status": "Passed"}):
+            with self.subTest(returned=returned):
+                _, worker, exit_mock, execute = self.generated_wrapper(
+                    "development", lambda *args: returned,
+                )
+                with self.assertRaisesRegex(SilverViolation, "notebook_load_return_invalid"):
+                    execute()
+                self.assertEqual(worker.call_count, 1)
+                exit_mock.assert_not_called()
+
+    def test_generated_validation_refuses_missing_extra_coerced_or_wrong_result(self):
+        valid = {"event": "silver_postwrite_verified", "table_count": 10,
+                 "original_sql_fidelity": "unproven"}
+        invalid = [None, [], {}, dict(valid, error="synthetic private error"),
+                   dict(valid, event="worker_returned"), dict(valid, table_count=9),
+                   dict(valid, table_count=True), dict(valid, table_count=10.0),
+                   dict(valid, table_count="10"), dict(valid, original_sql_fidelity="proven")]
+        for returned in invalid:
+            with self.subTest(returned=returned):
+                _, worker, exit_mock, execute = self.generated_wrapper(
+                    "development.validation", lambda *args: returned,
+                )
+                with self.assertRaisesRegex(SilverViolation, "notebook_validation_return_invalid"):
+                    execute()
+                self.assertEqual(worker.call_count, 1)
+                exit_mock.assert_not_called()
+
+    def test_generated_executor_and_validator_errors_never_exit_or_remove_partial_state(self):
+        for prefix in ("development", "development.validation"):
+            for error in (SilverViolation("partial_write_blocked_manual"),
+                          RuntimeError("synthetic platform failure")):
+                partial = []
+
+                def failed(*args):
+                    partial.append("SYNTHETIC_PARTIAL_PRESERVE")
+                    raise error
+
+                with self.subTest(prefix=prefix, error=type(error)):
+                    _, worker, exit_mock, execute = self.generated_wrapper(prefix, failed)
+                    with self.assertRaises(type(error)):
+                        execute()
+                    worker.assert_called_once()
+                    exit_mock.assert_not_called()
+                    self.assertEqual(partial, ["SYNTHETIC_PARTIAL_PRESERVE"])
+
+    def test_generated_wrapper_has_no_missing_entrypoint_or_invalid_batch_fallback(self):
+        for prefix in ("development", "development.validation"):
+            returned = (None if prefix == "development" else {
+                "event": "silver_postwrite_verified", "table_count": 10,
+                "original_sql_fidelity": "unproven",
+            })
+            for batch in (False, "", str(UUID(int=0)),
+                          "AAAAAAAA-AAAA-4AAA-8AAA-AAAAAAAAAAAA"):
+                with self.subTest(prefix=prefix, batch=batch):
+                    _, _, exit_mock, execute = self.generated_wrapper(
+                        prefix, lambda *args: returned, batch=batch,
+                    )
+                    with self.assertRaises(ValueError):
+                        execute()
+                    exit_mock.assert_not_called()
+            namespace, _, exit_mock, execute = self.generated_wrapper(
+                prefix, lambda *args: returned,
+            )
+            del namespace["run_silver" if prefix == "development" else "validate_silver"]
+            with self.assertRaises(NameError):
+                execute()
+            exit_mock.assert_not_called()
+
+    def test_exit_helper_error_is_not_retried_or_converted_to_worker_reexecution(self):
+        _, worker, exit_mock, execute = self.generated_wrapper(
+            "development", lambda *args: None,
+        )
+        exit_mock.side_effect = RuntimeError("synthetic exit failure")
+        with self.assertRaises(RuntimeError):
+            execute()
+        worker.assert_called_once()
+        exit_mock.assert_called_once()
+
+    def test_exit_serialization_or_byte_breach_never_reaches_helper(self):
+        for defect in ("oversize", "serialization"):
+            namespace, worker, exit_mock, execute = self.generated_wrapper(
+                "development", lambda *args: None,
+            )
+            serializer = Mock(return_value="x" * 1025)
+            if defect == "serialization":
+                serializer.side_effect = ValueError("synthetic serialization failure")
+            namespace["json"] = SimpleNamespace(dumps=serializer)
+            with self.subTest(defect=defect), self.assertRaises(ValueError):
+                execute()
+            serializer.assert_called_once()
+            self.assertIs(serializer.call_args.kwargs["allow_nan"], False)
+            worker.assert_called_once()
+            exit_mock.assert_not_called()
+
+    def test_new_wrappers_leave_worker_bytes_and_read_only_definition_selection_unchanged(self):
+        destination, _ = self.compile()
+        runtime = resources.files("fabric_delivery_core").joinpath("silver_runtime.py").read_bytes()
+        self.assertEqual((destination / "silver.worker.py").read_bytes(), runtime)
+        load = json.loads((destination / "development.notebook.ipynb").read_text())
+        self.assertEqual("".join(load["cells"][2]["source"]), runtime.decode("utf-8"))
+        validation = json.loads((destination / "development.validation.notebook.ipynb").read_text())
+        tree = ast.parse("".join(validation["cells"][2]["source"]))
+        self.assertNotIn("run_silver", [node.name for node in tree.body
+                                      if isinstance(node, ast.FunctionDef)])
+        self.assertFalse(any(isinstance(node, ast.Attribute) and node.attr == "saveAsTable"
+                             for node in ast.walk(tree)))
+        for notebook in (load, validation):
+            self.assertEqual(notebook["cells"][0]["metadata"], {"tags": ["parameters"]})
+            self.assertEqual(notebook["cells"][-1]["id"], "execution")
 
     def test_ten_tables_preserve_every_column_and_decimal_in_frozen_configuration(self):
         destination, _ = self.compile()

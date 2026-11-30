@@ -137,6 +137,78 @@ the independent read-only API is
 Attachment checks use `notebookutils.runtime.context` IDs; the contract carries
 no Lakehouse name.
 
+### Newly generated notebook exit evidence
+
+The separately selected 2026-11-29 **public software** continuation adds an
+explicit `notebookutils.notebook.exit` interface to newly generated notebooks.
+This source change requires human review before any resulting live effect.
+It changes neither legacy worker API nor data/value, runtime/Lakehouse,
+create-only, deadline or independent-validation policy.
+
+The load notebook retains the entire fixed worker source; the validation
+notebook retains its existing read-only source-line selection. A separate final
+`execution` cell captures the supplied batch and selected table count, invokes
+exactly one fixed entrypoint, checks its actual return, then serializes and exits.
+The helper is outside the worker's exception handler: NotebookUtils exit
+control flow is not misclassified as a worker failure.
+
+The exit is compact sorted-key ASCII JSON, at most **1024 UTF-8 bytes**, with
+nonfinite JSON forbidden. Both stages have exactly these common fields:
+
+| Key | Exact contract |
+| --- | --- |
+| `schema_version` | Integer `1`. |
+| `status` | `worker_returned` for load; `validation_returned` for validation. |
+| `stage` | `load` or `validation`, fixed by the generated notebook. |
+| `batch_id` | The canonical UUID4 string supplied to that actual fixed call, not a grant or a freshness proof. |
+| `table_count` | Integer 1..10: number of selected tables, **not row counts**. |
+| `original_sql_fidelity` | Exactly `unproven`. |
+| `native_grant_claim` | Exactly boolean `false`. |
+
+The **load** envelope adds only `independent_validation_required: true`.
+It is emitted only after the exact `run_silver` call returns its legacy `None`.
+This means **the fixed worker returned**, not independent acceptance; its
+internal postwrite checks cannot replace the separately run validator.
+There is no missing-entrypoint/result default, generic None-success fallback,
+exception-to-success conversion, retry, or finally-based exit.
+
+The **validation** envelope instead adds only `validation_result`: the actual
+unchanged dictionary returned by `validate_silver`, with exactly
+`event: silver_postwrite_verified`, integer `table_count` equal to the captured
+selected count, and `original_sql_fidelity: unproven`.
+Missing, extra, mistyped, coerced or conflicting returned fields fail without
+an exit. The actual dictionary is retained, not replaced by a manufactured
+Passed/status constant. It describes the fixed validator's checks against
+pinned Bronze, not original SQL fidelity or authenticated execution provenance.
+
+There are no rows, mappings, configuration, paths or error strings in either
+closed exit. Fixed worker/validator errors propagate before serialization and
+emit **no success exit**, including partial-write failures. An unexpected return
+or exit-helper failure also stops without retry/cleanup. Preserve partial or
+ambiguous outputs; lack of an exit is not proof that no write occurred.
+Source semantics/classification and SQL fidelity remain unverified/unproven.
+
+Only a **new** release compiled from separately reviewed source has this
+interface and new notebook/payload hashes. Existing frozen releases, receipts
+and manifests are not edited, re-signed, relabeled or retrospectively endowed
+with exits. The old private v1 continuation remains blocked and unchanged.
+Job Completed status, prints and this public software test evidence are not
+substitutes for a private stage/batch/job/definition-bound exit review.
+No new private release/controller or live stage is selected by this change.
+
+Current bounded verification: **60 cases passed, zero failures/errors/skips**
+on the controlled D: portable Python **3.14.10**: 58 compiler/runtime Silver
+cases plus two selected Silver CLI cases. Generated execution cells were actually
+executed with synthetic function/module mocks; full generated notebooks also
+ran against the existing synthetic Spark fixture. Socket/network and child-process
+launches were forbidden. Tests cover exact exits, actual validator-result
+retention, call/batch/count binding, unexpected returns, exceptions/partial
+preservation, serialization/byte bounds and helper termination/failure.
+The initial run identified the existing fixture's missing NotebookUtils exit
+mock; updating that test fixture required no production-worker change.
+Strict noninteractive validation of the new OpenSpec change and scoped diff
+checks passed. These are not live Fabric, installed-wheel or human-review proof.
+
 ## Planned execution boundary
 
 1. **Separate bootstrap:** a frozen schema-bootstrap artifact is reviewed for
@@ -204,6 +276,10 @@ Exact private source versions/counts, target baseline, complete artifact bytes,
 operator identity, finite limits and separate bootstrap/transform/validation
 scope must be reviewed before any later live action.
 
+The following owner-supplied combined/wheel totals are historical accepted
+PR #24 evidence, **not** reruns of the new exit generator or a new installed
+wheel. Current exit-interface evidence is the focused 60-case check above.
+
 Local compilation and synthetic tests are software evidence only. Actual
 Fabric schema/Delta compatibility, identity/rights, cancellation, live target
 validation, private classification and independent human PR acceptance remain
@@ -212,7 +288,7 @@ separate gates. Main reports the **final post-correction combined regression:
 14 operator cases and retained baseline coverage. Focused totals are subsets,
 not additional cases to sum. Earlier 42/343 passes and selected correction
 checks are historical evidence; the final combined run supersedes their
-incomplete current-revision coverage.
+incomplete coverage of that historical accepted revision.
 
 Main also actually invoked the offline module CLI against a private historical
 metadata proposal using `bronze`, all authorized original columns and existing
@@ -238,5 +314,6 @@ remain unproven. PK/FK declarations remain proposals for human review.
 See the [change proposal](../openspec/changes/build-bounded-bronze-silver/proposal.md),
 [design](../openspec/changes/build-bounded-bronze-silver/design.md),
 [verification tasks](../openspec/changes/build-bounded-bronze-silver/tasks.md),
+[new exit-interface change](../openspec/changes/add-silver-notebook-exit-evidence/proposal.md),
 [SQL-to-Bronze guide](sql-bronze-module.md), and
 [prior manual pilot boundary](manual-owner-local-dev-pilot.md).
