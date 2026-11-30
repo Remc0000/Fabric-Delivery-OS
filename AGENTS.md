@@ -148,6 +148,11 @@ registry/human-scope/grant conversion, model call or worker activation. User/Bot
 metadata and matching reads do not authenticate first substantive human scope,
 atomic history, token/App/policy/clock/host provenance or live use. Keep payloads
 private and outside model/framework logs; live capture remains separately gated.
+The exact frozen `0e04dd3` candidate passed 567 installed cases/39 modules with
+all 44 Python files/eight packages/49 RECORD entries matched, zero failures/
+errors/skips and unchanged bytes/installed paths. Whole-suite synthetic API
+calls and frozen source/script/Node children remain distinct from the fourteen
+focused cases' zero parent guarded effects. CPython 3.13 proof is offline-only.
 
 The human's delivery target is the full OS by 2026-11-30 17:00; Teams is optional
 and must not delay the critical path. A separately approved activation assessment

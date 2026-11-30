@@ -50,6 +50,22 @@ was exercised. Independent static review found no high-confidence security
 vulnerabilities or material bugs; it did not rerun tests. Installed aggregate
 proof and human/live acceptance remain separate.
 
+Exact code commit `0e04dd30e866ee4c1d7a25aa0d4801b0b010ccaa` was frozen,
+built and installed separately from all earlier candidates. Wheel SHA256 is
+`66c0959bb0661a90e47dd800f825288d96fc32ae327dc10c597097a5628a42d1`.
+The [existing repository-owned runner](offline-release-runner.md) passed all
+**567 cases across 39 modules**, zero failures/errors/skips. All **44 Python
+files/eight packages/49 RECORD entries** matched frozen/wheel/install bytes;
+source/test/harness/Node bytes remained unchanged and loaded package paths were
+installed paths. Nine allowed parent Windows loopback IPC connects and zero
+DNS/outbound attempts were recorded. The complete suite intentionally exercises
+synthetic grant/dispatch/model APIs; some children use frozen source/script/Node
+assets, not aggregate installed-only or sandbox evidence. Real fresh script
+fixtures and verified retained nine authority/33 SDK wheels were used without
+downloads. Pip check passed. CPython 3.13 is offline-only; this proof neither
+installs the required patched live host nor clears private authority/cloud gates.
+A documentation-only follow-up records these exact earlier code/wheel identities.
+
 Successful `CapturedIssue.snapshot` is ordinary private normalized data
 compatible with `GitHubIssueSnapshot`. Its existing capture digest remains
 unchanged. The receipt renders only target/snapshot digests and bounded times,
