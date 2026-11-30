@@ -2,7 +2,10 @@
 
 Make Teams an optional human experience for GitHub-governed Fabric delivery
 without making conversation, app consent, or agent output execution authority.
-This capability remains proposed and unimplemented.
+The live capability remains proposed and unimplemented. A separately authorized
+2026-11-30 supplied-envelope offline adapter produces private inert issue drafts
+and checks separately supplied captures for proposed-only synthetic admission;
+it implements no Teams collection, issue creation, feedback or human decisions.
 
 ## ADDED Requirements
 
@@ -13,6 +16,12 @@ anchor proposed changes, linked to approved specification revisions, immutable
 private requests and detailed private evidence. Teams MUST NOT become a second
 authoritative delivery-state or approval store, or directly execute Fabric work.
 GitHub-only adopters MUST NOT require Teams licensing or configuration.
+
+#### Scenario: Offline first-slice adapter is exercised
+- **WHEN** explicitly supplied minimal synthetic intent matches separate private route, audience and reviewed-content pins
+- **THEN** only an offline private issue draft and correlation metadata are produced
+- **AND** a separately supplied normalized capture and discover manifest may reach only proposed local admission in a disposable registry
+- **AND** source/audience assertions, deterministic transforms and tests prove no live eligibility, durable creation idempotency or authority
 
 #### Scenario: A user reports a failed pipeline in Teams
 - **WHEN** permitted intake creates an issue for that solution

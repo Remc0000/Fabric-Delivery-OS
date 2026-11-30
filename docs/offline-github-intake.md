@@ -7,9 +7,10 @@ delivery runtime. It registers only proposed initial `discover` manifests in the
 an authorized human's exact initial scope and separately verified grant.
 
 The [OpenSpec change](../openspec/changes/build-offline-github-intake/proposal.md)
-records the explicit offline build/test scope. The parallel
+records the explicit offline build/test scope. The
 [Teams contract](../openspec/changes/specify-offline-teams-intake/proposal.md)
-is specification-only. Neither test success nor a merged specification activates
+now has a separately authorized [offline minimal-intent adapter](offline-teams-intake.md),
+not live collection, creation or delivery. Neither test success nor a merged specification activates
 an integration, model, worker, source read or deployment.
 
 ## Supplied capture and manifest

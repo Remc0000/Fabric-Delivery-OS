@@ -1,8 +1,10 @@
 ## ADDED Requirements
 
-### Requirement: Teams remains a specification-only optional experience
-The contract SHALL define future Teams intake, feedback and review navigation
-only. GitHub SHALL remain the work/change system of record with existing private
+### Requirement: Teams remains an optional non-authorizing experience
+The contract SHALL define future live Teams intake, feedback and review navigation.
+The separately authorized 2026-11-30 offline slice MAY implement a pure supplied
+minimal-intent envelope to private issue draft adapter and synthetic tests.
+GitHub SHALL remain the work/change system of record with existing private
 immutable request/evidence boundaries. This change MUST NOT authorize a connector,
 approval bridge, authorization join, coordinator, setup, live access, model call
 or deployment. GitHub-only use SHALL remain independent.
@@ -10,7 +12,74 @@ or deployment. GitHub-only use SHALL remain independent.
 #### Scenario: Documents validate successfully
 - **WHEN** this change passes structural validation
 - **THEN** only specification structure is verified
-- **AND** no runtime, tenant eligibility or human acceptance is claimed
+- **AND** no live Teams runtime, tenant eligibility or human acceptance is claimed
+
+### Requirement: Offline supplied intent produces only a private inert draft
+The offline adapter SHALL require exact bounded schema-1 supplied minimal prose,
+explicit source/revision identifiers and separate trusted-caller route configuration.
+It SHALL reject missing, duplicate, unknown, nested, nonfinite, wrongly typed and
+unsupported-version input. It SHALL accept no URL, attachment, raw Teams event,
+credential, history, approval or repository override field. Disallowed text SHALL
+be rejected whole, never silently stripped. Raw JSON SHALL be at most 16384 UTF-8
+bytes; title/body SHALL be at most 160/2000 restricted ASCII prose characters.
+Route configuration SHALL pin installation, source tenant/channel, independent
+source and issue audiences, exact private repository ID/owner/name and an
+independently reviewed exact content digest. These declarations SHALL NOT claim
+authentication, data classification, current audience eligibility or write access.
+
+#### Scenario: Supplied minimal intent matches separately reviewed pins
+- **WHEN** a schema-1 envelope matches all configured source, audience and content pins
+- **THEN** the adapter returns only a private draft and non-authorizing correlation metadata
+- **AND** it reports offline-only, authentication unknown, issue creation disabled and execution disabled
+- **AND** it performs no collection, network call, file write, model call or authority operation
+
+#### Scenario: Forbidden content or wrong route or audience is supplied
+- **WHEN** input includes a link, unknown field, unsupported type or size, unreviewed content, wrong source route or mismatching audience
+- **THEN** a closed denial omitting private values is raised before output
+- **AND** no content is silently removed and no alternate repository or audience is selected
+
+#### Scenario: Allowed prose contains business records or secrets
+- **WHEN** restricted prose syntax alone could accept semantically forbidden material
+- **THEN** syntax validation SHALL NOT be described as a semantic sanitizer or eligibility proof
+- **AND** separately reviewed content and source-collection policy remain mandatory outside the adapter
+
+### Requirement: Offline correlation does not claim durable creation idempotency
+The private correlation key SHALL bind installation and source
+tenant/channel/thread/message identity independently of revision. The draft digest
+SHALL bind every supplied envelope and configured route field. Revalidation
+against the retained original SHALL deny changed intent, revision, route or
+audience without adoption. This pure comparison SHALL NOT claim persistence,
+permanent burns, confirmed external outcomes or durable Teams replay prevention.
+
+#### Scenario: Identical offline transform repeats
+- **WHEN** identical envelope and route are supplied twice
+- **THEN** private draft output is identical and no external effect occurs
+- **AND** no issue-created or duplicate-confirmed outcome is claimed
+
+#### Scenario: Message revision or configured destination changes
+- **WHEN** an existing draft is revalidated against changed revision, content, audience or route
+- **THEN** comparison is denied without modifying the retained draft
+- **AND** a later live coordinator still requires durable conflict and ambiguous-write handling
+
+### Requirement: Supplied capture uses the unchanged proposed-only GitHub boundary
+The offline adapter MAY check a separately supplied exact GitHubIssueSnapshot for
+matching private numeric route and exact draft title/body. It SHALL return that
+capture unchanged, never fabricate issue number, author, timestamp or external
+creation evidence. It SHALL add no Teams fields to the GitHub schema. A separately
+supplied initial discover manifest and explicit disposable registry MAY exercise
+existing proposed-only admission in synthetic tests. Draft/capture/manifest input
+digests SHALL remain independent; existing registry replay and permanent drift
+denials SHALL NOT be weakened.
+
+#### Scenario: Synthetic E2E reaches the existing registry
+- **WHEN** supplied synthetic envelope, route, capture and discover manifest satisfy separate offline policies
+- **THEN** the existing intake records only proposed work awaiting exact human scope
+- **AND** no authorization, spend, outbox, native approval or live-state import occurs
+
+#### Scenario: Restored capture follows observed registry drift
+- **WHEN** existing registry revalidation permanently invalidates capture drift and the old draft/capture is restored
+- **THEN** existing registry revalidation still denies after reopen
+- **AND** local draft comparison cannot revive the proposal
 
 ### Requirement: Collection requires source authority and trusted exact private route
 Future intake SHALL accept only minimal policy-permitted supplied intent after

@@ -1,5 +1,13 @@
 ## Why
 
+**2026-11-30 continuation:** the human separately authorized implementation of
+the [bounded offline first slice](../../../docs/offline-teams-intake.md), its
+synthetic tests and matching requirements/tasks. The original 2026-11-26
+specification-only scope described below is historical for that exact slice.
+Live collection, creation, feedback, transport, consent and authority remain
+unsupported. The earlier design remains the live-boundary reference, not a
+claim that the newly authorized offline library is still unimplemented.
+
 Teams-originated intent needs a precise privacy and non-authority contract before
 any future connector can feed the private GitHub lifecycle. The human selected
 specification-only Teams work on 2026-11-26 alongside a separately scoped synthetic
@@ -31,7 +39,8 @@ modifying it or claiming accepted baseline specifications.
 
 ## Impact
 
-Only this new OpenSpec subtree changes. Main owns shared references and integration
+Under the original specification-only selection, only this new OpenSpec subtree changed.
+Main owned shared references and integration
 with `build-offline-github-intake`. No connector, approval bridge, authorization
 join, durable coordinator, code, tests, setup, subscription, consent, tenant access,
 model execution or deployment is authorized here. Structural validation is not
