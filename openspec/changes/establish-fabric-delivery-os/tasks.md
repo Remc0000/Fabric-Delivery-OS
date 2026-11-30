@@ -20,20 +20,22 @@ detailed installation evidence remain in the private solution.
 
 ## Human software review and pending main integration (2026-11-30)
 
-The human merged PR #28 into `main` at
-`08d42d4e3adbdf99c915955b43318be4ede41a7b`, then reviewed and merged PR #29
-through #36 into predecessor branches. Those later merges accept their
-bounded software but do not update `main`. This separate integration branch
-preserves the exact approved PR #36 source/tests/dependencies/scripts and
-records only the changed acceptance status. Its PR still requires human merge.
-Historical "unaccepted" and pending-human statements elsewhere in this
-checklist describe their original proof snapshots, not a live activation.
+The human merged PR #28 into `main`, then reviewed and merged PR #29 through
+#40 into predecessor branches. Human merge of integration
+[PR #41](https://github.com/Remc0000/Fabric-Delivery-OS/pull/41) at
+`2a0d774207ea8fe5711f9cdf6ce10d227c560043` put PR #29 through #36 in `main`.
+This successor integration adds only the accepted PR #37 through #40 changes
+and preserves the earlier acceptance documentation. Source/tests/dependencies/
+scripts match the exact 612-case tested snapshot; its PR still requires human
+merge. Historical pending-human and pending-main statements describe their
+original proof snapshots, not current live authority.
 
 - [x] I.1 Record human software acceptance of [PR #29](https://github.com/Remc0000/Fabric-Delivery-OS/pull/29), [#30](https://github.com/Remc0000/Fabric-Delivery-OS/pull/30) and [#31](https://github.com/Remc0000/Fabric-Delivery-OS/pull/31): scope/enrollment/browser, ceremony state and delegated operator verification.
 - [x] I.2 Record human software acceptance of [PR #32](https://github.com/Remc0000/Fabric-Delivery-OS/pull/32) and [#33](https://github.com/Remc0000/Fabric-Delivery-OS/pull/33): reusable offline verification and bounded issue observation.
 - [x] I.3 Record human acceptance of [PR #34](https://github.com/Remc0000/Fabric-Delivery-OS/pull/34) installation documentation and [#35](https://github.com/Remc0000/Fabric-Delivery-OS/pull/35)/[#36](https://github.com/Remc0000/Fabric-Delivery-OS/pull/36) fixed HTTP/key-observer software.
-- [ ] I.4 Human review and merge the separate exact-approved-snapshot integration PR into `main`; branch merges alone do not complete this.
-- [ ] I.5 Separately review and integrate successors PR #37 through #40; none is accepted by this PR.
+- [x] I.4 Human review and merge the exact-approved-snapshot integration PR #41 into `main` at `2a0d774207ea8fe5711f9cdf6ce10d227c560043`; PR #29 through #36 are now integrated.
+- [x] I.5 Record genuine human review/merge of PR #37 through #40 into predecessor branches on 2026-11-30; their main integration remains separate.
+- [ ] I.6 Human review and merge this successor integration PR into `main`; no self-merge or live activation.
 
 ## Delivery priority requested for 2026-11-30 17:00
 
@@ -65,7 +67,9 @@ records out of models/public artifacts and retain exact plan/security gates.
   - [x] A.2.3 Separately package unaccepted optional-unit commit `26acddcf4ad9a96b3120aacbc1bbfc0d3911a5a9`; verify all 33 Python files, 38 RECORD entries and eight installed cases with a retained parent harness. Preserve the accepted artifact and distinguish the original conversation-only report; no human acceptance, patched host or live authority is implied.
   - [x] A.2.4 Separately package reviewed consent-state commit `79636de9e572e6bbe37697387c6b2e4ba16f8ecd`; match all 35 Python files and 40 RECORD entries and verify 17 installed cases with retained source/logs. Preserve prior artifacts and all human, patched-host and live authority gates.
   - [x] A.2.5 Verify exact unaccepted aggregate code commit `7b8b720cc7c0c8aafd7ec2de15bf7d6f7769919a`: all 42 Python files/seven packages/47 RECORD entries match frozen/wheel/install; all 37 offline test modules pass 548 cases with runtime and authority extras present and zero skips. Retain failed harness receipts, source/checkout-child limitations and no live acceptance claim.
-  - [x] A.2.6 Accept the separate reusable exact installed verification runner through human PR #32 merge on 2026-11-30. Exact frozen `93cfe9a` code passed all 553 cases/38 modules with zero skips and actual immutable-evidence refusal; all 42 installed Python files/47 RECORD entries matched. `main` integration remains separate; no installer, sandbox or live acceptance is implied.
+  - [x] A.2.6 Accept the separate reusable exact installed verification runner through human PR #32 merge and PR #41 main integration on 2026-11-30. Exact frozen `93cfe9a` code passed all 553 cases/38 modules with zero skips and actual immutable-evidence refusal; all 42 installed Python files/47 RECORD entries matched. No installer, sandbox or live acceptance is implied.
+  - [x] A.2.7 Retain a newer private offline candidate kit for exact tested `d31adcb`, preserving the old kit and all vendor/script bytes. Actual fresh kit-only INSTALL matched 48 Python files/ten packages/53 RECORD entries and prior 587-case environment versions; this is byte/metadata evidence, not another suite run, host/provisioning or human/live acceptance.
+  - [x] A.2.8 Retain the current distinct private candidate kit for exact `e68a537`, preserving both earlier kits/all vendor/runtime/script bytes. Actual fifth fresh kit-only INSTALL matched 52 Python files/12 packages/57 RECORD entries and the separately tested 612-case/43-module environment; no extra suite run, second adopter, release, Azure host or genuine live acceptance is inferred.
 - [ ] A.3 Reconcile private Dev Silver inputs, current Bronze/target baseline, bounded create-only execution and independent validation.
   - [x] A.3.1 Execute one separately permitted manual-owner read-only baseline and independently bind its notebook exit to the exact definition, job, plan and batch. All ten declared pinned Bronze checks passed; Silver remained absent. Original SQL fidelity, source semantics and native agent authority remain unproven.
   - [ ] A.3.2 Prepare and separately verify bounded create-only schema/load execution and independent Silver validation; the read-only baseline does not complete this step.
@@ -109,9 +113,11 @@ or grant issuance. Keep current native conversion denials and ledger APIs intact
   - [x] W.3.3 Add separately reviewed fresh-scope verification against the actual locked pre-counter, with expiry caps and exact Chromium client-data compatibility. Forty-five focused cases passed and independent static/narrow reviews found no high-confidence vulnerabilities. Historical counter semantics remain unchanged; scope storage, authenticated admission and grants are not supplied.
   - [x] W.3.4 Verify enrollment creation plus independently signed, creation-bound confirmation as read-only key/counter evidence; nine focused and three import cases passed and independent static/narrow review found no high-confidence vulnerabilities. Unattested counters and protocol flags do not prove hardware custody, human assignment, authentic enrollment or initial store bootstrap.
     - [x] W.3.4.1 Supply pure browser transport serializers preserving opaque response bytes and exact creation JSON, with three focused Node cases and strict specifications. No ceremony, server or authenticated enrollment is supplied.
-  - [x] W.3.5 Accept separate schema-2 local enrollment/scope/consent lineage through human PR #30 merge on 2026-11-30. Thirty focused state/legacy/import/actual-Node-crypto cases and clean independent static review remain separate evidence; `main` integration, authentic roots/ingress/operators and grants remain open.
-  - [x] W.3.6 Accept separate delegated operator-token software through human PR #31 merge on 2026-11-30. Eight actual synthetic RSA cases cover exact Entra v2 custom-API/tenant/browser/immutable subject/purpose/time bindings. `main` integration, authenticated key/policy provenance, live apps/sessions/GitHub mapping and host admission remain separate.
+  - [x] W.3.5 Accept separate schema-2 local enrollment/scope/consent lineage through human PR #30 merge and PR #41 main integration on 2026-11-30. Thirty focused state/legacy/import/actual-Node-crypto cases and clean independent static review remain separate evidence; authentic roots/ingress/operators and grants remain open.
+  - [x] W.3.6 Accept separate delegated operator-token software through human PR #31 merge and PR #41 main integration on 2026-11-30. Eight actual synthetic RSA cases cover exact Entra v2 custom-API/tenant/browser/immutable subject/purpose/time bindings. Authenticated key/policy provenance, live apps/sessions/GitHub mapping and host admission remain separate.
     - [x] W.3.6.1 Supply the separate [fixed Entra public-key acquisition adapter](../build-fixed-entra-signing-keys/tasks.md): ten new synthetic response/issuer/freshness/drift/RSA integration cases and eight unchanged operator cases passed with zero parent guarded effects. Public pins and constructed snapshots do not authenticate policy, live identity or admission; all human/host/session/issuer gates remain.
+  - [x] W.3.7 Accept the separate [private input-object software](../build-private-input-objects/tasks.md) through human PR #38 merge on 2026-11-30. Fifteen focused cases, clean static reviews and exact `65c1570` 602-case installed proof remain unchanged. Main integration is pending; original protected receipts, authentic scope/seal/host and live acceptance remain required.
+    - [x] W.3.7.1 Accept the separate [stored historical-scope software](../build-stored-scope-input/tasks.md) through human PR #39 merge on 2026-11-30. Ten focused signature/storage cases and exact `e68a537` 612-case/43-module proof with 52 Python files/12 packages/57 RECORD entries remain unchanged. Main integration is pending; fresh consumption, issuer/grants, authenticated ingress and live installation remain separate.
 - [ ] W.4 Obtain human implementation review and real enrollment, identity, policy, hosting/isolation and live acceptance evidence.
 
 ## Authorized private Azure agent host continuation (2026-11-29)
