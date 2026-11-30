@@ -67,6 +67,25 @@ Independent static security review of the new boundary and necessary existing
 DTO/token/store context found no high-confidence exploitable vulnerabilities.
 It did not rerun tests, make network calls or inspect private installation state.
 
+Exact frozen code `963097a83bdc2bff17c6a55210b45198552debfc` then passed the
+repository-owned installed runner: **577 cases/40 test modules**, zero failures,
+errors or skips in a fresh ordinary CPython 3.14.10 venv. All **46 Python files/
+nine packages/51 RECORD entries** matched frozen/wheel/installed bytes and
+remained unchanged; loaded package paths stayed installed. The complete wheel
+SHA256 is `e10e0a94a6c117f7c522dc10d2622560cd4521976bf6dbaffb2d51884e6f6ee5`;
+private result SHA256 is
+`630e96baa0ad11eb79e7a251f3b8c22fc691cbd03dc7ee32b2c56add2d9079c2`.
+All 38 existing compatible SDK/authority wheels were verified and reused
+offline; no new acquisition occurred. A separate actual installed isolated
+import child confirmed zero socket calls and no requests/model SDK import.
+
+Whole-suite parent guards recorded nine Windows loopback IPC connects, zero
+DNS/outbound attempts. Synthetic grant/model/dispatch APIs were deliberately
+tested; this is not zero such API calls or aggregate child isolation. Frozen
+source-boundary children and checkout Node/script assets remain distinct from
+the installed package. The existing core-only framework digest omits optional
+packages; use the whole-wheel and complete byte map for this candidate.
+
 App/provider/policy/clock/host provenance, exact installation enrollment and
 rights, authenticated admission, protected storage, native GitHub AND WebAuthn,
 issuer/importer, human implementation review and separate live dispatch/

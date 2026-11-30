@@ -71,6 +71,12 @@ ambiguous dispatch. Caller declarations and execution-disabled receipts are
 not installation authentication, native approval, grants or worker activation.
 Keep this optional package out of model/base CLI paths and review it separately
 before any live integration.
+Exact `963097a` later passed all 577 installed CP314 cases/40 modules with
+46 Python files/nine packages/51 RECORD entries matched and unchanged.
+Independent static review found no high-confidence exploitable vulnerabilities;
+separate installed lazy import proved no socket/requests/model SDK loading.
+Preserve the full-suite parent/loopback/source-child/synthetic API distinctions,
+whole-wheel optional-package binding and every genuine human/live gate.
 
 The separate durable approval-state continuation is consent-only. Preserve
 independent cryptographic re-verification at consumption, exact stored challenge
