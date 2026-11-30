@@ -138,6 +138,11 @@ fallback and lazy imports. Ten new and eight unchanged real synthetic RSA/
 HTTP cases are not a live key fetch or accepted policy/host/clock/session.
 Do not promote a constructed snapshot/pin receipt to admission or authority,
 extend key expiry or modify existing operator/core/CLI paths.
+Exact `d31adcb` subsequently passed all 587 installed ordinary CP314 cases/
+41 modules with all 48 Python files/ten packages/53 RECORD entries matched
+and unchanged. Separate installed lazy import and clean independent static
+review retain the full-suite parent/loopback/source-child/synthetic API and
+whole-wheel optional-package boundaries, without clearing human/live gates.
 
 The exact unaccepted aggregate code commit `7b8b720` subsequently passed all
 37 existing offline test modules: 548 installed cases, zero failures/errors/

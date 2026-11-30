@@ -88,6 +88,24 @@ Source-boundary import children remain separate from installed proof.
 Independent narrow static security review found no vulnerabilities in the
 reviewed changes; no tests or live operations were executed by that reviewer.
 
+Exact frozen code `d31adcb7dbdd162491c176c7c2b55fd810a8ad2b` then passed the
+repository-owned installed runner: **587 cases/41 test modules**, zero failures,
+errors/skips in a distinct ordinary CPython 3.14.10 venv. All **48 Python files/
+ten packages/53 RECORD entries** matched frozen/wheel/install and remained
+unchanged; loaded package paths stayed installed. Wheel SHA256:
+`1df894e9bac78414f20a78b8cf90c106bc0843f6e7bf8f539c7a15e71f7e19c2`;
+private full result SHA256:
+`72ebe710cb40792919ed129e9da02b9232332f35f332f8ddb8c8a42f95313823`.
+All 38 retained ABI-compatible wheels were verified/reused offline, with no
+new acquisition. Separate installed isolated import confirmed zero sockets
+and no requests/crypto/model SDK loading.
+
+Full-suite parent guards permitted nine Windows loopback IPC connects, no DNS/
+outbound attempts; synthetic grant/model/dispatch APIs were intentionally
+exercised. Frozen source-boundary children and checkout Node/scripts are not
+installed-only or aggregate sandbox evidence. The unchanged core-only framework
+digest omits optional packages; the whole wheel and complete byte map bind them.
+
 Live policy/key/host/TLS/clock provenance, registration/consent, browser session/
 CSRF, GitHub mapping, authenticator presence/custody, durable admission and
 issuer/native AND WebAuthn integration still need actual acceptance/evidence.
