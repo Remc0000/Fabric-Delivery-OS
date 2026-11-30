@@ -67,6 +67,11 @@
 - [x] 3.12 Verify fresh kit-only ordinary installation and exact prior-tested
   44-file/eight-package/49-RECORD bytes plus distribution versions; not a second
   adopter, release or another 567-case test run.
+- [x] 3.13 Preserve the old kit and stage a distinct private candidate for exact
+  tested `d31adcb`: only framework wheel changed, same 42 inventory files and
+  38 unmodified vendor wheels/runtime/scripts. Actual fourth new kit-only
+  INSTALL and 48-Python/ten-package/53-RECORD/version/path proof passed; prior
+  587-case/41-module suite is not rerun or counted again. Human/live gates remain.
 
 ## 4. External prerequisites and separate live gates pending
 

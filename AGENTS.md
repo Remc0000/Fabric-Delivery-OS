@@ -205,6 +205,14 @@ Do not count that byte/metadata proof as another 567-case suite run or a second
 adopter/live release. Preserve private provenance, fixed hashes and every
 installation/security/authority/cost gate; no upload/service/source/model effect.
 
+A distinct newer private kit for exact `d31adcb` changes only the framework
+wheel among the 42 inventory files; all 38 cached vendor wheels, standard
+runtime and INSTALL/START bytes match the preserved old kit. Actual fourth new
+kit-only INSTALL and all 48 Python files/ten packages/53 RECORD entries plus
+distribution versions/paths matched the prior 587-case tested installation.
+Do not count another suite run, adopt the old kit or clear any human/live/
+host-ready flag. Keep all artifacts/configuration/proof private on D:.
+
 The human's delivery target is the full OS by 2026-11-30 17:00; Teams is optional
 and must not delay the critical path. A separately approved activation assessment
 may read existing related project configuration and Azure/GitHub/Fabric metadata

@@ -43,6 +43,30 @@ operator custody, native GitHub AND WebAuthn grants, protected host storage,
 real model/source/data use, provisioning or full installation acceptance.
 Existing installations and private state were not adopted, overwritten or reset.
 
+## Newer exact candidate (previous kit preserved)
+
+After the separate control HTTP and Entra key-loader continuations, a **new**
+private kit was staged for exact tested code
+`d31adcb7dbdd162491c176c7c2b55fd810a8ad2b`. The old kit and its original evidence
+remain unchanged. Of the 42 inventory files, **only the framework wheel changed**;
+the standard PSF runtime ZIP, 38 cached wheels and both scripts retain their
+exact prior bytes. No new acquisition, upload or configuration/state inclusion
+occurred. This candidate's manifest SHA256 is
+`ffc3a3a30fd6d3a9228e54cfc71e859d4e9cedf9c73060956220a34476c3e0bc`,
+and whole-wheel SHA256 is
+`1df894e9bac78414f20a78b8cf90c106bc0843f6e7bf8f539c7a15e71f7e19c2`.
+All three execution/acceptance/host-ready flags remain false.
+
+A **fourth distinct local proof directory** extracted only this kit's runtime
+and ran its unchanged INSTALL successfully, with all inventory hashes unchanged.
+Actual installed byte/metadata verification matched **48 Python files/ten
+packages/53 RECORD entries** and every distribution version to the separately
+tested **587-case/41-module** installation. Loaded paths were installed and the
+ordinary venv used the kit-extracted standard runtime. Private verification
+SHA256 is `a42893eda7f3c2374ad84c3d57eeac7717b347c3b73bd3697bd7a44e08049765`.
+This is a new kit-only installation/byte proof, **not another 587-case suite run**,
+a second adopter, live identity, trusted Azure host or release acceptance.
+
 ## Later authorized operators
 
 Review the exact software, publisher/package provenance and supplied manifest
