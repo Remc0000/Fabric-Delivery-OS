@@ -118,6 +118,39 @@ data policy.
 
 ## Human and agent process
 
+### Meet the delivery crew
+
+The crew uses **Bob the Builder-inspired display names** to make its work easy
+to follow. These are documented target responsibilities, **not eight deployed
+agents or new authenticated identities**. Today the repository supplies bounded
+offline components and role/skill selection; it does not provision this crew.
+
+| Name | Job | Intended skills and expertise | Delivers |
+| --- | --- | --- | --- |
+| **Bob** | Delivery coordinator | Request decomposition, dependency planning, OpenSpec traceability, bounded parallel work | A work plan, clear handoffs and honest progress/blocker reports |
+| **Wendy** | Solution architect and specification lead | Fabric architecture, medallion design, OpenSpec, acceptance criteria | A proposed specification and impact analysis for human review |
+| **Scoop** | Metadata investigator | OneLake catalog, SQL database/warehouse metadata, dependency discovery, Microsoft Learn grounding | Scoped structural findings and explicit unknowns, not source records in model context |
+| **Muck** | Data engineering builder | Spark notebooks, Lakehouse/Delta, pipelines, SQL-to-Bronze and Bronze-to-Silver contracts | Implementation changes and a private review PR; never a self-approved deployment |
+| **Lofty** | Semantic model and reporting builder | Semantic-model authoring, DAX, Direct Lake and Power BI report authoring | Proposed models, measures and reports grounded in approved business definitions |
+| **Dizzy** | Quality and validation specialist | Focused tests, schema/key checks, reconciliation, failure and drift cases | Test evidence and reproducible failures; worker completion alone is not acceptance |
+| **Spud** | Independent implementation and risk reviewer | Code/security review, least privilege, data-policy and contract checks | Findings and change recommendations, never human approval or an execution grant |
+| **Roley** | Operations and delivery preparation specialist | Fabric administration, Azure planning, monitoring, cost and recovery checks | Readiness evidence and an exact delivery proposal; approved deployment stays with fixed workers |
+
+These are specializations of the existing discovery/specification, build and
+review profiles, with coordination and operational preparation alongside them.
+They are not new runtime `role_id` values, installed skill bundles, model
+deployments or tool permissions. The listed expertise must still be configured,
+reviewed and pinned through the
+[role/skill policy and immutable snapshot mechanism](docs/offline-role-skills.md).
+An available assistant skill is not automatically an installed OS capability.
+
+**Names are not security identities.** Requests and evidence must retain their
+configured role/profile and immutable bindings; changing a nickname grants no
+rights and cannot change a reviewed run. Builders do not approve their own
+changes. Spud and Dizzy provide evidence, not human acceptance. Roley may prepare
+delivery, but only separately approved, fixed deterministic workers may perform
+it under the environment's own identity.
+
 This is the **target lifecycle**, not an already wired end-to-end workflow.
 
 ```mermaid
