@@ -1,5 +1,30 @@
 # Working agreement
 
+## Current human approval choice (2026-11-30)
+
+The human explicitly withdrew the supplemental WebAuthn requirement. Accept the
+configured person's explicit GitHub approval as the human decision under
+GitHub's account authentication. Do not require a separate WebAuthn ceremony,
+YubiKey, passkey enrollment or independent proof of the GitHub login method.
+This supersedes the earlier supplemental-route selection below, not its frozen
+software contracts or historical evidence. See `docs/github-human-approval.md`.
+
+The human also clarified that an issue filed by an authorized human in a
+configured repository MUST automatically start bounded analysis and draft
+specification work under the installed intake policy, without another initial
+approval click. Freeze its authenticated author, exact issue revision, policy,
+scope and limits first. This authorizes proposals, not implementation, merge,
+deployment, data mutation or extra permissions. Agent/App/untrusted-filed issues
+still need an authorized human scope decision. Login by itself grants nothing.
+Preserve exact request, revision, applicable run/gate, reviewer and stage bindings,
+native protection, least
+privilege, workload identity separation, expiry, revocation and no replay.
+Agents receive no human credentials and cannot approve their own work.
+Do not silently enable legacy observation-to-grant conversions or manufacture
+grants. A reviewed trusted native approval integration and real host/identity/
+budget/deployment evidence remain necessary; this decision activates no service.
+Keep the existing optional WebAuthn software unchanged and off the critical path.
+
 ## Human-reviewed stack integration (2026-11-30)
 
 The human reviewed PR #28 through #40. PR #29 through #40 were merged into
@@ -57,7 +82,8 @@ through squash merge of PR #27 at
 `f8ed086c6b9a9ffd60bbdb5c0d0be538ad6d2c4c`. Full installation acceptance,
 authenticated identities and live authority remain unproved.
 
-The human subsequently selected the supplemental execution-authority route:
+Historically, the human selected the supplemental execution-authority route
+(superseded as a current requirement by the 2026-11-30 choice above):
 native GitHub approval AND an independent transaction-bound WebAuthn decision.
 This is an additional human execution confirmation, not proof of the native
 click's credential provenance. Operator-reviewed bypass configuration and
@@ -363,8 +389,8 @@ loading and worker activation retain separate approvals. Do not copy real
 contracts or generated private artifacts into this public repository.
 
 Agents may file proposals from already authorized observations only in allowed
-repositories/visibility, sanitizing public framework content. Filing issues
-does not authorize new access, discovery, design, build or deployment. Agent
+repositories/visibility, sanitizing public framework content. Agent-filed issues
+do not authorize new access, discovery, design, build or deployment. Agent
 requests await an authorized human's exact first substantive scope/revision;
 labels, assignment, mutable text and agent reviews are not approval. Later
 specification/build/stage gates still apply. The live automatic issue adapter remains

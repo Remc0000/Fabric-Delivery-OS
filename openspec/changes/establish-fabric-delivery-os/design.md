@@ -16,6 +16,38 @@ not the complete proposed runtime.
 No executable workflow, model, identity, tenant change, or Fabric resource is
 authorized by these documents themselves.
 
+### Current human approval decision (2026-11-30)
+
+The owner withdrew the supplemental WebAuthn requirement. Explicit approval by
+the configured human GitHub account is sufficient human decision evidence under
+GitHub's account authentication; no separate authenticator, enrollment,
+transaction-bound WebAuthn confirmation or independent login-method attestation
+is required. This supersedes the earlier supplemental-route selection, not the
+historical library behavior or its evidence.
+
+An authorized human's issue in a configured repository starts bounded analysis
+and draft specifications automatically under the installed intake policy. The
+adapter must authenticate GitHub origin/immutable author identity and freeze the
+exact revision, scope, permitted reads/proposal outputs and finite budget/runtime
+profile. No second initial approval click is required. Agent/App-created
+proposals retain their human-scope gate. Initial outputs are private questions,
+analysis and draft specs, never automatic implementation, merge, deployment,
+Fabric data changes or permission expansion.
+
+Login alone is not action approval. For later gated work, a trusted integration
+must bind an authenticated explicit GitHub decision to the exact private scope,
+revision, permitted effects and applicable registered native run/gate/reviewer. Retain
+native protections, distinct stage approvals, service identities, least privilege,
+expiry, revocation, budget controls and one-attempt execution. Trusting the
+account decision accepts GitHub account/session assurance rather than proving
+physical presence, hardware custody or the original login method independently.
+
+The native/OIDC/broker observation-to-grant APIs remain unsupported. Implement
+the new selected integration separately; do not make a legacy Boolean override
+or reinterpret an inert receipt as a grant. The existing optional WebAuthn
+software remains unchanged and is not on the critical path. See
+[current approval semantics](../../../docs/github-human-approval.md).
+
 ### Human-readable delivery crew
 
 The [README crew catalogue](../../../README.md#meet-the-delivery-crew) gives the
@@ -216,7 +248,15 @@ stage deployments. Required reviewers contain the authorized humans. Trusted
 refs and disabled administrative bypass are prerequisites. Agents cannot write
 control code, change those settings, or access the reviewer's credentials.
 
-After the gate, fixed orchestration authenticates to an Azure dispatcher using
+For human-filed issues, the separate initial intake lane authenticates author
+and origin, freezes the issue revision and applies the installed bounded
+analysis/specification policy automatically. It does not need a per-issue native
+approval click and must not invent one. It can publish private draft proposals,
+not start implementation or change Fabric. Missing business facts become
+questions; missing access or exhausted bounds block the affected work. Existing
+observation-only APIs are not implicitly upgraded into admission authority.
+
+After an applicable build/deployment gate, fixed orchestration authenticates to an Azure dispatcher using
 workload identity federation. Federation must bind to the actual immutable
 repository identity and approved environment/context; no wildcard acceptance of
 solution repositories or arbitrary workflow refs is allowed.

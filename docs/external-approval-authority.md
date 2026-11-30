@@ -1,5 +1,11 @@
 # External approval authority: bounded verifier unit
 
+**Historical optional route:** on 2026-11-30 the owner removed supplemental
+WebAuthn from the required human approval flow. The
+[current GitHub-account route](github-human-approval.md) governs new integration.
+This library's original signature, counter, enrollment and denial contracts
+remain unchanged; they are not prerequisites for that route.
+
 ## What is implemented
 
 `fabric_delivery_authority` is an **optional, read-only verification library**.

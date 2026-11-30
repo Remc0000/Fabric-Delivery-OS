@@ -87,6 +87,15 @@ records the scope and cleanup; it is not framework integration acceptance.
 
 ## Repository and execution boundaries
 
+**Current human approval choice (2026-11-30):** explicit approval through the
+configured GitHub account is sufficient for the human decision; there is no
+additional WebAuthn, YubiKey or passkey-enrollment requirement.
+An authorized human's issue SHALL automatically start bounded analysis and draft
+specifications under configured project policy; building and deployment retain
+their later explicit approvals. This is the intended flow, not current live intake.
+[Approval semantics and remaining implementation boundaries](docs/github-human-approval.md)
+distinguish this choice from a running issuer, workload identity or Fabric rights.
+
 | Repository | Visibility | Responsibility |
 | --- | --- | --- |
 | Framework (this repository) | Public | Reusable Python primitives, offline checks, specifications and proposed runtime/module contracts; future versioned framework releases |

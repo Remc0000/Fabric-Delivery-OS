@@ -1,5 +1,11 @@
 # Native approval broker: private correlation, not an issuer
 
+**Current human decision:** the owner selected
+[explicit GitHub-account approval without supplemental WebAuthn](github-human-approval.md)
+on 2026-11-30. This changes the desired human assurance route, not this broker's
+existing non-issuer API. A trusted native approval integration remains necessary;
+do not enable an unsupported conversion or treat observations as grants.
+
 **Software-only; no live activation.** PR #25 accepted the preceding bounded
 private-host software. The separately selected broker continuation adds durable
 native/OIDC correlation and a handoff of an **already externally authorized**

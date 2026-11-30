@@ -48,6 +48,36 @@ mutable issue text alone MUST NOT be interpreted as approval.
 - **THEN** it includes only sanitized public information in the permitted repository
 - **AND** it does not copy private source details or discover more data to strengthen the proposal
 
+### Requirement: Human-created issues automatically start bounded specification work
+An issue created by an authorized human in a configured repository SHALL start
+analysis and draft specifications automatically under the installed intake
+policy, without a second initial approval click. The trusted adapter MUST
+authenticate GitHub origin and immutable human/repository identity, freeze the
+exact issue revision, and bind permitted inputs, metadata/repository reads,
+proposal outputs, model/runtime profile and finite cost/time/token limits.
+Initial outputs MAY include private clarification comments and draft
+specifications in a proposal branch/PR where policy permits. This SHALL NOT
+authorize implementation-code/config changes, merge, deployment, Fabric data
+writes, extra access or source-record/secret disclosure to models. Agent/App
+authorship, labels or untrusted events MUST NOT inherit this human-issue route.
+Duplicate delivery, edits, revocation and prior attempts MUST be checked against
+immutable request state rather than mutating or replaying approved work.
+
+#### Scenario: A human asks for a pipeline improvement
+- **WHEN** trusted intake admits the configured human's exact issue under the bounded initial policy
+- **THEN** an agent analyzes permitted context and proposes draft specifications without asking for permission to begin that analysis
+- **AND** it waits for the applicable spec/build approval before implementing the change
+
+#### Scenario: The issue lacks business detail
+- **WHEN** the issue does not supply enough intent to finalize a specification
+- **THEN** the agent asks focused questions and labels assumptions in a draft
+- **AND** it does not infer extra access, business definitions or build approval
+
+#### Scenario: An agent files an otherwise identical issue
+- **WHEN** the authenticated issue author is an agent or App rather than an authorized human
+- **THEN** the request follows the existing proposal/explicit-human-scope route
+- **AND** it cannot authorize its own analysis by changing labels or content
+
 ### Requirement: Discovery precedes implementation
 Only within an applicable human-authorized discovery/design scope and existing
 data-access policy, the system SHALL discover relevant source metadata, existing artifacts, code,
@@ -61,12 +91,15 @@ definitions. Drafting a specification MUST NOT start implementation.
 - **AND** it does not treat the proposal as an accepted business rule
 
 ### Requirement: Human checkpoints govern the lifecycle
-The system SHALL track first substantive scope authorization, specification review, authorized building, implementation
+The system SHALL track the initial human-issue/policy admission or explicit
+agent-proposal scope decision, specification review, authorized building, implementation
 review, separately authorized deployments, functional acceptance, and delivery.
 Human approval of a specification SHALL explicitly identify whether it also
 authorizes the corresponding build request. It MUST NOT authorize deployment.
 Initial proposal approval SHALL NOT waive the later specification, build,
 implementation-review or independent stage-deployment decisions.
+For eligible human-filed issues, the initial scope decision is authenticated
+issue creation under the installed bounded policy, not another approval dialog.
 
 #### Scenario: A human approves bounded discovery only
 - **WHEN** an authorized human approves the exact frozen revision for a bounded metadata investigation
