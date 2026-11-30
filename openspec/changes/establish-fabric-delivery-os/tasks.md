@@ -94,9 +94,26 @@ prerequisites. The fifth broker file is not part of the atomic four-file ledger.
 - [x] N.4 Document reusable trusted-service integration and verify the installed package, imports and strict specifications.
 - [x] N.5 Record human implementation acceptance through PR #26 at `186d5c55f8e4368d3843dc4f232542b7abf7f4eb`; live authentication, ingestion, grants and execution remain separately gated.
 
-## Authorized supplemental external approval continuation
+## Current GitHub-account human approval route (2026-11-30)
 
-The human selected native GitHub approval AND independent transaction-bound
+The owner explicitly withdrew supplemental WebAuthn. A configured person's
+explicit GitHub approval is sufficient human decision evidence. An authenticated
+human-filed issue automatically starts bounded analysis and draft specs under
+installed project policy, with no second initial approval click; it does not
+authorize building or deployment. Independent
+WebAuthn enrollment/confirmation and login-method attestation are not current
+prerequisites. Preserve native protections, exact private scope/run bindings,
+separate stage decisions, workload identities, least privilege and no replay.
+The historical W items below are optional-route history, not live blockers for
+this route and not automatically completed by the change.
+
+- [x] G.1 Record the owner's GitHub-account-only human assurance choice in current specifications and guidance, without enabling execution.
+- [ ] G.2 Implement and human-review authenticated human-issue intake for automatic bounded analysis/spec drafting, and exact-bound native approval-to-grant integration for later gated work; legacy observation conversions remain unsupported.
+- [ ] G.3 Verify the actual configured native gate, private host/workload identities, bounded analysis/proposal and separately approved execution end to end.
+
+## Historical supplemental external approval continuation
+
+The human previously selected native GitHub approval AND independent transaction-bound
 WebAuthn execution confirmation, with the stated operator-reviewed bypass and
 enrollment assurance limitations. The confirmation is not proof of the native
 click's credential origin or historical GitHub bypass enforcement. Enrollment

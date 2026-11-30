@@ -14,10 +14,14 @@ official-JWKS OIDC signatures and exact configured signed workload context using
 maintained JWT/crypto libraries, not inferred/default subjects. Its observations
 also cannot issue grants: signed private inputs, native-review/grant integration,
 exact runtime App provenance, and live installation federation are unproven.
-Complete native protection verification
-(including administrative bypass), reviewer credential provenance, identity
-separation, federation, cloud state, worker scheduling, and per-deployment
-integration remain required and are not proven by these tests.
+Complete native protection verification (including administrative bypass),
+identity separation, federation, cloud state, worker scheduling, and
+per-deployment integration remain required and are not proven by these tests.
+The current 2026-11-30 human assurance choice trusts explicit approval from the
+configured GitHub account; supplemental WebAuthn and independently attested
+reviewer login-method provenance are no longer requirements. Existing verifier
+blocker strings and unsupported conversion APIs remain historical software
+contracts, not proof that the new selected integration has been implemented.
 Agent-proposal ingestion/authorization is not implemented; no automated issue
 adapter may be enabled until the first-substantive-scope boundary below is enforced.
 The authorized 2026-11-18 local dispatch continuation adds an atomic
@@ -57,6 +61,35 @@ Agent runtimes MUST NOT receive human approval credentials.
 - **WHEN** a builder and a review agent both recommend release
 - **THEN** release still waits for the required human decision
 
+### Requirement: GitHub account approval needs no supplemental authenticator
+The system SHALL accept the configured human account's explicit GitHub approval
+as sufficient human decision evidence under GitHub's account authentication.
+It SHALL NOT require a separate WebAuthn ceremony, YubiKey, passkey enrollment
+or independent attestation of the person's GitHub login method. GitHub's own
+account and organization authentication requirements SHALL remain unchanged.
+The trusted integration MUST still authenticate the GitHub evidence, verify
+immutable human identity and the exact frozen action/request/revision binding,
+verify native run/gate/reviewer bindings for actions requiring that later gate,
+enforce installed protection and deny stale or replayed use.
+This choice accepts GitHub account/session assurance; it MUST NOT be described
+as independently proving physical presence, hardware custody or login method.
+Existing observation-only APIs SHALL retain their unsupported grant-conversion
+behavior until a separately reviewed trusted integration is supplied.
+
+#### Scenario: An authorized reviewer approves without an extra device
+- **WHEN** authenticated GitHub evidence records the configured reviewer's explicit approval of the exact bound request through its required native gate
+- **THEN** the human decision does not require supplemental WebAuthn or a separate security key
+- **AND** other identity, input, policy, budget, stage and deployment gates still apply
+
+#### Scenario: Login or issue creation is mistaken for build approval
+- **WHEN** a person is logged in or has created an issue but has not approved the resulting build or deployment request
+- **THEN** implementation and deployment remain unauthorized
+- **AND** an eligible human-filed issue may still start the bounded initial analysis/specification profile automatically
+
+#### Scenario: An agent supplies a claimed approval
+- **WHEN** an agent submits a reviewer name, approval Boolean or unsigned approval payload
+- **THEN** it cannot replace authenticated GitHub decision evidence or issue a grant
+
 ### Requirement: Authorization binds an immutable execution request
 Every substantive request, including initial discovery/design on an agent-filed
 proposal and later build/deployment requests, SHALL identify the installation, private
@@ -64,10 +97,16 @@ solution, unique request ID, action, input/specification or artifact digests,
 target baseline, environment where applicable, policy revision, execution
 profile, and applicable framework/tool/skill snapshot. Authorization MUST NOT
 follow a mutable branch name or replaceable artifact reference.
-An authorized human's initial decision SHALL identify the exact requested scope,
-revision and enumerated effects, frozen through the same trusted private request
-boundary. Issue author identity, labels, assignment, structural validation,
-agent reviews and mutable issue text alone MUST NOT provide that decision.
+For an eligible human-filed issue, authenticated issue creation combined with
+the installed intake policy SHALL authorize the initial bounded analysis and
+draft-specification profile without another human click. The trusted adapter
+SHALL freeze immutable author/repository identity, exact issue revision, scope,
+permitted effects, inputs and finite limits before dispatch. This SHALL NOT
+require inventing a native review or bypassing a legacy unsupported conversion.
+An agent-filed proposal instead requires the authorized human's explicit
+initial scope decision through the trusted private request boundary.
+Labels, assignment, structural validation, agent reviews, mutable issue text
+or an unauthenticated author declaration alone MUST NOT authorize either route.
 Approval of bounded discovery/design MUST NOT imply build or deployment
 authority, and changed scope or revision SHALL invalidate affected prior grants.
 
@@ -75,6 +114,11 @@ authority, and changed scope or revision SHALL invalidate affected prior grants.
 - **WHEN** an agent-created issue requests investigation or implementation without an authorized human decision
 - **THEN** new source access, discovery, design, build and deployment are denied
 - **AND** permitted proposal creation alone does not move the request into an executable state
+
+#### Scenario: An authorized human files a solution issue
+- **WHEN** trusted GitHub ingestion authenticates the eligible human author and exact issue revision and the installed bounded intake policy admits the request
+- **THEN** analysis and draft specifications start without a second initial approval click
+- **AND** building, merging, deployment, data writes and new permissions are not authorized
 
 #### Scenario: Initial approval covers discovery but not building
 - **WHEN** an authorized human approves one exact bounded discovery revision
@@ -91,15 +135,16 @@ authority, and changed scope or revision SHALL invalidate affected prior grants.
 - **THEN** the execution is rejected as a request mismatch
 
 ### Requirement: Native approval jobs execute in trusted public control
-On GitHub Free, required-reviewer jobs SHALL execute in the installation's
-public control repository. The system MUST verify designated human reviewers,
+For actions requiring a separate native approval, on GitHub Free required-reviewer
+jobs SHALL execute in the installation's public control repository. The system
+MUST verify designated human reviewers,
 trusted workflow/ref restrictions, and prevention of administrative bypass
 before enabling execution. Agents MUST NOT administer these protections.
 
 #### Scenario: A private caller imports a public workflow
 - **WHEN** a private workflow calls a public reusable workflow
 - **THEN** this alone does not count as a public control approval gate
-- **AND** no worker is authorized without the actual protected control run
+- **AND** no worker for an action requiring that gate is authorized without the actual protected control run
 
 #### Scenario: Control protection is weakened
 - **WHEN** reviewers, visibility, trusted refs, or bypass settings diverge from policy
@@ -117,8 +162,8 @@ before enabling execution. Agents MUST NOT administer these protections.
 - **WHEN** the current native history does not attribute reviews to the requested rerun attempt
 - **THEN** the bounded verifier rejects reruns and requires a newly registered run and request
 
-#### Scenario: An API cannot prove a mandatory protection
-- **WHEN** administrative bypass, reviewer credential provenance, or federation cannot be verified
+#### Scenario: An API cannot prove a remaining mandatory protection
+- **WHEN** administrative bypass or federation cannot be verified
 - **THEN** read-only observations do not become an execution grant
 - **AND** no caller-provided boolean clears that unsupported boundary
 

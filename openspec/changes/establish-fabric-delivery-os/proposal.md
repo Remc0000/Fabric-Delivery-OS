@@ -51,6 +51,12 @@ proof and Fabric delivery remain unsupported.
   installation control plane, and private solutions.
 - Define issue-to-specification, approved build, separately approved stage
   deployments, user acceptance, feedback, and delivery evidence.
+- Automatically admit authenticated authorized-human issues to bounded analysis
+  and draft specifications under installed project policy, without another
+  initial approval click; retain later build, merge and deployment decisions.
+- Use explicit GitHub-account approval for those later human decisions without
+  supplemental WebAuthn, a dedicated security key or login-method attestation;
+  preserve native protection and immutable request bindings.
 - Permit allowed sanitized agent-filed proposals from already authorized
   observations, with no new access/work authority until an authorized human
   approves the exact first substantive scope/revision; preserve later gates.
