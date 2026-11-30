@@ -118,6 +118,10 @@ Existing reference material uses the following display names for intended
 specializations. They are not deployed services, identity grants, installed
 skill bundles or a promise of eight concurrent agents.
 
+![Fabric Delivery OS delivery crew with specification, architecture, build, review, deployment, observation and knowledge roles](docs/images/delivery-team.png)
+
+*Concept artwork; the table below defines the documented personas.*
+
 | Display name | Responsibility |
 | --- | --- |
 | Bob | Coordinate bounded work, dependencies and status |
