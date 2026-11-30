@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "profile_id": "synthetic-wendy-specification-not-installed",
+  "version": "v1",
+  "role_id": "discover",
+  "selections": [
+    {
+      "ref": {
+        "source_id": "demo",
+        "skill_id": "specification-guidance"
+      },
+      "revision": null
+    }
+  ]
+}

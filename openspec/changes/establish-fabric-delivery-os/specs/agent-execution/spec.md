@@ -37,6 +37,27 @@ replace human acceptance or perform autonomous deployment.
 - **THEN** it distinguishes documented target capabilities from installed and authenticated runtime capabilities
 - **AND** validation and agent review remain evidence rather than human authorization
 
+### Requirement: Agent guidance is operator-configurable and run-bound
+An operator SHALL be able to edit a role's instruction text and its ordered
+allowed skill selections without changing agent implementation code.
+Instruction text SHALL be represented by the existing runtime `instructions`
+field; separate Markdown authoring files MAY be imported through the typed API.
+Skill selection SHALL use the existing role profile/policy/resolver contract.
+Documentation SHALL distinguish these supported inputs from unimplemented live
+skill loading, automatic file reload and tool execution. Edited guidance SHALL
+produce new configuration/skill bindings for a subsequent separately reviewed
+run, never modify an existing approved request or grant tool/IAM authority.
+
+#### Scenario: An operator improves an agent's instructions
+- **WHEN** an operator imports edited UTF-8 guidance into a new runtime configuration
+- **THEN** the existing runtime validates it and its worker digest changes
+- **AND** already approved or running requests retain their original bindings
+
+#### Scenario: A profile selects an unapproved skill
+- **WHEN** the edited profile adds a skill outside its allowed policy
+- **THEN** resolution is denied instead of downloading or enabling the skill
+- **AND** the edit grants no tools, human approval or deployment authority
+
 ### Requirement: Workers have no ambient authority
 Agent tasks SHALL run in isolated, clean execution environments without human
 tokens, control-plane credentials, deployment credentials, inherited host

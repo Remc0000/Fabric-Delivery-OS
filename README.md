@@ -144,6 +144,9 @@ reviewed and pinned through the
 [role/skill policy and immutable snapshot mechanism](docs/offline-role-skills.md).
 An available assistant skill is not automatically an installed OS capability.
 
+**Want to tune an agent?** [Edit its instructions and selected skills](docs/agent-configuration.md)
+using text/JSON files, with an editable Wendy example and explicit current limits.
+
 **Names are not security identities.** Requests and evidence must retain their
 configured role/profile and immutable bindings; changing a nickname grants no
 rights and cannot change a reviewed run. Builders do not approve their own
