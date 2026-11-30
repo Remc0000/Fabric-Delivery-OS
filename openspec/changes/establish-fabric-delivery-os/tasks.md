@@ -18,6 +18,23 @@ task count, not platform readiness, execution authority or release acceptance.
 Open PR work is labeled explicitly. Private identifiers/configuration and
 detailed installation evidence remain in the private solution.
 
+## Human software review and pending main integration (2026-11-30)
+
+The human merged PR #28 into `main` at
+`08d42d4e3adbdf99c915955b43318be4ede41a7b`, then reviewed and merged PR #29
+through #36 into predecessor branches. Those later merges accept their
+bounded software but do not update `main`. This separate integration branch
+preserves the exact approved PR #36 source/tests/dependencies/scripts and
+records only the changed acceptance status. Its PR still requires human merge.
+Historical "unaccepted" and pending-human statements elsewhere in this
+checklist describe their original proof snapshots, not a live activation.
+
+- [x] I.1 Record human software acceptance of [PR #29](https://github.com/Remc0000/Fabric-Delivery-OS/pull/29), [#30](https://github.com/Remc0000/Fabric-Delivery-OS/pull/30) and [#31](https://github.com/Remc0000/Fabric-Delivery-OS/pull/31): scope/enrollment/browser, ceremony state and delegated operator verification.
+- [x] I.2 Record human software acceptance of [PR #32](https://github.com/Remc0000/Fabric-Delivery-OS/pull/32) and [#33](https://github.com/Remc0000/Fabric-Delivery-OS/pull/33): reusable offline verification and bounded issue observation.
+- [x] I.3 Record human acceptance of [PR #34](https://github.com/Remc0000/Fabric-Delivery-OS/pull/34) installation documentation and [#35](https://github.com/Remc0000/Fabric-Delivery-OS/pull/35)/[#36](https://github.com/Remc0000/Fabric-Delivery-OS/pull/36) fixed HTTP/key-observer software.
+- [ ] I.4 Human review and merge the separate exact-approved-snapshot integration PR into `main`; branch merges alone do not complete this.
+- [ ] I.5 Separately review and integrate successors PR #37 through #40; none is accepted by this PR.
+
 ## Delivery priority requested for 2026-11-30 17:00
 
 The human's target is the full Delivery OS, with Teams explicitly nice-to-have
@@ -47,6 +64,8 @@ records out of models/public artifacts and retain exact plan/security gates.
   - [x] A.2.2 Build the exact human-accepted PR #27 aggregate wheel in a frozen checkout; verify 27 packaged Python files and a fresh offline CP313 installation with 12 focused installed cases. New state stayed on D: using an existing venv/base interpreter; no patched live-host, CP314 venv or authority proof is implied.
   - [x] A.2.3 Separately package unaccepted optional-unit commit `26acddcf4ad9a96b3120aacbc1bbfc0d3911a5a9`; verify all 33 Python files, 38 RECORD entries and eight installed cases with a retained parent harness. Preserve the accepted artifact and distinguish the original conversation-only report; no human acceptance, patched host or live authority is implied.
   - [x] A.2.4 Separately package reviewed consent-state commit `79636de9e572e6bbe37697387c6b2e4ba16f8ecd`; match all 35 Python files and 40 RECORD entries and verify 17 installed cases with retained source/logs. Preserve prior artifacts and all human, patched-host and live authority gates.
+  - [x] A.2.5 Verify exact unaccepted aggregate code commit `7b8b720cc7c0c8aafd7ec2de15bf7d6f7769919a`: all 42 Python files/seven packages/47 RECORD entries match frozen/wheel/install; all 37 offline test modules pass 548 cases with runtime and authority extras present and zero skips. Retain failed harness receipts, source/checkout-child limitations and no live acceptance claim.
+  - [x] A.2.6 Accept the separate reusable exact installed verification runner through human PR #32 merge on 2026-11-30. Exact frozen `93cfe9a` code passed all 553 cases/38 modules with zero skips and actual immutable-evidence refusal; all 42 installed Python files/47 RECORD entries matched. `main` integration remains separate; no installer, sandbox or live acceptance is implied.
 - [ ] A.3 Reconcile private Dev Silver inputs, current Bronze/target baseline, bounded create-only execution and independent validation.
   - [x] A.3.1 Execute one separately permitted manual-owner read-only baseline and independently bind its notebook exit to the exact definition, job, plan and batch. All ten declared pinned Bronze checks passed; Silver remained absent. Original SQL fidelity, source semantics and native agent authority remain unproven.
   - [ ] A.3.2 Prepare and separately verify bounded create-only schema/load execution and independent Silver validation; the read-only baseline does not complete this step.
@@ -85,10 +104,24 @@ or grant issuance. Keep current native conversion denials and ledger APIs intact
 - [x] W.2 Build and verify the optional external schema/cryptographic-verifier unit with SDK-free base imports and no live issuer, CLI or grants; 24 focused and 53 unchanged native/OIDC cases passed, and independent static security review found no high-confidence vulnerabilities. Human review and live evidence remain separate.
 - [ ] W.3 Separately integrate authenticated scope/ingress, durable challenge/decision/import state and exact legacy handoff; no typed declaration or Boolean grants authority.
   - [x] W.3.1 Implement only the separate control-dispatch metadata/once-attempt unit with exact returned-run bindings and synthetic no-replay proof; 13 focused cases passed on complete test runtimes and independent static security review found no high-confidence vulnerabilities. It does not authenticate admission, issue grants or activate the native flow.
+    - [x] W.3.1.1 Add the separate [fixed control HTTP transport](../build-fixed-control-http-transport/tasks.md) and ten synthetic requests/urllib3-response/durable-intent cases with zero guarded parent network/authority/model effects. Exact allowlists and existing unknown/burn behavior remain; implementation review, actual wire/App/clock/host/admission provenance and live acceptance remain separate.
   - [x] W.3.2 Implement and verify separate consent-only durable challenge/decision/counter state with independent signed-context re-verification during consumption. Nine focused cases passed, including exact schema-drift refusal; independent static security review and narrow fix confirmation found no high-confidence vulnerabilities. Fresh scope consumption remains unsupported; this is not authenticated ingress, an issuer or a legacy-ledger transaction.
+  - [x] W.3.3 Add separately reviewed fresh-scope verification against the actual locked pre-counter, with expiry caps and exact Chromium client-data compatibility. Forty-five focused cases passed and independent static/narrow reviews found no high-confidence vulnerabilities. Historical counter semantics remain unchanged; scope storage, authenticated admission and grants are not supplied.
+  - [x] W.3.4 Verify enrollment creation plus independently signed, creation-bound confirmation as read-only key/counter evidence; nine focused and three import cases passed and independent static/narrow review found no high-confidence vulnerabilities. Unattested counters and protocol flags do not prove hardware custody, human assignment, authentic enrollment or initial store bootstrap.
+    - [x] W.3.4.1 Supply pure browser transport serializers preserving opaque response bytes and exact creation JSON, with three focused Node cases and strict specifications. No ceremony, server or authenticated enrollment is supplied.
+  - [x] W.3.5 Accept separate schema-2 local enrollment/scope/consent lineage through human PR #30 merge on 2026-11-30. Thirty focused state/legacy/import/actual-Node-crypto cases and clean independent static review remain separate evidence; `main` integration, authentic roots/ingress/operators and grants remain open.
+  - [x] W.3.6 Accept separate delegated operator-token software through human PR #31 merge on 2026-11-30. Eight actual synthetic RSA cases cover exact Entra v2 custom-API/tenant/browser/immutable subject/purpose/time bindings. `main` integration, authenticated key/policy provenance, live apps/sessions/GitHub mapping and host admission remain separate.
+    - [x] W.3.6.1 Supply the separate [fixed Entra public-key acquisition adapter](../build-fixed-entra-signing-keys/tasks.md): ten new synthetic response/issuer/freshness/drift/RSA integration cases and eight unchanged operator cases passed with zero parent guarded effects. Public pins and constructed snapshots do not authenticate policy, live identity or admission; all human/host/session/issuer gates remain.
 - [ ] W.4 Obtain human implementation review and real enrollment, identity, policy, hosting/isolation and live acceptance evidence.
 
 ## Authorized private Azure agent host continuation (2026-11-29)
+
+The separate [bounded private issue-observation checklist](../build-bounded-issue-capture/tasks.md)
+tracks a GET-only software continuation over the existing client. Fourteen
+synthetic HTTP cases cover exact private route/identity/window/size/drift
+bindings. It produces inert normalized data only; live capture, first substantive
+human scope, registry/grant integration and implementation acceptance remain
+separate. It does not complete native admission or authorize source/model access.
 
 The human selected an own private Azure host using Foundry models, not a
 Fabric App or Foundry Hosted Agent. The separate
@@ -222,6 +255,7 @@ authorizes activation.
 
 - [ ] 3.1 Confirm the Python/Agent Framework and Foundry integration with pinned dependencies; verify configured model authentication without human session reuse or provider fallback.
   - [x] 3.1.1 Provision the separately authorized private Azure foundation with private preservation evidence; no deployed/called model or active Agent Framework runtime is implied.
+  - [x] 3.1.2 Verify only local ordinary patched CPython 3.14.10 venv/INSTALL compatibility and exact `0e04dd3` 567-case installed proof, plus actual default START exit 3/live-blocked. See [the retained scope](../../../docs/ordinary-runtime-installation-proof.md); this is not configured live authentication or an Azure host.
 - [ ] 3.2 Implement trusted harness and separate untrusted code execution; verify generated code cannot access harness credentials, host identity endpoints, deployment identity, or shared privileged state.
 - [ ] 3.3 Implement bounded role-based GitHub/Fabric tools; verify out-of-scope targets, control repository writes, and permission changes are refused outside the model.
 - [ ] 3.4 Implement cancellation, finite execution bounds, and private error reporting; verify an exhausted or interrupted task never reports success.

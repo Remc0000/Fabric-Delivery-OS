@@ -33,6 +33,18 @@ This does not prove INSTALL with an ordinary 3.14 venv, live authentication or a
 deployed host. The embeddable test stage is not a supported substitute for the
 ordinary Python/venv installation required below.
 
+A subsequent [ordinary patched-runtime proof](ordinary-runtime-installation-proof.md)
+used the authentic PSF standard CPython 3.14.10 AMD64 ZIP, not the embeddable
+stage, and the unchanged INSTALL with compatible approved wheels. The exact
+`0e04dd3` candidate passed all 567 installed cases/39 modules and actual default
+START returned exit 3/live-blocked with unchanged empty synthetic stores.
+This closes only the demonstrated local ordinary-venv/software compatibility
+gap; private Azure hosting, native authority and live acceptance remain open.
+The [private offline kit](offline-patched-host-kit.md) subsequently packaged
+these verified inputs with only relative inventory names. A fresh kit-only
+installation matched the prior tested bytes/versions; no public release,
+second-adopter acceptance or actual host activation is claimed.
+
 ### Accepted aggregate package evidence
 
 The human-accepted PR #27 revision

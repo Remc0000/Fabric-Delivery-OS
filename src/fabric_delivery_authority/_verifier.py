@@ -6,7 +6,7 @@ implemented. Pinned roots and authentic current state remain host prerequisites.
 
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass, fields
+from dataclasses import asdict, dataclass, fields, replace
 import hashlib
 from importlib.metadata import version
 import re
@@ -478,8 +478,30 @@ def _assertion(
         raise AuthorityDenied("authority_webauthn_denied") from None
 
 
-def _scope(bundle: ScopeVerificationBundle, ctx: AuthorityContext, state: dict) -> tuple:
+def _fresh_scope(ctx: AuthorityContext, state: dict, seal: dict, evidence: dict) -> None:
+    # Fresh contract: the caller's locked stored counter k is BOTH the prior
+    # and current context count. No post-assertion count is ever accepted.
+    _denied("authority_counter_denied", ctx.prior_scope_sign_count == ctx.current_sign_count)
+    challenge, run = state["scope_challenge"], state["run_link"]
+    request, manifest = state["registry_request"], state["registry_request"]["manifest"]
+    _denied("authority_replayed", not {
+        challenge["challenge_id"], _hash(challenge), evidence["scope_payload"]["upload_id"],
+    } & ctx.used_ids)
+    _window(challenge["created_at"], challenge["expires_at"], ctx.now, ctx.clock_uncertainty_seconds)
+    _denied("authority_binding_mismatch", (
+        run["request_id"], run["registry_digest"], run["manifest_digest"],
+        run["scope_evidence_digest"], run["workflow_digest"],
+    ) == (
+        manifest["request_id"], _hash(request), _hash(manifest),
+        _hash(evidence), manifest["control_workflow_digest"],
+    ))
+    _denied("authority_expired", challenge["created_at"] <= evidence["verified_at"] <= seal["created_at"] <= run["dispatched_at"] <= run["registered_at"] <= ctx.now - ctx.clock_uncertainty_seconds)
+    _denied("authority_expired", ctx.now + ctx.clock_uncertainty_seconds < run["expires_at"])
+
+
+def _scope(bundle: ScopeVerificationBundle, ctx: AuthorityContext, state: dict, *, fresh: bool = False) -> tuple:
     _denied("authority_invalid_record", type(bundle) is ScopeVerificationBundle)
+    _denied("authority_invalid_context", type(fresh) is bool)
     policy = _policy(bundle.policy_jws, ctx, state)
     enrollment = _enrollment(bundle.enrollment_jws, ctx, state, policy)
     seal = _signed("input_seal", bundle.input_seal_jws, ctx, state)
@@ -518,11 +540,16 @@ def _scope(bundle: ScopeVerificationBundle, ctx: AuthorityContext, state: dict) 
     _denied("authority_expired", ctx.now + ctx.clock_uncertainty_seconds < seal["expires_at"] <= evidence["expires_at"] <= payload["expires_at"] <= min(
         manifest["expires_at"], policy["expires_at"], enrollment["expires_at"], policy["budget"]["expires_at"],
     ))
+    if fresh:
+        _fresh_scope(ctx, state, seal, evidence)
     count = _assertion(
         evidence["assertion"], state["scope_challenge"], payload, "FDO/scope/v1",
         enrollment, policy, evidence["verified_at"], ctx.prior_scope_sign_count,
     )
-    _denied("authority_counter_denied", count <= ctx.current_sign_count)
+    if fresh:
+        _denied("authority_counter_denied", count > ctx.current_sign_count)
+    else:
+        _denied("authority_counter_denied", count <= ctx.current_sign_count)
     return policy, enrollment, seal, evidence, count
 
 
@@ -711,6 +738,51 @@ def verify_scope(bundle: ScopeVerificationBundle, context: AuthorityContext) -> 
         state = _context(context)
         policy, enrollment, seal, _, count = _scope(bundle, context, state)
         return _evidence("scope", seal, policy, enrollment, context, count)
+    return _run(operation)
+
+
+def verify_fresh_scope(bundle: ScopeVerificationBundle, context: AuthorityContext) -> AuthorityEvidence:
+    """Verify a NEW signed scope assertion against a locked pre-assertion counter.
+
+    Parameters
+    ----------
+    bundle : ScopeVerificationBundle
+        Completed signed policy, enrollment, input seal, scope evidence and
+        exact input bytes. A pending unsigned scope is not accepted.
+    context : AuthorityContext
+        Externally authenticated current snapshot whose ``prior_scope_sign_count``
+        and ``current_sign_count`` both equal the caller's locked stored counter
+        ``k``, plus the exact stored live scope challenge and current run link.
+
+    Returns
+    -------
+    AuthorityEvidence
+        Execution-disabled ``fresh_scope`` evidence with the verified counter
+        ``n > k``. Nothing is persisted, burned or granted.
+
+    Raises
+    ------
+    AuthorityDenied
+        Closed counter, signature, binding, freshness, replay or WebAuthn denial.
+
+    Notes
+    -----
+    Historical ``verify_scope`` semantics are unchanged. The caller must hold
+    its store lock, persist ``n`` and burn identifiers itself; context, pin,
+    clock and stored counter authenticity remain external prerequisites.
+    """
+    def operation():
+        state = _context(context)
+        policy, enrollment, seal, _, count = _scope(bundle, context, state, fresh=True)
+        result = _evidence("fresh_scope", seal, policy, enrollment, context, count)
+        run = state["run_link"]
+        return replace(result, expires_at=min(
+            result.expires_at,
+            min(
+                state["scope_challenge"]["expires_at"], run["expires_at"],
+                run["dispatched_at"] + policy["native_max_run_age_seconds"],
+            ) - context.clock_uncertainty_seconds,
+        ))
     return _run(operation)
 
 

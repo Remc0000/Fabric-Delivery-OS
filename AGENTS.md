@@ -1,5 +1,17 @@
 # Working agreement
 
+## Human-reviewed stack integration (2026-11-30)
+
+The human merged PR #28 into `main`, then reviewed and merged PR #29 through
+#36 into their predecessor branches. This accepts those bounded software
+slices, not live execution or integration into `main`. The separate
+`feat/integrate-approved-pr29-36` branch reconciles the equivalent PR #28
+squash ancestry while preserving the exact approved PR #36 source, tests,
+dependencies and scripts. Its additional changes record genuine software
+acceptance in the checklists; its PR still requires human review and merge.
+PR #37 through #40 remain separate, unaccepted successors. Preserve all
+authenticator, context, host, issuer, deployment, risk and budget gates.
+
 ## Latest operational authorization (2026-11-29)
 
 The human now explicitly permits deploying and using Azure resources for this
@@ -58,13 +70,25 @@ Do not manufacture those facts or add model-facing signing/grant interfaces.
 Required deployment/security gates and the latest private budget/expiry remain.
 
 The separate control run-link software accepts only offline metadata and an
-externally supplied trusted-service transport boundary. No authenticated
-admission or live transport ships. Preserve its one-attempt durable intent,
+externally supplied trusted-service transport boundary. The optional concrete
+fixed control HTTP adapter is tested with ten synthetic response/intent cases;
+no authenticated admission or actual live dispatch is proved. Preserve its
+exact contract/header/canonical opaque body allowlist, no ambient auth/proxy/
+cookie/redirect/retry, bounded raw response and lazy import. Its direct send
+is privileged/stateless; only the existing store supplies durable once-intent.
+Clock checks are not hard cancellation. Keep App/provider/host/identity/live
+acceptance separate and preserve the one-attempt durable intent,
 exact returned-run binding and refusal of lookup/adoption/retry after an
 ambiguous dispatch. Caller declarations and execution-disabled receipts are
 not installation authentication, native approval, grants or worker activation.
 Keep this optional package out of model/base CLI paths and review it separately
 before any live integration.
+Exact `963097a` later passed all 577 installed CP314 cases/40 modules with
+46 Python files/nine packages/51 RECORD entries matched and unchanged.
+Independent static review found no high-confidence exploitable vulnerabilities;
+separate installed lazy import proved no socket/requests/model SDK loading.
+Preserve the full-suite parent/loopback/source-child/synthetic API distinctions,
+whole-wheel optional-package binding and every genuine human/live gate.
 
 The separate durable approval-state continuation is consent-only. Preserve
 independent cryptographic re-verification at consumption, exact stored challenge
@@ -79,6 +103,119 @@ focused cases passed. Human implementation and live acceptance remain separate.
 Needed installed skill-reference reads and skill updates on C: are permitted.
 Do not update skills merely to bypass gates or perform unrelated changes.
 All project work, packages, artifacts, temporary files and caches stay on D:.
+
+The isolated fresh-scope/enrollment software adds read-only verification, not a
+new issuer or live enrollment. Fresh scope requires the actual locked
+pre-counter and preserves historical verification semantics; its output cannot
+replace durable scope consumption. Enrollment creation is unattested and only
+the separate raw-creation-bound signature proves key possession and a candidate
+counter. Hardware, custody, human identity and initial counter state remain
+unknown. Preserve raw client data, accept only the exact known Chromium GREASE
+member, and keep all cross-origin/unknown-field denials. Browser transport
+helpers normalize outer JSON only and initiate no ceremony or server.
+
+The successor ceremony-state software is a separately identified schema-2
+optional local store, not a live enrollment service. Persist both store-generated
+enrollment nonces and exact creation bytes before presentation. Reverified
+confirmation creates an inactive candidate, never an automatic enrollment
+statement or active counter. A later exact root-signed enrollment must bind its
+evidence/key/assignment/initial count, and complete run-linked fresh scope
+verification must establish/advance the counter inside the lock. Pre-dispatch
+nonce preparation accepts only inert proposed records and invents no seal, run
+or OIDC context. Consent must reverify its exact locally committed spent scope
+predecessor inside the same transaction, without clearing replay IDs. Preserve
+schema-1 behavior, fixed identities, one counter, permanent burns and storage
+quarantine; no migration, rotation, recovery, signer, grant/import or model tool.
+The thirty focused cases are ordinary synthetic evidence, not authenticated
+ingress, human/root custody, host isolation or live acceptance.
+
+The separate operator-access primitive verifies only Microsoft Entra v2
+delegated custom-API tokens under externally supplied exact RSA/policy pins.
+Preserve exact tenant/issuer/API audience/browser actor/immutable subject and
+purpose scopes, raw signatures, bounded parsing and conservative integer times.
+It returns execution-disabled digests, never raw tokens or identity, and remains
+lazy and outside core/model/CLI paths. Eight synthetic RSA cases are not live
+Microsoft key provenance, API registration/consent, healthy clocks, browser
+sessions/CSRF, GitHub identity mapping, WebAuthn intent/custody or grant issuance.
+Do not substitute Graph/Fabric tokens or mutable names for this API identity,
+or add live acquisition/listeners/authority through these typed declarations.
+
+The separate optional Entra signing-key observer supplies only bounded public
+pins through exact anonymous commercial GUID-tenant v2 metadata/keys GETs.
+Preserve metadata->keys->keys->metadata selected consistency, exact issuer
+binding and configured-GUID substitution of Microsoft's literal key-issuer
+template; no token-directed URLs/common/appid/foreign key selection. Keep Date/
+Age/body/time limits, zero ambient auth/proxy/cookies/redirect/retry/cache/
+fallback and lazy imports. Ten new and eight unchanged real synthetic RSA/
+HTTP cases are not a live key fetch or accepted policy/host/clock/session.
+Do not promote a constructed snapshot/pin receipt to admission or authority,
+extend key expiry or modify existing operator/core/CLI paths.
+Exact `d31adcb` subsequently passed all 587 installed ordinary CP314 cases/
+41 modules with all 48 Python files/ten packages/53 RECORD entries matched
+and unchanged. Separate installed lazy import and clean independent static
+review retain the full-suite parent/loopback/source-child/synthetic API and
+whole-wheel optional-package boundaries, without clearing human/live gates.
+
+The exact unaccepted aggregate code commit `7b8b720` subsequently passed all
+37 existing offline test modules: 548 installed cases, zero failures/errors/
+skips, with both runtime and authority extras present. All 42 Python files
+matched frozen/wheel/install bytes. Preserve the separate source-boundary
+children, checkout scripts/Node assets, failed harness receipts and parent-only
+outbound guards with Windows loopback IPC. Synthetic grant/dispatch/model APIs
+were intentionally exercised; do not claim zero such API calls or live authority.
+CPython 3.13 in this proof remains offline-only, not the required patched host.
+
+The separate reusable offline verification script requires explicit clean
+frozen code, actual wheel/hash, matching installed bytes/pins, real fixtures and
+new D: evidence. It is not an installer, release gate, cloud service or sandbox.
+Preserve hash/RECORD/path/root/reparse/refusal checks, no acquisition/adoption,
+credential scrubbing and honest parent/child/source/loopback boundaries. Runtime
+tests intentionally exercise synthetic grant/model APIs; no zero-call claim.
+Execute only reviewed trusted tests in the shared host and retain failed receipts.
+Exact frozen runner commit `93cfe9a` passed the full 553-case/38-module suite in
+a distinct installed runtime/authority environment, zero failures/errors/skips,
+with all 42 Python files/47 RECORD entries matched and unchanged. The actual CLI
+also refused existing evidence without changing its files or modification times.
+Human acceptance and live gates remain separate from this software evidence.
+
+The separate bounded issue observer is software-only and tested with synthetic
+HTTP. Reuse the existing fixed-origin GET client; require exact explicit private
+owner/repository IDs/names, open non-PR route/number/global ID, four-read selected
+consistency and bounded observation time/size. Return only private normalized
+data and an inert digest receipt. Preserve core snapshot/client/intake APIs.
+The observer is stateless: no durable burns, polling, listener, token minting,
+registry/human-scope/grant conversion, model call or worker activation. User/Bot
+metadata and matching reads do not authenticate first substantive human scope,
+atomic history, token/App/policy/clock/host provenance or live use. Keep payloads
+private and outside model/framework logs; live capture remains separately gated.
+The exact frozen `0e04dd3` candidate passed 567 installed cases/39 modules with
+all 44 Python files/eight packages/49 RECORD entries matched, zero failures/
+errors/skips and unchanged bytes/installed paths. Whole-suite synthetic API
+calls and frozen source/script/Node children remain distinct from the fourteen
+focused cases' zero parent guarded effects. CPython 3.13 proof is offline-only.
+
+A later ordinary patched-runtime proof uses the authenticated PSF standard
+CPython 3.14.10 AMD64 ZIP, not an edited embeddable distribution. Authentic
+publisher hash/signatures and actual venv/ensurepip were verified; unchanged
+INSTALL succeeded in a fresh D: destination using retained ABI-compatible
+SDK wheels. Preserve the first completed install and faulty two-line-output
+recorder rather than deleting/adopting them. Exact `0e04dd3` again passed all
+567 installed cases/39 modules in ordinary CP314 with unchanged bytes/paths.
+Only one missing CP314 cbor2 wheel was acquired from the approved protected
+feed under its exact advertised hash, no CP313 native reuse or public fallback.
+Actual default START exits 3/live-blocked and leaves empty synthetic stores
+unchanged. This proves local software compatibility, not a deployed trusted
+Azure host, real authentication, native+WebAuthn grants, live input or execution.
+
+A subsequent private offline kit stages only the verified standard runtime ZIP,
+exact framework wheel, 38 deduplicated ABI-compatible wheels and unchanged
+INSTALL/START scripts: 42 inventory files plus relative-path manifest, inert/
+unaccepted/not-host-ready. Exclude configuration, credentials, ledgers, source
+rows, mappings and raw logs. Actual fresh kit-only installation matches all
+44 Python files/eight packages/49 RECORD entries and prior distribution versions.
+Do not count that byte/metadata proof as another 567-case suite run or a second
+adopter/live release. Preserve private provenance, fixed hashes and every
+installation/security/authority/cost gate; no upload/service/source/model effect.
 
 The human's delivery target is the full OS by 2026-11-30 17:00; Teams is optional
 and must not delay the critical path. A separately approved activation assessment
