@@ -1,5 +1,17 @@
 # Working agreement
 
+## Human-reviewed stack integration (2026-11-30)
+
+The human merged PR #28 into `main`, then reviewed and merged PR #29 through
+#36 into their predecessor branches. This accepts those bounded software
+slices, not live execution or integration into `main`. The separate
+`feat/integrate-approved-pr29-36` branch reconciles the equivalent PR #28
+squash ancestry while preserving the exact approved PR #36 source, tests,
+dependencies and scripts. Its additional changes record genuine software
+acceptance in the checklists; its PR still requires human review and merge.
+PR #37 through #40 remain separate, unaccepted successors. Preserve all
+authenticator, context, host, issuer, deployment, risk and budget gates.
+
 ## Latest operational authorization (2026-11-29)
 
 The human now explicitly permits deploying and using Azure resources for this

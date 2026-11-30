@@ -11,6 +11,23 @@ humans decide what may be built, merged, and deployed.
 **There is no complete runnable platform or released installer.** Cloning this
 repository does not start agents, configure approvals, or provision resources.
 
+### Reviewed software versus integration
+
+On 2026-11-30 the human reviewed and merged PR #29 through #36 into their
+predecessor branches. Their bounded software is accepted, but those merges
+did not put it in `main`. This integration branch preserves the exact approved
+PR #36 source, dependencies, tests and scripts; only acceptance documentation
+is updated. Its aggregate code remains byte-matched to the retained 587-case
+installed CP314 proof. This is not a new test run or live acceptance.
+
+Review and merge the integration PR targeting `main` before continuing the
+remaining PR #37 through #40 chain. Do not merge a successor into an obsolete
+predecessor branch and assume it reached `main`. Reconcile its ancestry and
+check its actual `main` diff before the next human merge. Historical "in review"
+labels and pending-human statements below describe the earlier evidence
+snapshots; the current bounded acceptance is recorded in the
+[OpenSpec checklist](openspec/changes/establish-fabric-delivery-os/tasks.md).
+
 The [OpenSpec task checklist](openspec/changes/establish-fabric-delivery-os/tasks.md)
 separates completed bounded components from unfinished live integration and
 labels work still in review. Its raw checkbox percentage is not an end-to-end

@@ -40,7 +40,9 @@ output and the unchanged root checkout. It is not an attestation.
       control restores the prior grammar and must fail the acceptance case.
 
 ## 4. Outside this unit
-- [ ] 4.1 Independent review and explicit human software acceptance.
+- [x] 4.1 Independent review and explicit human software acceptance through
+      [PR #29](https://github.com/Remc0000/Fabric-Delivery-OS/pull/29) on
+      2026-11-30; predecessor-branch merge, with `main` integration separate.
 - [ ] 4.2 Store integration under lock, durable counter/replay burn.
 - [ ] 4.3 Authenticated current context/pins, initial credential bootstrap and
       enrollment issuance; live integration.

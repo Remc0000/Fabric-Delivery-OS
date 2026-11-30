@@ -32,6 +32,8 @@ model, cloud, commit or push.
 
 ## 4. Separate later gates
 
-- [ ] 4.1 Independent review and human acceptance of this unit.
+- [x] 4.1 Independent review and human acceptance of this unit through
+  [PR #29](https://github.com/Remc0000/Fabric-Delivery-OS/pull/29) on
+  2026-11-30; predecessor-branch merge, not live enrollment or `main` integration.
 - [ ] 4.2 Reviewed operator/store integration, credential uniqueness and counter bootstrap.
 - [ ] 4.3 Genuine human enrollment, authenticator custody, root custody and approval evidence.

@@ -5,4 +5,4 @@
 - [x] 1.4 Require exact spent scope predecessor within consent transactions and preserve separate permanent replay domains.
 - [x] 1.5 Document candidate/root/current-context boundaries, unsupported migration/recovery and no grant/transport/live activation.
 - [x] 1.6 Retain thirty focused synthetic state/legacy/import/real-transport cases with no failures/errors/skips, source hashes and actual logs/harness; strict contract validation passed. The earlier missing Node configuration failure is retained, not accepted proof.
-- [ ] 1.7 Obtain independent implementation/security review and human acceptance; no live readiness implied.
+- [x] 1.7 Obtain independent implementation/security review and human acceptance through [PR #30](https://github.com/Remc0000/Fabric-Delivery-OS/pull/30) on 2026-11-30; predecessor-branch merge, with `main` integration separate and no live readiness implied.
