@@ -213,6 +213,29 @@ distribution versions/paths matched the prior 587-case tested installation.
 Do not count another suite run, adopt the old kit or clear any human/live/
 host-ready flag. Keep all artifacts/configuration/proof private on D:.
 
+The separate private input-object continuation uses an input-only composition
+of reviewed state transactions with distinct schema/application/guard IDs.
+Preserve exact fixed-D paths, independently retained store/file identities,
+last-successful metadata/time snapshot pins,
+UTF-8/BOM/65536-byte/SHA/UUID4/time bounds, permanent request uniqueness,
+bounded reads and strict reference revalidation. It authenticates no input or
+human, signs no seal and exposes no authority operations. Existing dirty-guard/
+in-memory quarantine is not an atomic database/guard power-loss transaction:
+final guard-clear uncertainty can look healthy on disk, but original retained
+snapshot pins must deny adopting unknown committed rows. External successful
+outcome receipts/operator reconciliation remain required, with no automatic
+adoption/reset/recovery. Keep bytes/configuration/receipts private, caller APIs
+outside models/CLI, and genuine scope/seal/host/live acceptance separate.
+Fifteen focused synthetic cases passed with zero guarded parent socket/grant/
+freeze/enqueue/model calls; initial independent static review and a narrow
+snapshot-pin follow-up found no vulnerabilities. Input-store writes are
+intentional, not zero persistence or authenticated uploads.
+Exact `65c1570` subsequently passed 602 installed ordinary CP314 cases/
+42 test modules, all 50 Python files/11 packages/55 RECORD entries matching
+and unchanged. Separate installed lazy import loaded no HTTP/crypto/model SDKs
+and opened no sockets. Preserve full-suite loopback/source-child/synthetic API
+distinctions and whole-wheel optional-package binding; no live gate is cleared.
+
 The human's delivery target is the full OS by 2026-11-30 17:00; Teams is optional
 and must not delay the critical path. A separately approved activation assessment
 may read existing related project configuration and Azure/GitHub/Fabric metadata
