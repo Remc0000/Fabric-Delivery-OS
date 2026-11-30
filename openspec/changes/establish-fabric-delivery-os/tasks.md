@@ -236,6 +236,7 @@ authorizes activation.
 
 - [ ] 3.1 Confirm the Python/Agent Framework and Foundry integration with pinned dependencies; verify configured model authentication without human session reuse or provider fallback.
   - [x] 3.1.1 Provision the separately authorized private Azure foundation with private preservation evidence; no deployed/called model or active Agent Framework runtime is implied.
+  - [x] 3.1.2 Verify only local ordinary patched CPython 3.14.10 venv/INSTALL compatibility and exact `0e04dd3` 567-case installed proof, plus actual default START exit 3/live-blocked. See [the retained scope](../../../docs/ordinary-runtime-installation-proof.md); this is not configured live authentication or an Azure host.
 - [ ] 3.2 Implement trusted harness and separate untrusted code execution; verify generated code cannot access harness credentials, host identity endpoints, deployment identity, or shared privileged state.
 - [ ] 3.3 Implement bounded role-based GitHub/Fabric tools; verify out-of-scope targets, control repository writes, and permission changes are refused outside the model.
 - [ ] 3.4 Implement cancellation, finite execution bounds, and private error reporting; verify an exhausted or interrupted task never reports success.
