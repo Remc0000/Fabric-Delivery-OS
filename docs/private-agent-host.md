@@ -40,6 +40,10 @@ stage, and the unchanged INSTALL with compatible approved wheels. The exact
 START returned exit 3/live-blocked with unchanged empty synthetic stores.
 This closes only the demonstrated local ordinary-venv/software compatibility
 gap; private Azure hosting, native authority and live acceptance remain open.
+The [private offline kit](offline-patched-host-kit.md) subsequently packaged
+these verified inputs with only relative inventory names. A fresh kit-only
+installation matched the prior tested bytes/versions; no public release,
+second-adopter acceptance or actual host activation is claimed.
 
 ### Accepted aggregate package evidence
 

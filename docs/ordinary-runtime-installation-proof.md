@@ -74,3 +74,9 @@ human implementation review, source classification, cost envelope, exact
 infrastructure/security/risk decisions and live Silver acceptance remain
 separate. A patched shared local interpreter is not a trusted deployed host.
 No cloud resource, listener, agent, paid model call or Fabric operation started.
+
+The same verified inputs were subsequently staged into a [private relative-path
+offline kit](offline-patched-host-kit.md). A third fresh installation used only
+kit bytes and matched all installed Python/RECORD bytes and distribution versions
+from this full proof. That is input-portability evidence, not another 567-case
+run, a public release or acceptance of a second adopter.

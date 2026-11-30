@@ -62,6 +62,11 @@
   49 RECORD entries, zero failures/errors/skips and unchanged bytes/paths.
 - [x] 3.10 Verify actual default START exit 3/live-blocked on empty synthetic
   stores, unchanged bytes/no outputs; keep parent guards distinct from children.
+- [x] 3.11 Stage a private relative-path offline kit from verified unchanged
+  runtime/framework/38-wheel/script inputs, 42 inventory files plus inert manifest.
+- [x] 3.12 Verify fresh kit-only ordinary installation and exact prior-tested
+  44-file/eight-package/49-RECORD bytes plus distribution versions; not a second
+  adopter, release or another 567-case test run.
 
 ## 4. External prerequisites and separate live gates pending
 

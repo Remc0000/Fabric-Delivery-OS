@@ -99,3 +99,11 @@ ACL, identity, input, budget, approval and cloud prerequisites SHALL be explicit
 #### Scenario: Synthetic checks pass
 - **WHEN** main supplies actual fresh-install and synthetic test evidence
 - **THEN** only that evidence is recorded and remaining human/live gates stay open.
+
+#### Scenario: A private offline kit relocates verified software inputs
+- **WHEN** the verified ordinary runtime archive, exact wheel, ABI-compatible
+  approved wheels and unchanged scripts are staged with relative names and
+  complete inventory hashes into an inert private software kit
+- **THEN** no configuration, credential, ledger, source row, private mapping or
+  raw log is included, a fresh kit-only byte/metadata installation check remains
+  distinct from a repeated suite, and no release/adopter/live authority is inferred.
