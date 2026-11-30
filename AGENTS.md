@@ -58,8 +58,14 @@ Do not manufacture those facts or add model-facing signing/grant interfaces.
 Required deployment/security gates and the latest private budget/expiry remain.
 
 The separate control run-link software accepts only offline metadata and an
-externally supplied trusted-service transport boundary. No authenticated
-admission or live transport ships. Preserve its one-attempt durable intent,
+externally supplied trusted-service transport boundary. The optional concrete
+fixed control HTTP adapter is tested with ten synthetic response/intent cases;
+no authenticated admission or actual live dispatch is proved. Preserve its
+exact contract/header/canonical opaque body allowlist, no ambient auth/proxy/
+cookie/redirect/retry, bounded raw response and lazy import. Its direct send
+is privileged/stateless; only the existing store supplies durable once-intent.
+Clock checks are not hard cancellation. Keep App/provider/host/identity/live
+acceptance separate and preserve the one-attempt durable intent,
 exact returned-run binding and refusal of lookup/adoption/retry after an
 ambiguous dispatch. Caller declarations and execution-disabled receipts are
 not installation authentication, native approval, grants or worker activation.
