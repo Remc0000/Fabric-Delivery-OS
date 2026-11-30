@@ -67,6 +67,33 @@ SHA256 is `a42893eda7f3c2374ad84c3d57eeac7717b347c3b73bd3697bd7a44e08049765`.
 This is a new kit-only installation/byte proof, **not another 587-case suite run**,
 a second adopter, live identity, trusted Azure host or release acceptance.
 
+## Current complete software candidate (both earlier kits preserved)
+
+After the private input-object and signed scope/storage join continuations,
+a third immutable kit was staged for exact fully tested code
+`e68a537b1ecef354dddd0b51d4b35cf59ed8eec2`. Both earlier kits and proofs remain
+unchanged. Again **only the framework wheel changed among 42 inventory files**;
+all 38 vendor wheels, standard runtime and INSTALL/START script bytes match
+the preserved second kit. No acquisition, upload, private state/configuration
+or source data was added.
+
+Current manifest SHA256:
+`901315312f930da0f7165d27c6228c4b7d9546004eb48e97215ff5696fb6eaf2`.
+Whole framework wheel SHA256:
+`94526bfcddbfee3cd7c53c19fdda8e35a688a3f5d42de3836f22200a3c9333c8`.
+Execution, human-acceptance and deployed-host-ready flags remain false.
+
+A **fifth distinct fresh local proof installation** used only this new kit's
+standard runtime/scripts/wheels. Actual INSTALL succeeded and the 42 inventory
+hashes stayed unchanged. All **52 Python files/12 packages/57 RECORD entries**,
+distribution versions and installed module paths matched the separate exact
+**612-case/43-module** tested installation. Verification SHA256:
+`25783259188f7da9a9dbedac62a1498cf893a37b0090509c55f87abfab732519`.
+That is actual kit portability/byte-metadata evidence, **not another 612-case
+suite run**, a second adopter, released installer, trusted Azure host,
+authenticated input/authority or live acceptance. Protected successful
+snapshot receipts and genuine human/context/host/deployment gates remain.
+
 ## Later authorized operators
 
 Review the exact software, publisher/package provenance and supplied manifest
