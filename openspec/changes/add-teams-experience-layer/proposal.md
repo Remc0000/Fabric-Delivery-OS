@@ -1,5 +1,12 @@
 ## Why
 
+**2026-11-30 continuation:** a separately authorized
+[offline supplied-envelope adapter](../../../docs/offline-teams-intake.md) now
+implements private draft/correlation and supplied-capture matching with synthetic
+proposed-only E2E tests. Earlier specification-only statements below describe
+the original selection, not this new bounded software scope. No live Teams
+route, authenticated ingress, GitHub creation or feedback is enabled.
+
 People report Fabric problems where they collaborate, not necessarily in GitHub.
 Teams can make the existing specification-first, human-governed lifecycle
 accessible without creating a second delivery engine or approval authority.

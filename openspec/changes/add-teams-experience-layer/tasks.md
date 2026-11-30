@@ -1,8 +1,15 @@
 ## Status and interpretation
 
 The human requested specification work on 2026-11-26, not an integration build.
-Only the document preparation below is complete. Validation is structural, not
+Originally only the document preparation below was complete. Validation is structural, not
 human acceptance, tenant readiness, or authority to activate anything.
+
+2026-11-30 continuation: the human separately authorized a bounded offline first
+slice. `fabric_delivery_teams_intake` now implements supplied-envelope validation,
+private draft/correlation and supplied-capture matching with synthetic proposed-only
+E2E tests. See [the guide](../../../docs/offline-teams-intake.md) and
+[matching tasks](../specify-offline-teams-intake/tasks.md#4-separately-authorized-2026-11-30-offline-first-implementation).
+This does not complete the live integration sections below or their prerequisites.
 
 ## 1. Specification preparation and human review
 
