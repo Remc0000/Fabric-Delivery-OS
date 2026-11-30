@@ -41,6 +41,11 @@ replace human acceptance or perform autonomous deployment.
 - **THEN** it distinguishes documented target capabilities from installed and authenticated runtime capabilities
 - **AND** validation and agent review remain evidence rather than human authorization
 
+#### Scenario: The README illustrates the delivery crew
+- **WHEN** the crew section displays the supplied concept artwork
+- **THEN** it uses a repository-local image with descriptive alternative text next to the persona table
+- **AND** its caption identifies the artwork as illustrative, with the table defining the documented personas rather than the image granting roles or permissions
+
 ### Requirement: Agent guidance is operator-configurable and run-bound
 An operator SHALL be able to edit a role's instruction text and its ordered
 allowed skill selections without changing agent implementation code.
