@@ -201,10 +201,16 @@ SCHEMAS = {
         "verifier_snapshot_digest": DIGEST, "dependency_snapshot_digest": DIGEST,
         "app_provenance_evidence_digest": DIGEST, "verified_at": TIME, "expires_at": TIME,
     }),
+    # Chromium randomly adds this exact signed GREASE member to clientDataJSON
+    # (components/webauthn/core/browser/client_data_json.cc). Only this exact
+    # key/value is tolerated; every other unknown member still fails closed.
     "client_data": _object({
         "type": _const("webauthn.get"), "challenge": HASH_B64, "origin": ORIGIN,
         "crossOrigin": _const(False),
-    }, optional=("crossOrigin",)),
+        "other_keys_can_be_added_here": _const(
+            "do not compare clientDataJSON against a template. See https://goo.gl/yabPex",
+        ),
+    }, optional=("crossOrigin", "other_keys_can_be_added_here")),
 }
 
 
