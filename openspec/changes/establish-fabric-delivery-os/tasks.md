@@ -97,6 +97,13 @@ or grant issuance. Keep current native conversion denials and ledger APIs intact
 
 ## Authorized private Azure agent host continuation (2026-11-29)
 
+The separate [bounded private issue-observation checklist](../build-bounded-issue-capture/tasks.md)
+tracks a GET-only software continuation over the existing client. Fourteen
+synthetic HTTP cases cover exact private route/identity/window/size/drift
+bindings. It produces inert normalized data only; live capture, first substantive
+human scope, registry/grant integration and implementation acceptance remain
+separate. It does not complete native admission or authorize source/model access.
+
 The human selected an own private Azure host using Foundry models, not a
 Fabric App or Foundry Hosted Agent. The separate
 [host checklist](../build-private-azure-agent-host/tasks.md) tracks one-shot
