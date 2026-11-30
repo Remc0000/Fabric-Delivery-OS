@@ -154,6 +154,19 @@ errors/skips and unchanged bytes/installed paths. Whole-suite synthetic API
 calls and frozen source/script/Node children remain distinct from the fourteen
 focused cases' zero parent guarded effects. CPython 3.13 proof is offline-only.
 
+A later ordinary patched-runtime proof uses the authenticated PSF standard
+CPython 3.14.10 AMD64 ZIP, not an edited embeddable distribution. Authentic
+publisher hash/signatures and actual venv/ensurepip were verified; unchanged
+INSTALL succeeded in a fresh D: destination using retained ABI-compatible
+SDK wheels. Preserve the first completed install and faulty two-line-output
+recorder rather than deleting/adopting them. Exact `0e04dd3` again passed all
+567 installed cases/39 modules in ordinary CP314 with unchanged bytes/paths.
+Only one missing CP314 cbor2 wheel was acquired from the approved protected
+feed under its exact advertised hash, no CP313 native reuse or public fallback.
+Actual default START exits 3/live-blocked and leaves empty synthetic stores
+unchanged. This proves local software compatibility, not a deployed trusted
+Azure host, real authentication, native+WebAuthn grants, live input or execution.
+
 The human's delivery target is the full OS by 2026-11-30 17:00; Teams is optional
 and must not delay the critical path. A separately approved activation assessment
 may read existing related project configuration and Azure/GitHub/Fabric metadata

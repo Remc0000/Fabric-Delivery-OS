@@ -72,6 +72,13 @@ selected destination, PIP settings SHALL be process-local and errors redacted.
 - **THEN** partial state is preserved and incomplete/reconcile/new-path guidance
   is returned without deletion, reset, download or online repair.
 
+#### Scenario: Operator supplies a standard patched Windows runtime ZIP
+- **WHEN** an operator separately verifies an authentic maintained publisher
+  standard runtime archive, extracts it without manager/registry changes and
+  supplies its ordinary venv-capable executable with ABI-compatible approved wheels
+- **THEN** INSTALL uses its existing create-only local-wheel contract, not an
+  edited embeddable runtime, CP313 native reuse in CP314 or a live-host trust claim.
+
 ### Requirement: Explicit start and external authenticity gates
 START SHALL validate local installed executables/config paths and safe arguments,
 default to preflight, and permit only explicit one-shot mode and opaque request.

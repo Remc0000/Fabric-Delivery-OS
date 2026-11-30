@@ -54,6 +54,15 @@
   `bad78576dbcf09da15e467bee18341cd8fe61f5f`; no self-approval or
   claim of complete released platform.
 
+- [x] 3.8 Retain authentic PSF standard CPython 3.14.10 AMD64 ZIP/hash/signature
+  and ordinary D-only venv/unchanged INSTALL evidence, distinct from embeddable
+  staging. Preserve the faulty first recorder and use a new second destination.
+- [x] 3.9 Verify exact `0e04dd3` whole wheel on ordinary CP314 with compatible
+  protected-feed artifacts: 567 cases/39 modules, 44 Python files/eight packages/
+  49 RECORD entries, zero failures/errors/skips and unchanged bytes/paths.
+- [x] 3.10 Verify actual default START exit 3/live-blocked on empty synthetic
+  stores, unchanged bytes/no outputs; keep parent guards distinct from children.
+
 ## 4. External prerequisites and separate live gates pending
 
 - [ ] 4.1 Trusted broker/native-human review, immutable scope and genuine READY
