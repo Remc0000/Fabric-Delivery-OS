@@ -64,5 +64,24 @@ clock, verification-time storage/catalog drift, cloned declarations and
 quarantine refusal. Disposable local object writes are intentional, not zero
 persistence; no real private records or live authority are exercised.
 Independent static security review found no vulnerabilities in the reviewed
-changes. Exact installed all-package regression and lazy-import proof remain
-separate requirements, not implied by the focused source tests.
+changes. Exact frozen code `e68a537b1ecef354dddd0b51d4b35cf59ed8eec2`
+was separately built/installed in a fresh ordinary CPython 3.14.10 venv using
+38 verified compatible cached vendor wheels, no new package acquisition.
+Whole-wheel SHA-256:
+`94526bfcddbfee3cd7c53c19fdda8e35a688a3f5d42de3836f22200a3c9333c8`.
+
+The frozen public verification runner passed **612 cases/43 test modules**,
+zero failures/errors/skips; all **52 Python files/12 packages/57 RECORD entries**
+matched and remained unchanged with matching installed paths. Full report
+SHA-256:
+`cd1469658dd05a8aaac1330d1e179deefe05054e98d2e7e7f9c6295a073c20f6`.
+Parent observed nine permitted loopback connects and zero DNS/outbound;
+full-suite synthetic grant/model APIs and frozen source/script/Node children
+remain distinct, not an aggregate zero-effect sandbox. Whole-wheel/all-package
+binding covers optional packages; core-only snapshot digests do not.
+
+A separate actual installed isolated import opened zero sockets and loaded
+no HTTP, crypto or model SDK packages. Source/harness/log/import/proof receipts
+remain private on D:. Later documentation heads are not substitutions for this
+tested frozen code. These software checks do not clear human review, genuine
+context/identity/clock/host/snapshot receipts, fresh consumption or live gates.
