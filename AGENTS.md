@@ -236,6 +236,25 @@ and unchanged. Separate installed lazy import loaded no HTTP/crypto/model SDKs
 and opened no sockets. Preserve full-suite loopback/source-child/synthetic API
 distinctions and whole-wheel optional-package binding; no live gate is cleared.
 
+The separate stored-scope input reader composes the unchanged historical
+scope verifier with actual protected input objects; do not duplicate or relax
+existing crypto/counter logic. Require original raw signed chain/current
+context, exact original reference and store/file/successful-snapshot pins,
+verified seal object/request/digest/size/freeze/window binding, actual entry
+clock and bounded post-verification re-read/time/snapshot checks. Clone
+declarations before callbacks; this authenticates neither their loader nor
+clock/pins/ingress. JSON contains no input bytes and stays execution-disabled.
+Ten real synthetic signature/storage cases do not create fresh scope/counter
+consumption, authenticated uploads, issuer/grants, ledger writes, model/CLI or
+live authority. Keep original re-verification/consumption and genuine human/
+host/native/receipt gates separate.
+Independent static review found no vulnerabilities in the reviewed reader.
+Exact `e68a537` separately passed 612 installed ordinary CP314 cases/
+43 test modules; all 52 Python files/12 packages/57 RECORD entries matched
+unchanged. Separate installed lazy import opened zero sockets and loaded
+no HTTP/crypto/model SDKs. Preserve parent loopback/source-child/synthetic API
+distinctions, full-wheel optional-package binding and every genuine live gate.
+
 The human's delivery target is the full OS by 2026-11-30 17:00; Teams is optional
 and must not delay the critical path. A separately approved activation assessment
 may read existing related project configuration and Azure/GitHub/Fabric metadata
