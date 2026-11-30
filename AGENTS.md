@@ -255,6 +255,14 @@ unchanged. Separate installed lazy import opened zero sockets and loaded
 no HTTP/crypto/model SDKs. Preserve parent loopback/source-child/synthetic API
 distinctions, full-wheel optional-package binding and every genuine live gate.
 
+A third distinct private kit binds exact `e68a537` and changes only the
+framework wheel among the 42 inventory files. Preserve both earlier kits and
+all 38 vendor wheels/runtime/INSTALL/START bytes. Actual fifth new kit-only
+ordinary INSTALL and 52-Python/12-package/57-RECORD/version/path match to the
+prior 612-case proof are portability evidence, not another suite run, second
+adopter, released installer or live authority. No configuration/credentials/
+ledgers/source rows/logs are included; all human/host/snapshot/live gates remain.
+
 The human's delivery target is the full OS by 2026-11-30 17:00; Teams is optional
 and must not delay the critical path. A separately approved activation assessment
 may read existing related project configuration and Azure/GitHub/Fabric metadata

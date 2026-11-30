@@ -72,6 +72,12 @@
   38 unmodified vendor wheels/runtime/scripts. Actual fourth new kit-only
   INSTALL and 48-Python/ten-package/53-RECORD/version/path proof passed; prior
   587-case/41-module suite is not rerun or counted again. Human/live gates remain.
+- [x] 3.14 Retain a third immutable private kit for exact `e68a537`, including
+  input-object and signed-scope/storage packages; only framework wheel changed
+  among 42 inventory files. Actual fifth new kit-only ordinary INSTALL and
+  52-Python/12-package/57-RECORD/version/path match to the separately tested
+  612-case/43-module environment passed. Preserve both earlier kits and all
+  vendor/runtime/script bytes; no rerun/adopter/release/host/live claim.
 
 ## 4. External prerequisites and separate live gates pending
 
