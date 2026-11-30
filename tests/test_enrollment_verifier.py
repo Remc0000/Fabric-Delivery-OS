@@ -120,6 +120,7 @@ import sys
 import fabric_delivery_core
 assert 'fabric_delivery_enrollment' not in sys.modules
 import fabric_delivery_enrollment as e
+import fabric_delivery_ceremony_state
 c = e.EnrollmentCeremony(e.SUPPORTED_PROFILE, e.ENROLLMENT_PURPOSE, 'example.invalid',
     'https://example.invalid', 'i', 's', 'a', 1, 'x', b'u', 0, 60, b'1' * 32, b'2' * 32)
 assert len(e.creation_challenge(c)) == 32
@@ -135,7 +136,7 @@ assert not hasattr(fabric_delivery_core, 'verify_enrollment_proof')
             p.relative_to(src).as_posix() for p in src.rglob("*.py")
             if "fabric_delivery_enrollment" not in p.parts and "fabric_delivery_enrollment" in p.read_text(encoding="utf-8")
         ]
-        self.assertEqual(wired, [])
+        self.assertEqual(wired, ["fabric_delivery_ceremony_state/_state.py"])
 
 
 @unittest.skipUnless(HAS_CRYPTO, "authority extra unavailable; no cryptographic proof")
